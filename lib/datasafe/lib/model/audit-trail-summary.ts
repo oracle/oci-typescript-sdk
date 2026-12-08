@@ -55,9 +55,13 @@ export interface AuditTrailSummary {
    */
   "compartmentId": string;
   /**
-   * The OCID of the Data Safe target for which the audit trail is created.
+   * The OCID of the target database or target database group for which the audit trail is created.
    */
   "targetId": string;
+  /**
+   * The resource type that is represented by the audit trail.
+   */
+  "targetType"?: string;
   /**
    * The current state of the audit trail.
    */

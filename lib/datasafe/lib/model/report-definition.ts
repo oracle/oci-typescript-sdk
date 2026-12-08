@@ -63,6 +63,10 @@ export interface ReportDefinition {
    */
   "scimFilter"?: string;
   /**
+   * Ordered attestation statements to persist with the report definition.
+   */
+  "attestations"?: Array<model.ReportDefinitionAttestation>;
+  /**
    * An array of column objects in the order (left to right) displayed in the report. A column object stores all information about a column, including the name displayed on the UI, corresponding field name in the data source, data type of the column, and column visibility (if the column is visible to the user).
    */
   "columnInfo"?: Array<model.Column>;
@@ -201,6 +205,11 @@ export namespace ReportDefinition {
     const jsonObj = {
       ...obj,
       ...{
+        "attestations": obj.attestations
+          ? obj.attestations.map(item => {
+              return model.ReportDefinitionAttestation.getJsonObj(item);
+            })
+          : undefined,
         "columnInfo": obj.columnInfo
           ? obj.columnInfo.map(item => {
               return model.Column.getJsonObj(item);
@@ -230,6 +239,11 @@ export namespace ReportDefinition {
     const jsonObj = {
       ...obj,
       ...{
+        "attestations": obj.attestations
+          ? obj.attestations.map(item => {
+              return model.ReportDefinitionAttestation.getDeserializedJsonObj(item);
+            })
+          : undefined,
         "columnInfo": obj.columnInfo
           ? obj.columnInfo.map(item => {
               return model.Column.getDeserializedJsonObj(item);

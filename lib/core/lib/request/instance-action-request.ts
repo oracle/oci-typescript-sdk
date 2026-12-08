@@ -48,5 +48,6 @@ export interface InstanceActionRequest extends common.BaseRequest {
   "instancePowerActionDetails"?:
     | model.ResetActionDetails
     | model.RebootMigrateActionDetails
-    | model.SoftResetActionDetails;
+    | model.SoftResetActionDetails
+    | model.DiagnosticRebootActionDetails;
 }

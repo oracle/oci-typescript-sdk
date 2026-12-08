@@ -105,6 +105,7 @@ Example: {@code {\"Department\": \"Finance\"}}
    * The patch version of the pluggable database.
    */
   "patchVersion"?: string;
+  "workloadIdentityConfig"?: model.WorkloadIdentityConfigDetails;
   /**
    * The Data Safe status of the pluggable database.
    */
@@ -177,6 +178,10 @@ export namespace PluggableDatabaseSummary {
           ? obj.pdbNodeLevelDetails.map(item => {
               return model.PluggableDatabaseNodeLevelDetails.getJsonObj(item);
             })
+          : undefined,
+
+        "workloadIdentityConfig": obj.workloadIdentityConfig
+          ? model.WorkloadIdentityConfigDetails.getJsonObj(obj.workloadIdentityConfig)
           : undefined
       }
     };
@@ -206,6 +211,10 @@ export namespace PluggableDatabaseSummary {
           ? obj.pdbNodeLevelDetails.map(item => {
               return model.PluggableDatabaseNodeLevelDetails.getDeserializedJsonObj(item);
             })
+          : undefined,
+
+        "workloadIdentityConfig": obj.workloadIdentityConfig
+          ? model.WorkloadIdentityConfigDetails.getDeserializedJsonObj(obj.workloadIdentityConfig)
           : undefined
       }
     };

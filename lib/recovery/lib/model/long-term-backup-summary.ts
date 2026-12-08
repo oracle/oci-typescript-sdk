@@ -20,43 +20,44 @@ import common = require("oci-common");
  */
 export interface LongTermBackupSummary {
   /**
-   * The Long Term Backup OCID.
+   * The OCID of the long-term backup.
    */
   "id": string;
   /**
-   * The long term backup name. You can change the displayName. Avoid entering confidential information.
+   * The user-provided name for the long-term backup.
    */
   "displayName"?: string;
   /**
-   * The OCID of the compartment that contains the long term backup.
+   * The OCID of the compartment containing the long-term backup.
    */
   "compartmentId": string;
   /**
-   * The protected database ocid.
+   * The OCID of the protected database associated with the long-term backup.
    */
   "protectedDatabaseId": string;
   /**
-   * System Change Number (SCN) to which backup is consistent. Note: Numbers greater than Number.MAX_SAFE_INTEGER will result in rounding issues.
+   * The unique system change number (SCN) or the target point in the database until which the long-term backup is consistent. Note: Numbers greater than Number.MAX_SAFE_INTEGER will result in rounding issues.
    */
   "retentionScn"?: number;
   /**
-   * An RFC3339 formatted datetime string that indicates the time for a long term backup to be initiated.
+   * An RFC3339 formatted datetime string that indicates the target point in time until which the long-term backup is consistent. For example: '2020-05-22T21:10:29.600Z'.
+   *
    */
   "retentionPointInTime"?: Date;
   /**
-   * An RFC3339 formatted datetime string that indicates the time when the backup was actually taken. For example '2020-05-22T21:10:29.600Z'
+   * An RFC3339 formatted datetime string that indicates the time when the long-term backup was created. For example '2020-05-22T21:10:29.600Z'
    */
   "timeBackupInitiated"?: Date;
   /**
-   * An RFC3339 formatted datetime string that indicates the time when the backup was actually completed. For example '2020-05-22T21:10:29.600Z'
+   * An RFC3339 formatted datetime string that indicates the time when the long-term backup completed. For example '2020-05-22T21:10:29.600Z'
    */
   "timeBackupCompleted"?: Date;
   /**
-   * Retain the long-term backup as per the backup retention period specified
+   * The maximum number of DAYS or YEARS to store the long-term backup. You can retain a long-term backup for a period ranging from 90-3650 days or 1-10 years.
    */
   "retentionPeriod": Array<model.RetentionPeriodValue>;
   /**
-   * An RFC3339 formatted datetime string that indicates the time after which the long term backup will be deleted. For example '2020-05-22T21:10:29.600Z'. This timestamp has to be 95 days-10 years from the current timestamp
+   * Indicates that Recovery Service must retain the backup for the specified long-term retention period.
    */
   "retentionUntilDateTime": Date;
   /**
@@ -64,16 +65,16 @@ export interface LongTermBackupSummary {
    */
   "databaseIdentifier"?: string;
   /**
-   * Database size Note: Numbers greater than Number.MAX_SAFE_INTEGER will result in rounding issues.
+   * The size of the Database, in gigabytes. Note: Numbers greater than Number.MAX_SAFE_INTEGER will result in rounding issues.
    */
   "databaseSizeInGBs"?: number;
   /**
-   * An RFC3339 formatted datetime string that indicates the created time for the long term backup. For example: '2020-05-22T21:10:29.600Z'.
+   * An RFC3339 formatted datetime string that indicates the time when the long term backup was created. For example: '2020-05-22T21:10:29.600Z'.
    *
    */
   "timeCreated"?: Date;
   /**
-   * An RFC3339 formatted datetime string that indicates the updated time for the long term backup. For example: '2020-05-22T21:10:29.600Z'.
+   * An RFC3339 formatted datetime string that indicates the time when the long term backup was last updated. For example: '2020-05-22T21:10:29.600Z'.
    *
    */
   "timeUpdated"?: Date;
@@ -88,7 +89,7 @@ export interface LongTermBackupSummary {
    */
   "lifecycleSubstate"?: string;
   /**
-   * Detailed description about the current lifecycle state of the long term backup. For example, it can be used to provide actionable information for a resource in a Failed state.
+   * A detailed message about the current lifecycle state of the long-term backup.
    */
   "lifecycleDetails"?: string;
   /**
@@ -96,8 +97,8 @@ export interface LongTermBackupSummary {
    */
   "rmanTag"?: string;
   /**
-   * Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only.
-   * Example: {@code {\"bar-key\": \"value\"}}
+   * Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. For more information, see [Resource Tags](https://docs.oracle.com/en-us/iaas/Content/General/Concepts/resourcetags.htm).
+   * Example: {@code {\"Department\": \"Finance\"}}
    *
    */
   "freeformTags"?: { [key: string]: string };

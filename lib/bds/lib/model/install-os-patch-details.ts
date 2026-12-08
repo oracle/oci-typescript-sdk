@@ -34,6 +34,7 @@ export interface InstallOsPatchDetails {
   "patchingConfigs"?:
     | model.BatchingBasedPatchingConfigs
     | model.DowntimeBasedPatchingConfigs
+    | model.NodeBasedPatchingConfigs
     | model.DomainBasedPatchingConfigs;
   /**
    * Perform dry run for the patch and stop.

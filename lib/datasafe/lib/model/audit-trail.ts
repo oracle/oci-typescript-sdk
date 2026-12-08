@@ -31,9 +31,13 @@ export interface AuditTrail {
    */
   "auditProfileId": string;
   /**
-   * The OCID of the Data Safe target for which the audit trail is created.
+   * The OCID of the target database or target database group for which the audit trail is created.
    */
   "targetId": string;
+  /**
+   * The resource type that is represented by the audit trail.
+   */
+  "targetType"?: AuditTrail.TargetType;
   /**
    * The display name of the audit trail.
    */
@@ -144,6 +148,16 @@ Example: {@code {\"Department\": \"Finance\"}}
 }
 
 export namespace AuditTrail {
+  export enum TargetType {
+    TargetDatabase = "TARGET_DATABASE",
+    TargetDatabaseGroup = "TARGET_DATABASE_GROUP",
+    /**
+     * This value is used if a service returns a value for this enum that is not recognized by this
+     * version of the SDK.
+     */
+    UnknownValue = "UNKNOWN_VALUE"
+  }
+
   export enum PurgeJobStatus {
     Succeeded = "SUCCEEDED",
     Failed = "FAILED",

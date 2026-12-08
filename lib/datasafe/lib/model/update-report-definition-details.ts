@@ -43,6 +43,10 @@ export interface UpdateReportDefinitionDetails {
    */
   "summary": Array<model.Summary>;
   /**
+   * Ordered attestation statements to persist with the report definition.
+   */
+  "attestations"?: Array<model.ReportDefinitionAttestation>;
+  /**
     * Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. For more information, see [Resource Tags](https://docs.oracle.com/iaas/Content/General/Concepts/resourcetags.htm)
 * <p>
 Example: {@code {\"Department\": \"Finance\"}}
@@ -81,6 +85,11 @@ export namespace UpdateReportDefinitionDetails {
           ? obj.summary.map(item => {
               return model.Summary.getJsonObj(item);
             })
+          : undefined,
+        "attestations": obj.attestations
+          ? obj.attestations.map(item => {
+              return model.ReportDefinitionAttestation.getJsonObj(item);
+            })
           : undefined
       }
     };
@@ -109,6 +118,11 @@ export namespace UpdateReportDefinitionDetails {
         "summary": obj.summary
           ? obj.summary.map(item => {
               return model.Summary.getDeserializedJsonObj(item);
+            })
+          : undefined,
+        "attestations": obj.attestations
+          ? obj.attestations.map(item => {
+              return model.ReportDefinitionAttestation.getDeserializedJsonObj(item);
             })
           : undefined
       }

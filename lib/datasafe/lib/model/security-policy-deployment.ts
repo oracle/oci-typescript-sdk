@@ -52,6 +52,11 @@ export interface SecurityPolicyDeployment {
    */
   "securityPolicyId": string;
   /**
+   * Specifies the policy conditions that can be overridden on the target during deployment.
+   *
+   */
+  "overridePolicyConditions"?: Array<SecurityPolicyDeployment.OverridePolicyConditions>;
+  /**
    * The time that the security policy deployment was created, in the format defined by RFC3339.
    */
   "timeCreated": Date;
@@ -92,6 +97,15 @@ export namespace SecurityPolicyDeployment {
   export enum TargetType {
     TargetDatabase = "TARGET_DATABASE",
     TargetDatabaseGroup = "TARGET_DATABASE_GROUP",
+    /**
+     * This value is used if a service returns a value for this enum that is not recognized by this
+     * version of the SDK.
+     */
+    UnknownValue = "UNKNOWN_VALUE"
+  }
+
+  export enum OverridePolicyConditions {
+    UnifiedAuditPolicy = "UNIFIED_AUDIT_POLICY",
     /**
      * This value is used if a service returns a value for this enum that is not recognized by this
      * version of the SDK.

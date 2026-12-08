@@ -35,6 +35,10 @@ export interface UpdateAutoScalingConfigurationDetails {
    * The secretId for the clusterAdminPassword.
    */
   "secretId"?: string;
+  /**
+   * Shape to be used for autoscale
+   */
+  "shape"?: string;
   "policy"?: model.AutoScalePolicy;
   "policyDetails"?:
     | model.UpdateScheduleBasedHorizontalScalingPolicyDetails

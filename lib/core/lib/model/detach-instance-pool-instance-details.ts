@@ -47,9 +47,21 @@ export interface DetachInstancePoolInstanceDetails {
    *
    */
   "isAutoTerminate"?: boolean;
+  /**
+   * The detach mode. {@code STANDARD} preserves the existing detach behavior. {@code RECOVERY} permits
+   * recovery detach for an enabled tenancy and an eligible non-running pool instance.
+   * Default is {@code STANDARD}.
+   *
+   */
+  "detachMode"?: DetachInstancePoolInstanceDetails.DetachMode;
 }
 
 export namespace DetachInstancePoolInstanceDetails {
+  export enum DetachMode {
+    Standard = "STANDARD",
+    Recovery = "RECOVERY"
+  }
+
   export function getJsonObj(obj: DetachInstancePoolInstanceDetails): object {
     const jsonObj = { ...obj, ...{} };
 

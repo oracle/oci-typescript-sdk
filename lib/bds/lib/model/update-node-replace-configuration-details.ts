@@ -32,6 +32,10 @@ export interface UpdateNodeReplaceConfigurationDetails {
    * This value is the pending duration time to wait for metric emission before triggering node replacement. The value is in minutes. Note: Numbers greater than Number.MAX_SAFE_INTEGER will result in rounding issues.
    */
   "durationInMinutes"?: number;
+  /**
+   * Shape to be used for node replacement
+   */
+  "shape"?: string;
 }
 
 export namespace UpdateNodeReplaceConfigurationDetails {

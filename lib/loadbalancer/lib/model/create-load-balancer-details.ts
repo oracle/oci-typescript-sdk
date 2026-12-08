@@ -79,6 +79,28 @@ Delete protection will not be enabled unless a value of \"true\" is provided.
     */
   "isDeleteProtectionEnabled"?: boolean;
   /**
+    * The list of backend set names that determine whether the load balancer responds to
+* ICMP echo (ping) requests. Ping requests are commonly used to verify that a network
+* endpoint is reachable.
+* The current API supports specifying at most one backend set name.
+* <p>
+If this field is omitted, null, or empty, ICMP backend set monitoring is not configured,
+* and the load balancer uses its default ping response behavior.
+* <p>
+If this field contains a backend set name, the backend set must be included in the same
+* create request and must be reachable through at least one listener's effective data path.
+* <p>
+The effective data path includes a listener's default backend set, path route set, or
+* routing policy.
+* <p>
+After the configuration is accepted, the Load Balancer service evaluates backend health
+* at runtime to determine whether to respond to ping requests.
+* <p>
+Example: {@code [\"example_backend_set\"]}
+* 
+    */
+  "icmpBackendSetNames"?: Array<string>;
+  /**
     * Whether the load balancer has an IPv4 or IPv6 IP address.
 * <p>
 If \"IPV4\", the service assigns an IPv4 address and the load balancer supports IPv4 traffic.

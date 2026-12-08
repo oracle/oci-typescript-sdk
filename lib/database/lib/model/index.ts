@@ -1058,6 +1058,8 @@ import * as UpgradeDbSystemDetails from "./upgrade-db-system-details";
 export import UpgradeDbSystemDetails = UpgradeDbSystemDetails.UpgradeDbSystemDetails;
 import * as VanityUrlDetails from "./vanity-url-details";
 export import VanityUrlDetails = VanityUrlDetails.VanityUrlDetails;
+import * as VectorUserConfig from "./vector-user-config";
+export import VectorUserConfig = VectorUserConfig.VectorUserConfig;
 import * as VersionSchemeDetails from "./version-scheme-details";
 export import VersionSchemeDetails = VersionSchemeDetails.VersionSchemeDetails;
 import * as VmCluster from "./vm-cluster";
@@ -1088,6 +1090,10 @@ import * as WindowPreferenceDetail from "./window-preference-detail";
 export import WindowPreferenceDetail = WindowPreferenceDetail.WindowPreferenceDetail;
 import * as WindowTypeDescription from "./window-type-description";
 export import WindowTypeDescription = WindowTypeDescription.WindowTypeDescription;
+import * as WorkloadIdentityConfigDetails from "./workload-identity-config-details";
+export import WorkloadIdentityConfigDetails = WorkloadIdentityConfigDetails.WorkloadIdentityConfigDetails;
+import * as WorkloadIdentityProviderConfigBase from "./workload-identity-provider-config-base";
+export import WorkloadIdentityProviderConfigBase = WorkloadIdentityProviderConfigBase.WorkloadIdentityProviderConfigBase;
 import * as WorkloadType from "./workload-type";
 export import WorkloadType = WorkloadType.WorkloadType;
 
@@ -1207,6 +1213,8 @@ import * as OciProviderSetKeyVersionDetails from "./oci-provider-set-key-version
 export import OciProviderSetKeyVersionDetails = OciProviderSetKeyVersionDetails.OciProviderSetKeyVersionDetails;
 import * as OciVaultKeyManagementSystemDetails from "./oci-vault-key-management-system-details";
 export import OciVaultKeyManagementSystemDetails = OciVaultKeyManagementSystemDetails.OciVaultKeyManagementSystemDetails;
+import * as OciWorkloadIdentityProviderConfig from "./oci-workload-identity-provider-config";
+export import OciWorkloadIdentityProviderConfig = OciWorkloadIdentityProviderConfig.OciWorkloadIdentityProviderConfig;
 import * as OkvKeyDetails from "./okv-key-details";
 export import OkvKeyDetails = OkvKeyDetails.OkvKeyDetails;
 import * as OracleKeyVaultKeyManagementSystemDetails from "./oracle-key-vault-key-management-system-details";

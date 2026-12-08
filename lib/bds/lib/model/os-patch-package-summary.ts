@@ -58,6 +58,8 @@ export namespace OsPatchPackageSummary {
     Pip = "PIP",
     Pip3 = "PIP3",
     Pip38 = "PIP3_8",
+    Pip39 = "PIP3_9",
+    Pip312 = "PIP3_12",
     /**
      * This value is used if a service returns a value for this enum that is not recognized by this
      * version of the SDK.

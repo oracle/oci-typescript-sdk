@@ -105,6 +105,11 @@ Delete protection is not be enabled unless this field is set to \"true\".
     */
   "isDeleteProtectionEnabled"?: boolean;
   /**
+   * The ICMP ping response configuration for the load balancer.
+   *
+   */
+  "icmpConfig"?: model.IcmpConfig;
+  /**
     * Whether or not the load balancer has the Request Id feature enabled for HTTP listeners.
 * <p>
 If \"true\", the load balancer will attach a unique request id header to every request
@@ -250,6 +255,8 @@ export namespace LoadBalancer {
           ? model.ShapeDetails.getJsonObj(obj.shapeDetails)
           : undefined,
 
+        "icmpConfig": obj.icmpConfig ? model.IcmpConfig.getJsonObj(obj.icmpConfig) : undefined,
+
         "listeners": obj.listeners
           ? common.mapContainer(obj.listeners, model.Listener.getJsonObj)
           : undefined,
@@ -297,6 +304,10 @@ export namespace LoadBalancer {
 
         "shapeDetails": obj.shapeDetails
           ? model.ShapeDetails.getDeserializedJsonObj(obj.shapeDetails)
+          : undefined,
+
+        "icmpConfig": obj.icmpConfig
+          ? model.IcmpConfig.getDeserializedJsonObj(obj.icmpConfig)
           : undefined,
 
         "listeners": obj.listeners

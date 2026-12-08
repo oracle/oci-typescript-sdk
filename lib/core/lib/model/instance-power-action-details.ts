@@ -53,6 +53,11 @@ export namespace InstancePowerActionDetails {
             <model.SoftResetActionDetails>(<object>jsonObj),
             true
           );
+        case "diagnosticReboot":
+          return model.DiagnosticRebootActionDetails.getJsonObj(
+            <model.DiagnosticRebootActionDetails>(<object>jsonObj),
+            true
+          );
         default:
           if (common.LOG.logger) common.LOG.logger.info(`Unknown value for: ${obj.actionType}`);
       }
@@ -77,6 +82,11 @@ export namespace InstancePowerActionDetails {
         case "softreset":
           return model.SoftResetActionDetails.getDeserializedJsonObj(
             <model.SoftResetActionDetails>(<object>jsonObj),
+            true
+          );
+        case "diagnosticReboot":
+          return model.DiagnosticRebootActionDetails.getDeserializedJsonObj(
+            <model.DiagnosticRebootActionDetails>(<object>jsonObj),
             true
           );
         default:

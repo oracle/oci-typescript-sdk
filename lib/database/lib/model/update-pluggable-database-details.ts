@@ -36,16 +36,31 @@ Example: {@code {\"Department\": \"Finance\"}}
    *
    */
   "definedTags"?: { [key: string]: { [key: string]: any } };
+  "workloadIdentityConfig"?: model.WorkloadIdentityConfigDetails;
 }
 
 export namespace UpdatePluggableDatabaseDetails {
   export function getJsonObj(obj: UpdatePluggableDatabaseDetails): object {
-    const jsonObj = { ...obj, ...{} };
+    const jsonObj = {
+      ...obj,
+      ...{
+        "workloadIdentityConfig": obj.workloadIdentityConfig
+          ? model.WorkloadIdentityConfigDetails.getJsonObj(obj.workloadIdentityConfig)
+          : undefined
+      }
+    };
 
     return jsonObj;
   }
   export function getDeserializedJsonObj(obj: UpdatePluggableDatabaseDetails): object {
-    const jsonObj = { ...obj, ...{} };
+    const jsonObj = {
+      ...obj,
+      ...{
+        "workloadIdentityConfig": obj.workloadIdentityConfig
+          ? model.WorkloadIdentityConfigDetails.getDeserializedJsonObj(obj.workloadIdentityConfig)
+          : undefined
+      }
+    };
 
     return jsonObj;
   }
