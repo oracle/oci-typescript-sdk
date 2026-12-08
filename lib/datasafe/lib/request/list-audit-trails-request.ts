@@ -54,6 +54,10 @@ export interface ListAuditTrailsRequest extends common.BaseRequest {
    */
   "targetDatabaseGroupId"?: string;
   /**
+   * An optional filter to return audit trails for the specified target type.
+   */
+  "targetType"?: string;
+  /**
    * For list pagination. The maximum number of items to return per page in a paginated \"List\" call. For details about how pagination works, see [List Pagination](https://docs.oracle.com/iaas/en-us/iaas/Content/API/Concepts/usingapi.htm#nine).
    */
   "limit"?: number;

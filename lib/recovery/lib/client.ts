@@ -237,7 +237,7 @@ export class DatabaseRecoveryClient {
   }
 
   /**
-   * Cancels a long-term backup that is being created or scheduled to be created. You must specify the unique identifier or OCID of the long-term backup that you want to cancel. You can cancel a long-term backup only if the current state of the backup resource is WAITING_FOR_BACKUP_FROM_DB, or SCHEDULED_FOR_ARCHIVAL, or ARCHIVAL_IN_PROGRESS.
+   * Cancels a long-term backup that is being created or scheduled to be created. You must specify the unique identifier or OCID of the long-term backup that you want to cancel. You can cancel a long-term backup only if the current state of the backup resource is `WAITING_FOR_BACKUP_FROM_DB`, or `SCHEDULED_FOR_ARCHIVAL`, or `ARCHIVAL_IN_PROGRESS`.
    * This operation uses {@link common.OciSdkDefaultRetryConfiguration} by default if no retry configuration is defined by the user.
    * @param CancelLongTermBackupRequest
    * @return CancelLongTermBackupResponse
@@ -798,14 +798,20 @@ export class DatabaseRecoveryClient {
   }
 
   /**
-   * Creates a new Protected Database.
-   *
-   * This operation uses {@link common.OciSdkDefaultRetryConfiguration} by default if no retry configuration is defined by the user.
-   * @param CreateProtectedDatabaseRequest
-   * @return CreateProtectedDatabaseResponse
-   * @throws OciError when an error occurs
-   * @example Click {@link https://docs.oracle.com/en-us/iaas/tools/typescript-sdk-examples/latest/recovery/CreateProtectedDatabase.ts.html |here} to see how to use CreateProtectedDatabase API.
-   */
+     * Creates a new Protected Database.
+* <p>
+When a Protected Database is created using a protection policy that has cross-region replication enabled,
+* Recovery Service allocates the Protected Database in the source region and automatically creates a replica
+* in the target region. Replication begins automatically.
+* <p>
+If replica creation in the target region fails, the create operation fails.
+* 
+     * This operation uses {@link common.OciSdkDefaultRetryConfiguration} by default if no retry configuration is defined by the user.
+     * @param CreateProtectedDatabaseRequest
+     * @return CreateProtectedDatabaseResponse
+     * @throws OciError when an error occurs
+     * @example Click {@link https://docs.oracle.com/en-us/iaas/tools/typescript-sdk-examples/latest/recovery/CreateProtectedDatabase.ts.html |here} to see how to use CreateProtectedDatabase API.
+     */
   public async createProtectedDatabase(
     createProtectedDatabaseRequest: requests.CreateProtectedDatabaseRequest
   ): Promise<responses.CreateProtectedDatabaseResponse> {
@@ -1072,7 +1078,7 @@ export class DatabaseRecoveryClient {
   }
 
   /**
-   * Deletes a long-term backup. You can delete a long-term backup only if the current state of the backup is ACTIVE, FAILED, or CANCELED.
+   * Deletes a long-term backup. You can delete a long-term backup only if the current state of the backup is `ACTIVE`, `FAILED`, or `CANCELED`.
    *
    * This operation uses {@link common.OciSdkDefaultRetryConfiguration} by default if no retry configuration is defined by the user.
    * @param DeleteLongTermBackupRequest
@@ -1954,6 +1960,8 @@ export class DatabaseRecoveryClient {
       "id": listProtectedDatabasesRequest.id,
       "protectionPolicyId": listProtectedDatabasesRequest.protectionPolicyId,
       "recoveryServiceSubnetId": listProtectedDatabasesRequest.recoveryServiceSubnetId,
+      "health": listProtectedDatabasesRequest.health,
+      "isRedoLogsEnabled": listProtectedDatabasesRequest.isRedoLogsEnabled,
       "backupCloudLocation": listProtectedDatabasesRequest.backupCloudLocation,
       "limit": listProtectedDatabasesRequest.limit,
       "page": listProtectedDatabasesRequest.page,
@@ -2522,7 +2530,103 @@ The default schedule is DELETE_AFTER_72_HOURS, so that the delete operation can 
   }
 
   /**
-   * Updates the specified long term backup.
+     * Returns aggregated metrics, grouped by requested dimensions, for protected databases in a specified compartment.
+* <p>
+For example:
+* `{
+*   \"items\": [
+*     {
+*       \"dimensions\": { \"protectionPolicyId\": \"ocid1.policy.silver..\" },
+*       \"metricName\": \"count\",
+*       \"value\": 21,
+*       \"metadata\": { \"displayName\": \"Silver\", \"retentionDays\": 35, \"isPredefinedPolicy\": true }
+*     },
+*     ...
+*   ]
+* }`
+* 
+     * This operation uses {@link common.OciSdkDefaultRetryConfiguration} by default if no retry configuration is defined by the user.
+     * @param SummarizeProtectedDatabaseAnalyticsRequest
+     * @return SummarizeProtectedDatabaseAnalyticsResponse
+     * @throws OciError when an error occurs
+     * @example Click {@link https://docs.oracle.com/en-us/iaas/tools/typescript-sdk-examples/latest/recovery/SummarizeProtectedDatabaseAnalytics.ts.html |here} to see how to use SummarizeProtectedDatabaseAnalytics API.
+     */
+  public async summarizeProtectedDatabaseAnalytics(
+    summarizeProtectedDatabaseAnalyticsRequest: requests.SummarizeProtectedDatabaseAnalyticsRequest
+  ): Promise<responses.SummarizeProtectedDatabaseAnalyticsResponse> {
+    if (this.logger)
+      this.logger.debug(
+        "Calling operation DatabaseRecoveryClient#summarizeProtectedDatabaseAnalytics."
+      );
+    const operationName = "summarizeProtectedDatabaseAnalytics";
+    const apiReferenceLink = "";
+    const pathParams = {};
+
+    const queryParams = {
+      "compartmentId": summarizeProtectedDatabaseAnalyticsRequest.compartmentId,
+      "groupBy": summarizeProtectedDatabaseAnalyticsRequest.groupBy,
+      "metricName": summarizeProtectedDatabaseAnalyticsRequest.metricName,
+      "shouldIncludeDeleted": summarizeProtectedDatabaseAnalyticsRequest.shouldIncludeDeleted,
+      "page": summarizeProtectedDatabaseAnalyticsRequest.page
+    };
+
+    let headerParams = {
+      "Content-Type": common.Constants.APPLICATION_JSON,
+      "opc-request-id": summarizeProtectedDatabaseAnalyticsRequest.opcRequestId
+    };
+
+    const specRetryConfiguration = common.OciSdkDefaultRetryConfiguration;
+    const retrier = GenericRetrier.createPreferredRetrier(
+      this._clientConfiguration ? this._clientConfiguration.retryConfiguration : undefined,
+      summarizeProtectedDatabaseAnalyticsRequest.retryConfiguration,
+      specRetryConfiguration
+    );
+    if (this.logger) retrier.logger = this.logger;
+    const request = await composeRequest({
+      baseEndpoint: this._endpoint,
+      defaultHeaders: this._defaultHeaders,
+      path: "/protectedDatabaseAnalytics",
+      method: "GET",
+      pathParams: pathParams,
+      headerParams: headerParams,
+      queryParams: queryParams
+    });
+    try {
+      const response = await retrier.makeServiceCall(
+        this._httpClient,
+        request,
+        this.targetService,
+        operationName,
+        apiReferenceLink
+      );
+      const sdkResponse = composeResponse({
+        responseObject: <responses.SummarizeProtectedDatabaseAnalyticsResponse>{},
+        body: await response.json(),
+        bodyKey: "protectedDatabaseAnalyticsCollection",
+        bodyModel: model.ProtectedDatabaseAnalyticsCollection,
+        type: "model.ProtectedDatabaseAnalyticsCollection",
+        responseHeaders: [
+          {
+            value: response.headers.get("opc-request-id"),
+            key: "opcRequestId",
+            dataType: "string"
+          },
+          {
+            value: response.headers.get("opc-next-page"),
+            key: "opcNextPage",
+            dataType: "string"
+          }
+        ]
+      });
+
+      return sdkResponse;
+    } catch (err) {
+      throw err;
+    }
+  }
+
+  /**
+   * Performs an update of a specified long-term backup.
    * This operation uses {@link common.OciSdkDefaultRetryConfiguration} by default if no retry configuration is defined by the user.
    * @param UpdateLongTermBackupRequest
    * @return UpdateLongTermBackupResponse
@@ -2600,7 +2704,10 @@ The default schedule is DELETE_AFTER_72_HOURS, so that the delete operation can 
   }
 
   /**
-   * Updates the Protected Database
+   * Updates the Protected Database.
+   * Updating an existing Protected Database from a policy without replication to a policy with replication is supported.
+   * In that case, a replica is automatically created in the target region and replication begins automatically.
+   *
    * This operation uses {@link common.OciSdkDefaultRetryConfiguration} by default if no retry configuration is defined by the user.
    * @param UpdateProtectedDatabaseRequest
    * @return UpdateProtectedDatabaseResponse

@@ -52,6 +52,11 @@ export interface SecurityPolicyDeploymentSummary {
    */
   "securityPolicyId": string;
   /**
+   * Specifies the policy conditions that can be overridden on the target during deployment.
+   *
+   */
+  "overridePolicyConditions"?: Array<SecurityPolicyDeploymentSummary.OverridePolicyConditions>;
+  /**
    * The time that the security policy deployment was created, in the format defined by RFC3339.
    */
   "timeCreated": Date;
@@ -89,6 +94,15 @@ Example: {@code {\"Department\": \"Finance\"}}
 }
 
 export namespace SecurityPolicyDeploymentSummary {
+  export enum OverridePolicyConditions {
+    UnifiedAuditPolicy = "UNIFIED_AUDIT_POLICY",
+    /**
+     * This value is used if a service returns a value for this enum that is not recognized by this
+     * version of the SDK.
+     */
+    UnknownValue = "UNKNOWN_VALUE"
+  }
+
   export function getJsonObj(obj: SecurityPolicyDeploymentSummary): object {
     const jsonObj = { ...obj, ...{} };
 

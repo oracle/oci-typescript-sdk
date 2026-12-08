@@ -35,4 +35,8 @@ export interface DeleteUserAssessmentRequest extends common.BaseRequest {
    * Unique identifier for the request.
    */
   "opcRequestId"?: string;
+  /**
+   * The OCID of the compartment containing the user assessment.
+   */
+  "compartmentId"?: string;
 }

@@ -37,6 +37,10 @@ export interface NodeReplaceConfigurationSummary {
    */
   "lifecycleState": string;
   /**
+   * Shape to be used for node replacement
+   */
+  "shape"?: string;
+  /**
    * The time the NodeReplaceConfiguration was created, shown as an RFC 3339 formatted datetime string.
    */
   "timeCreated": Date;

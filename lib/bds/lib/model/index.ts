@@ -361,6 +361,8 @@ import * as MetricBasedVerticalScalingPolicyDetails from "./metric-based-vertica
 export import MetricBasedVerticalScalingPolicyDetails = MetricBasedVerticalScalingPolicyDetails.MetricBasedVerticalScalingPolicyDetails;
 import * as MultiAdCapacityReport from "./multi-ad-capacity-report";
 export import MultiAdCapacityReport = MultiAdCapacityReport.MultiAdCapacityReport;
+import * as NodeBasedPatchingConfigs from "./node-based-patching-configs";
+export import NodeBasedPatchingConfigs = NodeBasedPatchingConfigs.NodeBasedPatchingConfigs;
 import * as NodeLevelDetails from "./node-level-details";
 export import NodeLevelDetails = NodeLevelDetails.NodeLevelDetails;
 import * as NodeLevelManageBdsCertificateDetails from "./node-level-manage-bds-certificate-details";

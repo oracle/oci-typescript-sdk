@@ -9157,7 +9157,9 @@ After creating a subsetting policy, you can use the CreateSubsettingRule
       "{securityAssessmentId}": deleteSecurityAssessmentRequest.securityAssessmentId
     };
 
-    const queryParams = {};
+    const queryParams = {
+      "compartmentId": deleteSecurityAssessmentRequest.compartmentId
+    };
 
     let headerParams = {
       "Content-Type": common.Constants.APPLICATION_JSON,
@@ -10775,7 +10777,9 @@ After creating a subsetting policy, you can use the CreateSubsettingRule
       "{userAssessmentId}": deleteUserAssessmentRequest.userAssessmentId
     };
 
-    const queryParams = {};
+    const queryParams = {
+      "compartmentId": deleteUserAssessmentRequest.compartmentId
+    };
 
     let headerParams = {
       "Content-Type": common.Constants.APPLICATION_JSON,
@@ -19879,6 +19883,7 @@ The parameter `compartmentIdInSubtree` applies when you perform ListAuditTrails 
       "displayName": listAuditTrailsRequest.displayName,
       "targetId": listAuditTrailsRequest.targetId,
       "targetDatabaseGroupId": listAuditTrailsRequest.targetDatabaseGroupId,
+      "targetType": listAuditTrailsRequest.targetType,
       "limit": listAuditTrailsRequest.limit,
       "page": listAuditTrailsRequest.page,
       "lifecycleState": listAuditTrailsRequest.lifecycleState,
@@ -30125,6 +30130,92 @@ When you perform the ListTemplateAssociationAnalytics operation, if the paramete
         bodyKey: "templateAssociationAnalyticsCollection",
         bodyModel: model.TemplateAssociationAnalyticsCollection,
         type: "model.TemplateAssociationAnalyticsCollection",
+        responseHeaders: [
+          {
+            value: response.headers.get("opc-request-id"),
+            key: "opcRequestId",
+            dataType: "string"
+          },
+          {
+            value: response.headers.get("opc-next-page"),
+            key: "opcNextPage",
+            dataType: "string"
+          },
+          {
+            value: response.headers.get("opc-prev-page"),
+            key: "opcPrevPage",
+            dataType: "string"
+          }
+        ]
+      });
+
+      return sdkResponse;
+    } catch (err) {
+      throw err;
+    }
+  }
+
+  /**
+   * Gets differences between the target database group audit trail intent and target-level audit trail state or configuration.
+   * This operation uses {@link common.OciSdkDefaultRetryConfiguration} by default if no retry configuration is defined by the user.
+   * @param ListTrailDeviationsRequest
+   * @return ListTrailDeviationsResponse
+   * @throws OciError when an error occurs
+   * @example Click {@link https://docs.oracle.com/en-us/iaas/tools/typescript-sdk-examples/latest/datasafe/ListTrailDeviations.ts.html |here} to see how to use ListTrailDeviations API.
+   */
+  public async listTrailDeviations(
+    listTrailDeviationsRequest: requests.ListTrailDeviationsRequest
+  ): Promise<responses.ListTrailDeviationsResponse> {
+    if (this.logger) this.logger.debug("Calling operation DataSafeClient#listTrailDeviations.");
+    const operationName = "listTrailDeviations";
+    const apiReferenceLink =
+      "https://docs.oracle.com/iaas/api/#/en/data-safe/20181201/AuditTrail/ListTrailDeviations";
+    const pathParams = {
+      "{auditTrailId}": listTrailDeviationsRequest.auditTrailId
+    };
+
+    const queryParams = {
+      "limit": listTrailDeviationsRequest.limit,
+      "page": listTrailDeviationsRequest.page,
+      "deviationType": listTrailDeviationsRequest.deviationType,
+      "targetDatabaseId": listTrailDeviationsRequest.targetDatabaseId
+    };
+
+    let headerParams = {
+      "Content-Type": common.Constants.APPLICATION_JSON,
+      "opc-request-id": listTrailDeviationsRequest.opcRequestId
+    };
+
+    const specRetryConfiguration = common.OciSdkDefaultRetryConfiguration;
+    const retrier = GenericRetrier.createPreferredRetrier(
+      this._clientConfiguration ? this._clientConfiguration.retryConfiguration : undefined,
+      listTrailDeviationsRequest.retryConfiguration,
+      specRetryConfiguration
+    );
+    if (this.logger) retrier.logger = this.logger;
+    const request = await composeRequest({
+      baseEndpoint: this._endpoint,
+      defaultHeaders: this._defaultHeaders,
+      path: "/auditTrails/{auditTrailId}/trailDeviations",
+      method: "GET",
+      pathParams: pathParams,
+      headerParams: headerParams,
+      queryParams: queryParams
+    });
+    try {
+      const response = await retrier.makeServiceCall(
+        this._httpClient,
+        request,
+        this.targetService,
+        operationName,
+        apiReferenceLink
+      );
+      const sdkResponse = composeResponse({
+        responseObject: <responses.ListTrailDeviationsResponse>{},
+        body: await response.json(),
+        bodyKey: "trailDeviationCollection",
+        bodyModel: model.TrailDeviationCollection,
+        type: "model.TrailDeviationCollection",
         responseHeaders: [
           {
             value: response.headers.get("opc-request-id"),

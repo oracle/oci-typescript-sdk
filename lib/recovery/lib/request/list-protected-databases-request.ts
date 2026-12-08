@@ -43,6 +43,14 @@ export interface ListProtectedDatabasesRequest extends common.BaseRequest {
    */
   "recoveryServiceSubnetId"?: string;
   /**
+   * A filter to return only the resources that match the specified health.
+   */
+  "health"?: model.Health;
+  /**
+   * Optional filter to return only resources whose isRedoLogsEnabled matches the specified value.
+   */
+  "isRedoLogsEnabled"?: boolean;
+  /**
    * Filter for cloud location of protected database.
    */
   "backupCloudLocation"?: model.BackupCloudLocation;

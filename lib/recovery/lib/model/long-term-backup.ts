@@ -88,7 +88,7 @@ export interface LongTermBackup {
    */
   "lifecycleSubstate"?: LongTermBackup.LifecycleSubstate;
   /**
-   * A detailed message about the current lifecycle state of the long-term backup. For example, it can be used to provide actionable information for a resource in a Failed state.
+   * A detailed message about the current lifecycle state of the long-term backup.
    */
   "lifecycleDetails"?: string;
   /**
@@ -96,8 +96,8 @@ export interface LongTermBackup {
    */
   "rmanTag"?: string;
   /**
-   * Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only.
-   * Example: {@code {\"bar-key\": \"value\"}}
+   * Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. For more information, see [Resource Tags](https://docs.oracle.com/en-us/iaas/Content/General/Concepts/resourcetags.htm).
+   * Example: {@code {\"Department\": \"Finance\"}}
    *
    */
   "freeformTags"?: { [key: string]: string };

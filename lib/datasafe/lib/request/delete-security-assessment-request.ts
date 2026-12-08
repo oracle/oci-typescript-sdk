@@ -35,4 +35,8 @@ export interface DeleteSecurityAssessmentRequest extends common.BaseRequest {
    *
    */
   "ifMatch"?: string;
+  /**
+   * The OCID of the compartment containing the security assessment.
+   */
+  "compartmentId"?: string;
 }

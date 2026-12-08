@@ -32,6 +32,10 @@ export interface AutoScalingConfigurationSummary {
    */
   "lifecycleState": string;
   /**
+   * Shape to be used for autoscale
+   */
+  "shape"?: string;
+  /**
    * A node type that is managed by an autoscale configuration. The only supported types are WORKER and COMPUTE_ONLY_WORKER.
    */
   "nodeType": string;

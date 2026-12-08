@@ -180,6 +180,10 @@ import * as ListWorkRequestLogsResponse from "./list-work-request-logs-response"
 export import ListWorkRequestLogsResponse = ListWorkRequestLogsResponse.ListWorkRequestLogsResponse;
 import * as ListWorkRequestsResponse from "./list-work-requests-response";
 export import ListWorkRequestsResponse = ListWorkRequestsResponse.ListWorkRequestsResponse;
+import * as MoveInstancesIntoCapacityReservationResponse from "./move-instances-into-capacity-reservation-response";
+export import MoveInstancesIntoCapacityReservationResponse = MoveInstancesIntoCapacityReservationResponse.MoveInstancesIntoCapacityReservationResponse;
+import * as MoveInstancesOutOfCapacityReservationResponse from "./move-instances-out-of-capacity-reservation-response";
+export import MoveInstancesOutOfCapacityReservationResponse = MoveInstancesOutOfCapacityReservationResponse.MoveInstancesOutOfCapacityReservationResponse;
 import * as RefreshConfidentialApplicationResponse from "./refresh-confidential-application-response";
 export import RefreshConfidentialApplicationResponse = RefreshConfidentialApplicationResponse.RefreshConfidentialApplicationResponse;
 import * as RefreshUpstTokenExchangeKeytabResponse from "./refresh-upst-token-exchange-keytab-response";

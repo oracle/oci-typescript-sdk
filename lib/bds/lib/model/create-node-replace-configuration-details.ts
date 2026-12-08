@@ -33,6 +33,10 @@ export interface CreateNodeReplaceConfigurationDetails {
    */
   "secretId"?: string;
   /**
+   * Shape to be used for node replacement
+   */
+  "shape"?: string;
+  /**
    * Type of compute instance health metric to use for node replacement
    */
   "metricType": string;

@@ -22,10 +22,6 @@ export interface UpdateFusionEnvironmentDetails {
    * FusionEnvironment Identifier, can be renamed
    */
   "displayName"?: string;
-  /**
-   * byok kms keyId
-   */
-  "kmsKeyId"?: string;
   "maintenancePolicy"?: model.MaintenancePolicy;
   /**
    * Language packs

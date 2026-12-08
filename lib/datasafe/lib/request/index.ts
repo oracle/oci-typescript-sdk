@@ -695,6 +695,8 @@ import * as ListTemplateAnalyticsRequest from "./list-template-analytics-request
 export import ListTemplateAnalyticsRequest = ListTemplateAnalyticsRequest.ListTemplateAnalyticsRequest;
 import * as ListTemplateAssociationAnalyticsRequest from "./list-template-association-analytics-request";
 export import ListTemplateAssociationAnalyticsRequest = ListTemplateAssociationAnalyticsRequest.ListTemplateAssociationAnalyticsRequest;
+import * as ListTrailDeviationsRequest from "./list-trail-deviations-request";
+export import ListTrailDeviationsRequest = ListTrailDeviationsRequest.ListTrailDeviationsRequest;
 import * as ListUnifiedAuditPoliciesRequest from "./list-unified-audit-policies-request";
 export import ListUnifiedAuditPoliciesRequest = ListUnifiedAuditPoliciesRequest.ListUnifiedAuditPoliciesRequest;
 import * as ListUnifiedAuditPolicyDefinitionsRequest from "./list-unified-audit-policy-definitions-request";

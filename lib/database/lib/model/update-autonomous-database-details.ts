@@ -168,17 +168,16 @@ Example: {@code {\"Department\": \"Finance\"}}
   "securityAttributes"?: { [key: string]: { [key: string]: any } };
   /**
     * The Autonomous AI Database workload type. The following values are valid:
-* - OLTP - indicates an Autonomous AI Transaction Processing database
+* <p>
+- OLTP - indicates an Autonomous AI Transaction Processing database
 * - DW - indicates an Autonomous AI Lakehouse database
 * - AJD - indicates an Autonomous AI JSON Database
-* - APEX - indicates an Autonomous AI Database with the Oracle APEX AI Application Development workload type.
+* - APEX - indicates an Autonomous AI Database with the Oracle APEX Application Development workload type.
 * - LH - indicates an Oracle Autonomous AI Lakehouse database
-* <p>
-**Note** Starting December 2026, DW will not be supported as a valid value for this parameter.
+* - VEC - indicates an Autonomous AI Vector Database
 * When creating an Autonomous AI Database, if this parameter is not specified, the default value is {@code OLTP}.
 * <p>
-
-* This cannot be updated in parallel with any of the following: licenseModel, dbEdition, cpuCoreCount, computeCount, computeModel, adminPassword, whitelistedIps, isMTLSConnectionRequired, privateEndpointLabel, nsgIds, dbVersion, isRefreshable, dbName, scheduledOperations, dbToolsDetails, isLocalDataGuardEnabled, or isFreeTier.
+This cannot be updated in parallel with any of the following: licenseModel, dbEdition, cpuCoreCount, computeCount, computeModel, adminPassword, whitelistedIps, isMTLSConnectionRequired, privateEndpointLabel, nsgIds, dbVersion, isRefreshable, dbName, scheduledOperations, dbToolsDetails, isLocalDataGuardEnabled, or isFreeTier.
 * 
     */
   "dbWorkload"?: UpdateAutonomousDatabaseDetails.DbWorkload;
@@ -501,7 +500,8 @@ export namespace UpdateAutonomousDatabaseDetails {
     Dw = "DW",
     Ajd = "AJD",
     Apex = "APEX",
-    Lh = "LH"
+    Lh = "LH",
+    Vec = "VEC"
   }
 
   export enum LicenseModel {

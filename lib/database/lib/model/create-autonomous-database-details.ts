@@ -20,6 +20,8 @@ import common = require("oci-common");
  *
  */
 export interface CreateAutonomousDatabaseDetails extends model.CreateAutonomousDatabaseBase {
+  "vectorUserConfig"?: model.VectorUserConfig;
+
   "source": string;
 }
 
@@ -32,7 +34,11 @@ export namespace CreateAutonomousDatabaseDetails {
       ...(isParentJsonObj
         ? obj
         : (model.CreateAutonomousDatabaseBase.getJsonObj(obj) as CreateAutonomousDatabaseDetails)),
-      ...{}
+      ...{
+        "vectorUserConfig": obj.vectorUserConfig
+          ? model.VectorUserConfig.getJsonObj(obj.vectorUserConfig)
+          : undefined
+      }
     };
 
     return jsonObj;
@@ -48,7 +54,11 @@ export namespace CreateAutonomousDatabaseDetails {
         : (model.CreateAutonomousDatabaseBase.getDeserializedJsonObj(
             obj
           ) as CreateAutonomousDatabaseDetails)),
-      ...{}
+      ...{
+        "vectorUserConfig": obj.vectorUserConfig
+          ? model.VectorUserConfig.getDeserializedJsonObj(obj.vectorUserConfig)
+          : undefined
+      }
     };
 
     return jsonObj;

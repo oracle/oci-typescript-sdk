@@ -67,6 +67,8 @@ import * as ListWorkRequestsResponse from "./list-work-requests-response";
 export import ListWorkRequestsResponse = ListWorkRequestsResponse.ListWorkRequestsResponse;
 import * as ScheduleProtectedDatabaseDeletionResponse from "./schedule-protected-database-deletion-response";
 export import ScheduleProtectedDatabaseDeletionResponse = ScheduleProtectedDatabaseDeletionResponse.ScheduleProtectedDatabaseDeletionResponse;
+import * as SummarizeProtectedDatabaseAnalyticsResponse from "./summarize-protected-database-analytics-response";
+export import SummarizeProtectedDatabaseAnalyticsResponse = SummarizeProtectedDatabaseAnalyticsResponse.SummarizeProtectedDatabaseAnalyticsResponse;
 import * as UpdateLongTermBackupResponse from "./update-long-term-backup-response";
 export import UpdateLongTermBackupResponse = UpdateLongTermBackupResponse.UpdateLongTermBackupResponse;
 import * as UpdateProtectedDatabaseResponse from "./update-protected-database-response";
