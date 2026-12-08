@@ -30,6 +30,7 @@ export interface ManagementPolicy {
     | model.WeeklyBackupPolicy
     | model.NoneBackupPolicy
     | model.MonthlyBackupPolicy;
+  "autoscalingPolicy"?: model.AutoscalingPolicy;
   "pitrPolicy"?: model.StandardPitrPolicy | model.NonePitrPolicy;
 }
 
@@ -40,6 +41,9 @@ export namespace ManagementPolicy {
       ...{
         "backupPolicy": obj.backupPolicy
           ? model.BackupPolicy.getJsonObj(obj.backupPolicy)
+          : undefined,
+        "autoscalingPolicy": obj.autoscalingPolicy
+          ? model.AutoscalingPolicy.getJsonObj(obj.autoscalingPolicy)
           : undefined,
         "pitrPolicy": obj.pitrPolicy ? model.PitrPolicy.getJsonObj(obj.pitrPolicy) : undefined
       }
@@ -53,6 +57,9 @@ export namespace ManagementPolicy {
       ...{
         "backupPolicy": obj.backupPolicy
           ? model.BackupPolicy.getDeserializedJsonObj(obj.backupPolicy)
+          : undefined,
+        "autoscalingPolicy": obj.autoscalingPolicy
+          ? model.AutoscalingPolicy.getDeserializedJsonObj(obj.autoscalingPolicy)
           : undefined,
         "pitrPolicy": obj.pitrPolicy
           ? model.PitrPolicy.getDeserializedJsonObj(obj.pitrPolicy)

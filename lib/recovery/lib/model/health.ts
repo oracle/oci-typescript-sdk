@@ -21,6 +21,7 @@ export enum Health {
   Protected = "PROTECTED",
   Warning = "WARNING",
   Alert = "ALERT",
+  Unknown = "UNKNOWN",
 
   /**
    * This value is used if a service returns a value for this enum that is not recognized by this

@@ -41,6 +41,13 @@ export interface UpdateAuditProfileDetails {
    */
   "isOverrideGlobalPaidUsage"?: boolean;
   /**
+   * Indicates whether audit collection should continue on a target database audit trail
+   * after the target database is removed from this target database group.
+   * This property applies only to target database group audit profiles.
+   *
+   */
+  "isAuditTrailCollectionContinuedAfterMemberRemoval"?: boolean;
+  /**
     * Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. For more information, see [Resource Tags](https://docs.oracle.com/iaas/Content/General/Concepts/resourcetags.htm)
 * <p>
 Example: {@code {\"Department\": \"Finance\"}}

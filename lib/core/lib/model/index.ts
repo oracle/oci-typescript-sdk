@@ -1357,6 +1357,8 @@ import * as DhcpDnsOption from "./dhcp-dns-option";
 export import DhcpDnsOption = DhcpDnsOption.DhcpDnsOption;
 import * as DhcpSearchDomainOption from "./dhcp-search-domain-option";
 export import DhcpSearchDomainOption = DhcpSearchDomainOption.DhcpSearchDomainOption;
+import * as DiagnosticRebootActionDetails from "./diagnostic-reboot-action-details";
+export import DiagnosticRebootActionDetails = DiagnosticRebootActionDetails.DiagnosticRebootActionDetails;
 import * as DrgAttachmentIdDrgRouteDistributionMatchCriteria from "./drg-attachment-id-drg-route-distribution-match-criteria";
 export import DrgAttachmentIdDrgRouteDistributionMatchCriteria = DrgAttachmentIdDrgRouteDistributionMatchCriteria.DrgAttachmentIdDrgRouteDistributionMatchCriteria;
 import * as DrgAttachmentMatchAllDrgRouteDistributionMatchCriteria from "./drg-attachment-match-all-drg-route-distribution-match-criteria";

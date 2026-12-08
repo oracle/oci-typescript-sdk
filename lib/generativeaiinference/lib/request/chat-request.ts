@@ -34,4 +34,8 @@ export interface ChatRequest extends common.BaseRequest {
    * The client request ID for tracing.
    */
   "opcRequestId"?: string;
+  /**
+   * Optional JSON metadata used to select a Guardrails system version, for example {@code {\"guardrailVersion\":\"1.1.2\"}}.
+   */
+  "opcGuardrailMetadata"?: string;
 }

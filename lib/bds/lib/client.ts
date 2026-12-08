@@ -7902,6 +7902,158 @@ export class BdsClient {
   }
 
   /**
+   * Moves all existing Compute instances belonging to the BDS cluster into the Compute capacity reservations referenced by the cluster's current active BDS capacity reservation configuration
+   *
+   * This operation does not retry by default if the user has not defined a retry configuration.
+   * @param MoveInstancesIntoCapacityReservationRequest
+   * @return MoveInstancesIntoCapacityReservationResponse
+   * @throws OciError when an error occurs
+   * @example Click {@link https://docs.oracle.com/en-us/iaas/tools/typescript-sdk-examples/latest/bds/MoveInstancesIntoCapacityReservation.ts.html |here} to see how to use MoveInstancesIntoCapacityReservation API.
+   */
+  public async moveInstancesIntoCapacityReservation(
+    moveInstancesIntoCapacityReservationRequest: requests.MoveInstancesIntoCapacityReservationRequest
+  ): Promise<responses.MoveInstancesIntoCapacityReservationResponse> {
+    if (this.logger)
+      this.logger.debug("Calling operation BdsClient#moveInstancesIntoCapacityReservation.");
+    const operationName = "moveInstancesIntoCapacityReservation";
+    const apiReferenceLink =
+      "https://docs.oracle.com/iaas/api/#/en/bigdata/20190531/BdsInstance/MoveInstancesIntoCapacityReservation";
+    const pathParams = {
+      "{bdsInstanceId}": moveInstancesIntoCapacityReservationRequest.bdsInstanceId
+    };
+
+    const queryParams = {};
+
+    let headerParams = {
+      "Content-Type": common.Constants.APPLICATION_JSON,
+      "opc-request-id": moveInstancesIntoCapacityReservationRequest.opcRequestId,
+      "if-match": moveInstancesIntoCapacityReservationRequest.ifMatch,
+      "opc-retry-token": moveInstancesIntoCapacityReservationRequest.opcRetryToken
+    };
+
+    const specRetryConfiguration = common.NoRetryConfigurationDetails;
+    const retrier = GenericRetrier.createPreferredRetrier(
+      this._clientConfiguration ? this._clientConfiguration.retryConfiguration : undefined,
+      moveInstancesIntoCapacityReservationRequest.retryConfiguration,
+      specRetryConfiguration
+    );
+    if (this.logger) retrier.logger = this.logger;
+    const request = await composeRequest({
+      baseEndpoint: this._endpoint,
+      defaultHeaders: this._defaultHeaders,
+      path: "/bdsInstances/{bdsInstanceId}/actions/moveInstancesIntoCapacityReservation",
+      method: "POST",
+      pathParams: pathParams,
+      headerParams: headerParams,
+      queryParams: queryParams
+    });
+    try {
+      const response = await retrier.makeServiceCall(
+        this._httpClient,
+        request,
+        this.targetService,
+        operationName,
+        apiReferenceLink
+      );
+      const sdkResponse = composeResponse({
+        responseObject: <responses.MoveInstancesIntoCapacityReservationResponse>{},
+        responseHeaders: [
+          {
+            value: response.headers.get("opc-request-id"),
+            key: "opcRequestId",
+            dataType: "string"
+          },
+          {
+            value: response.headers.get("opc-work-request-id"),
+            key: "opcWorkRequestId",
+            dataType: "string"
+          }
+        ]
+      });
+
+      return sdkResponse;
+    } catch (err) {
+      throw err;
+    }
+  }
+
+  /**
+   * Moves all existing Compute instances belonging to the BDS cluster out of their Compute capacity reservations and into the on-demand capacity.
+   *
+   * This operation does not retry by default if the user has not defined a retry configuration.
+   * @param MoveInstancesOutOfCapacityReservationRequest
+   * @return MoveInstancesOutOfCapacityReservationResponse
+   * @throws OciError when an error occurs
+   * @example Click {@link https://docs.oracle.com/en-us/iaas/tools/typescript-sdk-examples/latest/bds/MoveInstancesOutOfCapacityReservation.ts.html |here} to see how to use MoveInstancesOutOfCapacityReservation API.
+   */
+  public async moveInstancesOutOfCapacityReservation(
+    moveInstancesOutOfCapacityReservationRequest: requests.MoveInstancesOutOfCapacityReservationRequest
+  ): Promise<responses.MoveInstancesOutOfCapacityReservationResponse> {
+    if (this.logger)
+      this.logger.debug("Calling operation BdsClient#moveInstancesOutOfCapacityReservation.");
+    const operationName = "moveInstancesOutOfCapacityReservation";
+    const apiReferenceLink =
+      "https://docs.oracle.com/iaas/api/#/en/bigdata/20190531/BdsInstance/MoveInstancesOutOfCapacityReservation";
+    const pathParams = {
+      "{bdsInstanceId}": moveInstancesOutOfCapacityReservationRequest.bdsInstanceId
+    };
+
+    const queryParams = {};
+
+    let headerParams = {
+      "Content-Type": common.Constants.APPLICATION_JSON,
+      "opc-request-id": moveInstancesOutOfCapacityReservationRequest.opcRequestId,
+      "if-match": moveInstancesOutOfCapacityReservationRequest.ifMatch,
+      "opc-retry-token": moveInstancesOutOfCapacityReservationRequest.opcRetryToken
+    };
+
+    const specRetryConfiguration = common.NoRetryConfigurationDetails;
+    const retrier = GenericRetrier.createPreferredRetrier(
+      this._clientConfiguration ? this._clientConfiguration.retryConfiguration : undefined,
+      moveInstancesOutOfCapacityReservationRequest.retryConfiguration,
+      specRetryConfiguration
+    );
+    if (this.logger) retrier.logger = this.logger;
+    const request = await composeRequest({
+      baseEndpoint: this._endpoint,
+      defaultHeaders: this._defaultHeaders,
+      path: "/bdsInstances/{bdsInstanceId}/actions/moveInstancesOutOfCapacityReservation",
+      method: "POST",
+      pathParams: pathParams,
+      headerParams: headerParams,
+      queryParams: queryParams
+    });
+    try {
+      const response = await retrier.makeServiceCall(
+        this._httpClient,
+        request,
+        this.targetService,
+        operationName,
+        apiReferenceLink
+      );
+      const sdkResponse = composeResponse({
+        responseObject: <responses.MoveInstancesOutOfCapacityReservationResponse>{},
+        responseHeaders: [
+          {
+            value: response.headers.get("opc-request-id"),
+            key: "opcRequestId",
+            dataType: "string"
+          },
+          {
+            value: response.headers.get("opc-work-request-id"),
+            key: "opcWorkRequestId",
+            dataType: "string"
+          }
+        ]
+      });
+
+      return sdkResponse;
+    } catch (err) {
+      throw err;
+    }
+  }
+
+  /**
    * Refresh confidential application for the given identity configuration in case of any update to the confidential application (e.g. regenerated client secret)
    * This operation does not retry by default if the user has not defined a retry configuration.
    * @param RefreshConfidentialApplicationRequest

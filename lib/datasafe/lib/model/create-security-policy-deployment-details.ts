@@ -43,6 +43,13 @@ export interface CreateSecurityPolicyDeploymentDetails {
    */
   "securityPolicyId": string;
   /**
+   * Specifies the policy conditions that can be overridden on the target during deployment.
+   *
+   */
+  "overridePolicyConditions"?: Array<
+    CreateSecurityPolicyDeploymentDetails.OverridePolicyConditions
+  >;
+  /**
     * Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace. For more information, see [Resource Tags](https://docs.oracle.com/iaas/Content/General/Concepts/resourcetags.htm)
 * <p>
 Example: {@code {\"Department\": \"Finance\"}}
@@ -58,6 +65,10 @@ Example: {@code {\"Department\": \"Finance\"}}
 }
 
 export namespace CreateSecurityPolicyDeploymentDetails {
+  export enum OverridePolicyConditions {
+    UnifiedAuditPolicy = "UNIFIED_AUDIT_POLICY"
+  }
+
   export function getJsonObj(obj: CreateSecurityPolicyDeploymentDetails): object {
     const jsonObj = { ...obj, ...{} };
 

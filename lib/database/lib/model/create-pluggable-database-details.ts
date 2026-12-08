@@ -70,6 +70,7 @@ Example: {@code {\"Department\": \"Finance\"}}
    *
    */
   "definedTags"?: { [key: string]: { [key: string]: any } };
+  "workloadIdentityConfig"?: model.WorkloadIdentityConfigDetails;
 }
 
 export namespace CreatePluggableDatabaseDetails {
@@ -79,6 +80,10 @@ export namespace CreatePluggableDatabaseDetails {
       ...{
         "pdbCreationTypeDetails": obj.pdbCreationTypeDetails
           ? model.CreatePluggableDatabaseCreationTypeDetails.getJsonObj(obj.pdbCreationTypeDetails)
+          : undefined,
+
+        "workloadIdentityConfig": obj.workloadIdentityConfig
+          ? model.WorkloadIdentityConfigDetails.getJsonObj(obj.workloadIdentityConfig)
           : undefined
       }
     };
@@ -93,6 +98,10 @@ export namespace CreatePluggableDatabaseDetails {
           ? model.CreatePluggableDatabaseCreationTypeDetails.getDeserializedJsonObj(
               obj.pdbCreationTypeDetails
             )
+          : undefined,
+
+        "workloadIdentityConfig": obj.workloadIdentityConfig
+          ? model.WorkloadIdentityConfigDetails.getDeserializedJsonObj(obj.workloadIdentityConfig)
           : undefined
       }
     };

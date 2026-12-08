@@ -34,6 +34,7 @@ This string is of the format: \"{day-of-week} {time-of-day}\".
     | model.WeeklyBackupPolicy
     | model.NoneBackupPolicy
     | model.MonthlyBackupPolicy;
+  "autoscalingPolicy"?: model.AutoscalingPolicy;
   "pitrPolicy"?: model.StandardPitrPolicy | model.NonePitrPolicy;
 }
 
@@ -44,6 +45,9 @@ export namespace ManagementPolicyDetails {
       ...{
         "backupPolicy": obj.backupPolicy
           ? model.BackupPolicy.getJsonObj(obj.backupPolicy)
+          : undefined,
+        "autoscalingPolicy": obj.autoscalingPolicy
+          ? model.AutoscalingPolicy.getJsonObj(obj.autoscalingPolicy)
           : undefined,
         "pitrPolicy": obj.pitrPolicy ? model.PitrPolicy.getJsonObj(obj.pitrPolicy) : undefined
       }
@@ -57,6 +61,9 @@ export namespace ManagementPolicyDetails {
       ...{
         "backupPolicy": obj.backupPolicy
           ? model.BackupPolicy.getDeserializedJsonObj(obj.backupPolicy)
+          : undefined,
+        "autoscalingPolicy": obj.autoscalingPolicy
+          ? model.AutoscalingPolicy.getDeserializedJsonObj(obj.autoscalingPolicy)
           : undefined,
         "pitrPolicy": obj.pitrPolicy
           ? model.PitrPolicy.getDeserializedJsonObj(obj.pitrPolicy)

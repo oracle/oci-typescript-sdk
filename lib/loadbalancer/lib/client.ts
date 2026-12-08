@@ -2354,6 +2354,83 @@ To delete a rule from a rule set, use the
   }
 
   /**
+   * Gets the ICMP ping response configuration for the specified load balancer.
+   * This operation does not retry by default if the user has not defined a retry configuration.
+   * @param GetIcmpConfigRequest
+   * @return GetIcmpConfigResponse
+   * @throws OciError when an error occurs
+   * @example Click {@link https://docs.oracle.com/en-us/iaas/tools/typescript-sdk-examples/latest/loadbalancer/GetIcmpConfig.ts.html |here} to see how to use GetIcmpConfig API.
+   */
+  public async getIcmpConfig(
+    getIcmpConfigRequest: requests.GetIcmpConfigRequest
+  ): Promise<responses.GetIcmpConfigResponse> {
+    if (this.logger) this.logger.debug("Calling operation LoadBalancerClient#getIcmpConfig.");
+    const operationName = "getIcmpConfig";
+    const apiReferenceLink =
+      "https://docs.oracle.com/iaas/api/#/en/loadbalancer/20170115/LoadBalancer/GetIcmpConfig";
+    const pathParams = {
+      "{loadBalancerId}": getIcmpConfigRequest.loadBalancerId
+    };
+
+    const queryParams = {};
+
+    let headerParams = {
+      "Content-Type": common.Constants.APPLICATION_JSON,
+      "opc-request-id": getIcmpConfigRequest.opcRequestId,
+      "if-none-match": getIcmpConfigRequest.ifNoneMatch
+    };
+
+    const specRetryConfiguration = common.NoRetryConfigurationDetails;
+    const retrier = GenericRetrier.createPreferredRetrier(
+      this._clientConfiguration ? this._clientConfiguration.retryConfiguration : undefined,
+      getIcmpConfigRequest.retryConfiguration,
+      specRetryConfiguration
+    );
+    if (this.logger) retrier.logger = this.logger;
+    const request = await composeRequest({
+      baseEndpoint: this._endpoint,
+      defaultHeaders: this._defaultHeaders,
+      path: "/loadBalancers/{loadBalancerId}/icmpConfig",
+      method: "GET",
+      pathParams: pathParams,
+      headerParams: headerParams,
+      queryParams: queryParams
+    });
+    try {
+      const response = await retrier.makeServiceCall(
+        this._httpClient,
+        request,
+        this.targetService,
+        operationName,
+        apiReferenceLink
+      );
+      const sdkResponse = composeResponse({
+        responseObject: <responses.GetIcmpConfigResponse>{},
+        body: await response.json(),
+        bodyKey: "icmpConfig",
+        bodyModel: model.IcmpConfig,
+        type: "model.IcmpConfig",
+        responseHeaders: [
+          {
+            value: response.headers.get("opc-request-id"),
+            key: "opcRequestId",
+            dataType: "string"
+          },
+          {
+            value: response.headers.get("eTag"),
+            key: "eTag",
+            dataType: "string"
+          }
+        ]
+      });
+
+      return sdkResponse;
+    } catch (err) {
+      throw err;
+    }
+  }
+
+  /**
    * Gets the specified load balancer's configuration information.
    * This operation does not retry by default if the user has not defined a retry configuration.
    * @param GetLoadBalancerRequest
@@ -4739,6 +4816,85 @@ To delete a rule from a rule set, use the
       );
       const sdkResponse = composeResponse({
         responseObject: <responses.UpdateHostnameResponse>{},
+        responseHeaders: [
+          {
+            value: response.headers.get("opc-work-request-id"),
+            key: "opcWorkRequestId",
+            dataType: "string"
+          },
+          {
+            value: response.headers.get("opc-request-id"),
+            key: "opcRequestId",
+            dataType: "string"
+          }
+        ]
+      });
+
+      return sdkResponse;
+    } catch (err) {
+      throw err;
+    }
+  }
+
+  /**
+   * Updates the backend set selection used to control whether the load balancer responds to ICMP echo (ping) requests.
+   * This operation does not retry by default if the user has not defined a retry configuration.
+   * @param UpdateIcmpConfigRequest
+   * @return UpdateIcmpConfigResponse
+   * @throws OciError when an error occurs
+   * @example Click {@link https://docs.oracle.com/en-us/iaas/tools/typescript-sdk-examples/latest/loadbalancer/UpdateIcmpConfig.ts.html |here} to see how to use UpdateIcmpConfig API.
+   */
+  public async updateIcmpConfig(
+    updateIcmpConfigRequest: requests.UpdateIcmpConfigRequest
+  ): Promise<responses.UpdateIcmpConfigResponse> {
+    if (this.logger) this.logger.debug("Calling operation LoadBalancerClient#updateIcmpConfig.");
+    const operationName = "updateIcmpConfig";
+    const apiReferenceLink =
+      "https://docs.oracle.com/iaas/api/#/en/loadbalancer/20170115/LoadBalancer/UpdateIcmpConfig";
+    const pathParams = {
+      "{loadBalancerId}": updateIcmpConfigRequest.loadBalancerId
+    };
+
+    const queryParams = {};
+
+    let headerParams = {
+      "Content-Type": common.Constants.APPLICATION_JSON,
+      "opc-request-id": updateIcmpConfigRequest.opcRequestId,
+      "opc-retry-token": updateIcmpConfigRequest.opcRetryToken,
+      "if-match": updateIcmpConfigRequest.ifMatch
+    };
+
+    const specRetryConfiguration = common.NoRetryConfigurationDetails;
+    const retrier = GenericRetrier.createPreferredRetrier(
+      this._clientConfiguration ? this._clientConfiguration.retryConfiguration : undefined,
+      updateIcmpConfigRequest.retryConfiguration,
+      specRetryConfiguration
+    );
+    if (this.logger) retrier.logger = this.logger;
+    const request = await composeRequest({
+      baseEndpoint: this._endpoint,
+      defaultHeaders: this._defaultHeaders,
+      path: "/loadBalancers/{loadBalancerId}/icmpConfig",
+      method: "PUT",
+      bodyContent: common.ObjectSerializer.serialize(
+        updateIcmpConfigRequest.updateIcmpConfigDetails,
+        "UpdateIcmpConfigDetails",
+        model.UpdateIcmpConfigDetails.getJsonObj
+      ),
+      pathParams: pathParams,
+      headerParams: headerParams,
+      queryParams: queryParams
+    });
+    try {
+      const response = await retrier.makeServiceCall(
+        this._httpClient,
+        request,
+        this.targetService,
+        operationName,
+        apiReferenceLink
+      );
+      const sdkResponse = composeResponse({
+        responseObject: <responses.UpdateIcmpConfigResponse>{},
         responseHeaders: [
           {
             value: response.headers.get("opc-work-request-id"),

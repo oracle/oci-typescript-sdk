@@ -38,6 +38,11 @@ export namespace PatchingConfigs {
             <model.DowntimeBasedPatchingConfigs>(<object>jsonObj),
             true
           );
+        case "NODE_BASED":
+          return model.NodeBasedPatchingConfigs.getJsonObj(
+            <model.NodeBasedPatchingConfigs>(<object>jsonObj),
+            true
+          );
         case "DOMAIN_BASED":
           return model.DomainBasedPatchingConfigs.getJsonObj(
             <model.DomainBasedPatchingConfigs>(<object>jsonObj),
@@ -63,6 +68,11 @@ export namespace PatchingConfigs {
         case "DOWNTIME_BASED":
           return model.DowntimeBasedPatchingConfigs.getDeserializedJsonObj(
             <model.DowntimeBasedPatchingConfigs>(<object>jsonObj),
+            true
+          );
+        case "NODE_BASED":
+          return model.NodeBasedPatchingConfigs.getDeserializedJsonObj(
+            <model.NodeBasedPatchingConfigs>(<object>jsonObj),
             true
           );
         case "DOMAIN_BASED":
