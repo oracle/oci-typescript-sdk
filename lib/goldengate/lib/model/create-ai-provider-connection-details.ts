@@ -31,6 +31,24 @@ export interface CreateAiProviderConnectionDetails extends model.CreateConnectio
 }
 
 export namespace CreateAiProviderConnectionDetails {
+  export function redactForLog(obj: CreateAiProviderConnectionDetails): object {
+    if (!obj || obj.connectionType !== "AI_PROVIDER") {
+      return model.CreateConnectionDetails.redactForLog(obj);
+    }
+    if (!obj) {
+      return {};
+    }
+    const redactedObj: { [key: string]: any } = { ...obj };
+
+    if (Object.prototype.hasOwnProperty.call(obj, "authDetails")) {
+      const value = obj.authDetails;
+      redactedObj["authDetails"] =
+        value == null ? value : model.CreateAiModelAuthDetails.redactForLog(value);
+    }
+
+    return redactedObj;
+  }
+
   export function getJsonObj(
     obj: CreateAiProviderConnectionDetails,
     isParentJsonObj?: boolean

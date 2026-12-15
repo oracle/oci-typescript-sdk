@@ -97,6 +97,28 @@ export interface CreateDatabricksEngineUserPrincipalOciObjectStorageConfigDetail
 }
 
 export namespace CreateDatabricksEngineUserPrincipalOciObjectStorageConfigDetails {
+  export function redactForLog(
+    obj: CreateDatabricksEngineUserPrincipalOciObjectStorageConfigDetails
+  ): object {
+    if (!obj || obj.authenticationType !== "USER_PRINCIPAL") {
+      return model.CreateDatabricksEngineOciObjectStorageConfigDetails.redactForLog(obj);
+    }
+    if (!obj) {
+      return {};
+    }
+    const redactedObj: { [key: string]: any } = { ...obj };
+
+    if (Object.prototype.hasOwnProperty.call(obj, "privateKeyFile")) {
+      redactedObj["privateKeyFile"] = "<redacted>";
+    }
+
+    if (Object.prototype.hasOwnProperty.call(obj, "privateKeyPassphrase")) {
+      redactedObj["privateKeyPassphrase"] = "<redacted>";
+    }
+
+    return redactedObj;
+  }
+
   export function getJsonObj(
     obj: CreateDatabricksEngineUserPrincipalOciObjectStorageConfigDetails,
     isParentJsonObj?: boolean

@@ -24,6 +24,20 @@ export interface SecurityUserAuthenticationDetails {
 }
 
 export namespace SecurityUserAuthenticationDetails {
+  export function redactForLog(obj: SecurityUserAuthenticationDetails): object {
+    if (!obj) {
+      return {};
+    }
+    const redactedObj: { [key: string]: any } = { ...obj };
+    if (Object.prototype.hasOwnProperty.call(obj, "userDetails")) {
+      const value = obj.userDetails;
+      redactedObj["userDetails"] =
+        value == null ? value : model.SecurityUserDetails.redactForLog(value);
+    }
+
+    return redactedObj;
+  }
+
   export function getJsonObj(obj: SecurityUserAuthenticationDetails): object {
     const jsonObj = {
       ...obj,

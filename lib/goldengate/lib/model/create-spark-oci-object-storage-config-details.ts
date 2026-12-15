@@ -23,6 +23,30 @@ export interface CreateSparkOciObjectStorageConfigDetails {
 }
 
 export namespace CreateSparkOciObjectStorageConfigDetails {
+  export function redactForLog(obj: CreateSparkOciObjectStorageConfigDetails): object {
+    if (obj && Object.prototype.hasOwnProperty.call(obj, "authenticationType")) {
+      switch (obj.authenticationType) {
+        case "CUSTOMER_SECRET_KEY":
+          return model.CreateSparkSecretKeyOciObjectStorageConfigDetails.redactForLog(
+            obj as model.CreateSparkSecretKeyOciObjectStorageConfigDetails
+          );
+        case "USER_PRINCIPAL":
+          return model.CreateSparkUserPrincipalOciObjectStorageConfigDetails.redactForLog(
+            obj as model.CreateSparkUserPrincipalOciObjectStorageConfigDetails
+          );
+        case "PRE_AUTHENTICATED_REQUEST":
+          return model.CreateSparkParOciObjectStorageConfigDetails.redactForLog(
+            obj as model.CreateSparkParOciObjectStorageConfigDetails
+          );
+      }
+    }
+    if (!obj) {
+      return {};
+    }
+    const redactedObj: { [key: string]: any } = { ...obj };
+    return redactedObj;
+  }
+
   export function getJsonObj(obj: CreateSparkOciObjectStorageConfigDetails): object {
     const jsonObj = { ...obj, ...{} };
 

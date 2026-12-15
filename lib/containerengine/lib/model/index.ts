@@ -104,6 +104,8 @@ import * as KubernetesNetworkConfig from "./kubernetes-network-config";
 export import KubernetesNetworkConfig = KubernetesNetworkConfig.KubernetesNetworkConfig;
 import * as KubernetesVersionsFilters from "./kubernetes-versions-filters";
 export import KubernetesVersionsFilters = KubernetesVersionsFilters.KubernetesVersionsFilters;
+import * as LoadBalancerSubnetSetDetails from "./load-balancer-subnet-set-details";
+export import LoadBalancerSubnetSetDetails = LoadBalancerSubnetSetDetails.LoadBalancerSubnetSetDetails;
 import * as NetworkLaunchType from "./network-launch-type";
 export import NetworkLaunchType = NetworkLaunchType.NetworkLaunchType;
 import * as Node from "./node";

@@ -26,6 +26,20 @@ export interface ResetMasterUserPasswordDetails {
 }
 
 export namespace ResetMasterUserPasswordDetails {
+  export function redactForLog(obj: ResetMasterUserPasswordDetails): object {
+    if (!obj) {
+      return {};
+    }
+    const redactedObj: { [key: string]: any } = { ...obj };
+    if (Object.prototype.hasOwnProperty.call(obj, "passwordDetails")) {
+      const value = obj.passwordDetails;
+      redactedObj["passwordDetails"] =
+        value == null ? value : model.PasswordDetails.redactForLog(value);
+    }
+
+    return redactedObj;
+  }
+
   export function getJsonObj(obj: ResetMasterUserPasswordDetails): object {
     const jsonObj = {
       ...obj,

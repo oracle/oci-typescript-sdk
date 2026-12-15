@@ -22,7 +22,10 @@ import common = require("oci-common");
  */
 export interface ClusterCreateOptions {
   /**
-   * The OCIDs of the subnets used for Kubernetes services load balancers.
+   * The OCIDs of the subnets used for Kubernetes services load balancers. This property is deprecated,
+   * use {@code serviceLbConfig.loadBalancerSubnetSets} instead. Only one of the
+   * serviceLbConfig.loadBalancerSubnetSets or serviceLbSubnetIds properties can be specified.
+   *
    */
   "serviceLbSubnetIds"?: Array<string>;
   /**

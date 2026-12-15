@@ -62,6 +62,21 @@ export namespace GenerateSubsettingHealthReportDetails {
     TablespaceCheck = "TABLESPACE_CHECK"
   }
 
+  export function redactForLog(obj: GenerateSubsettingHealthReportDetails): object {
+    if (!obj) {
+      return {};
+    }
+    const redactedObj: { [key: string]: any } = { ...obj };
+
+    if (Object.prototype.hasOwnProperty.call(obj, "targetCredentials")) {
+      const value = obj.targetCredentials;
+      redactedObj["targetCredentials"] =
+        value == null ? value : model.Credentials.redactForLog(value);
+    }
+
+    return redactedObj;
+  }
+
   export function getJsonObj(obj: GenerateSubsettingHealthReportDetails): object {
     const jsonObj = {
       ...obj,

@@ -57,6 +57,12 @@ export interface SummarizeDeployedApplicationUsageRequest extends common.BaseReq
    */
   "applicationName"?: string;
   /**
+   * Filter results with labels containing the given value.
+   * Multiple values are OR-ed.
+   *
+   */
+  "labelsContains"?: Array<string>;
+  /**
    * The start of the time period during which resources are searched (formatted according to [RFC3339](https://datatracker.ietf.org/doc/html/rfc3339)).
    */
   "timeStart"?: Date;

@@ -430,6 +430,23 @@ export namespace CreateAutonomousDatabaseBase {
     Regular = "REGULAR"
   }
 
+  export function redactForLog(obj: CreateAutonomousDatabaseBase): object {
+    if (obj && Object.prototype.hasOwnProperty.call(obj, "source")) {
+      switch (obj.source) {
+        case "NONE":
+          return model.CreateAutonomousDatabaseDetails.redactForLog(
+            obj as model.CreateAutonomousDatabaseDetails
+          );
+      }
+    }
+    if (!obj) {
+      return {};
+    }
+    const redactedObj: { [key: string]: any } = { ...obj };
+
+    return redactedObj;
+  }
+
   export function getJsonObj(obj: CreateAutonomousDatabaseBase): object {
     const jsonObj = {
       ...obj,

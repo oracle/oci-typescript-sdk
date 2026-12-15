@@ -124,6 +124,7 @@ export interface OpensearchClusterPipeline {
    *
    */
   "systemTags"?: { [key: string]: { [key: string]: any } };
+  "loggingConfig"?: model.LoggingConfig;
 }
 
 export namespace OpensearchClusterPipeline {
@@ -159,6 +160,10 @@ export namespace OpensearchClusterPipeline {
           ? obj.reverseConnectionEndpoints.map(item => {
               return model.OpensearchPipelineReverseConnectionEndpoint.getJsonObj(item);
             })
+          : undefined,
+
+        "loggingConfig": obj.loggingConfig
+          ? model.LoggingConfig.getJsonObj(obj.loggingConfig)
           : undefined
       }
     };
@@ -173,6 +178,10 @@ export namespace OpensearchClusterPipeline {
           ? obj.reverseConnectionEndpoints.map(item => {
               return model.OpensearchPipelineReverseConnectionEndpoint.getDeserializedJsonObj(item);
             })
+          : undefined,
+
+        "loggingConfig": obj.loggingConfig
+          ? model.LoggingConfig.getDeserializedJsonObj(obj.loggingConfig)
           : undefined
       }
     };

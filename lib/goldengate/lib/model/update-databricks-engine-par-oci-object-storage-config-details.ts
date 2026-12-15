@@ -41,6 +41,23 @@ export interface UpdateDatabricksEngineParOciObjectStorageConfigDetails
 }
 
 export namespace UpdateDatabricksEngineParOciObjectStorageConfigDetails {
+  export function redactForLog(
+    obj: UpdateDatabricksEngineParOciObjectStorageConfigDetails
+  ): object {
+    if (!obj || obj.authenticationType !== "PRE_AUTHENTICATED_REQUEST") {
+      return model.UpdateDatabricksEngineOciObjectStorageConfigDetails.redactForLog(obj);
+    }
+    if (!obj) {
+      return {};
+    }
+    const redactedObj: { [key: string]: any } = { ...obj };
+    if (Object.prototype.hasOwnProperty.call(obj, "parUrl")) {
+      redactedObj["parUrl"] = "<redacted>";
+    }
+
+    return redactedObj;
+  }
+
   export function getJsonObj(
     obj: UpdateDatabricksEngineParOciObjectStorageConfigDetails,
     isParentJsonObj?: boolean

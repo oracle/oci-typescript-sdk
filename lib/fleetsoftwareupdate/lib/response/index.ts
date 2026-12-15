@@ -93,6 +93,8 @@ import * as ListFsuJobsResponse from "./list-fsu-jobs-response";
 export import ListFsuJobsResponse = ListFsuJobsResponse.ListFsuJobsResponse;
 import * as ListFsuReadinessChecksResponse from "./list-fsu-readiness-checks-response";
 export import ListFsuReadinessChecksResponse = ListFsuReadinessChecksResponse.ListFsuReadinessChecksResponse;
+import * as ListReleaseVersionsResponse from "./list-release-versions-response";
+export import ListReleaseVersionsResponse = ListReleaseVersionsResponse.ListReleaseVersionsResponse;
 import * as ListWorkRequestErrorsResponse from "./list-work-request-errors-response";
 export import ListWorkRequestErrorsResponse = ListWorkRequestErrorsResponse.ListWorkRequestErrorsResponse;
 import * as ListWorkRequestLogsResponse from "./list-work-request-logs-response";

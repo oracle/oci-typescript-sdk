@@ -26,6 +26,20 @@ export interface PasswordDetails {
 }
 
 export namespace PasswordDetails {
+  export function redactForLog(obj: PasswordDetails): object {
+    if (obj && Object.prototype.hasOwnProperty.call(obj, "passwordType")) {
+      switch (obj.passwordType) {
+        case "PLAIN_TEXT":
+          return model.PlainTextPasswordDetails.redactForLog(obj as model.PlainTextPasswordDetails);
+      }
+    }
+    if (!obj) {
+      return {};
+    }
+    const redactedObj: { [key: string]: any } = { ...obj };
+    return redactedObj;
+  }
+
   export function getJsonObj(obj: PasswordDetails): object {
     const jsonObj = { ...obj, ...{} };
 

@@ -41,6 +41,19 @@ This cannot be used in conjunction with with OCI vault secrets (secretId).  When
 }
 
 export namespace VectorUserConfig {
+  export function redactForLog(obj: VectorUserConfig): object {
+    if (!obj) {
+      return {};
+    }
+    const redactedObj: { [key: string]: any } = { ...obj };
+
+    if (Object.prototype.hasOwnProperty.call(obj, "password")) {
+      redactedObj["password"] = "<redacted>";
+    }
+
+    return redactedObj;
+  }
+
   export function getJsonObj(obj: VectorUserConfig): object {
     const jsonObj = { ...obj, ...{} };
 

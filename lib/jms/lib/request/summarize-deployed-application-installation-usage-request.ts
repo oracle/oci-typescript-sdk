@@ -57,6 +57,12 @@ export interface SummarizeDeployedApplicationInstallationUsageRequest extends co
    */
   "applicationName"?: string;
   /**
+   * Filter results with labels containing the given value.
+   * Multiple values are OR-ed.
+   *
+   */
+  "labelsContains"?: Array<string>;
+  /**
    * Filter the list with application source path contains the given value.
    */
   "applicationSourcePathContains"?: string;

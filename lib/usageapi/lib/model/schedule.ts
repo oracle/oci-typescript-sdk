@@ -19,7 +19,7 @@ import common = require("oci-common");
  */
 export interface Schedule {
   /**
-   * The OCID representing a unique shedule.
+   * The OCID representing a unique schedule.
    */
   "id": string;
   /**
@@ -40,17 +40,38 @@ export interface Schedule {
    */
   "timeNextRun"?: Date;
   /**
+   * The scheduled report type.
+   * COST_ANALYSIS generates reports from a saved Cost Analysis report
+   * or inline query properties.
+   * INVOICE_RECONCILIATION generates reports using invoice-aware usage data.
+   *
+   */
+  "reportType"?: Schedule.ReportType;
+  /**
+   * The date and time after which no new scheduled runs are created. Defaults to one year after timeScheduled when omitted.
+   */
+  "timeScheduleEnded"?: Date;
+  /**
    * Specifies the supported output file format.
    */
   "outputFileFormat"?: Schedule.OutputFileFormat;
+  "outputOptions"?: model.OutputOptions;
   /**
-   * The saved report ID which can also be used to generate a query.
+   * The identifier of the saved Cost Analysis report used by this schedule.
+   * Populated only for schedules created using a saved report.
+   *
    */
   "savedReportId"?: string;
   /**
+   * The OCID of the billing invoice associated with this schedule.
+   * Populated only for INVOICE_RECONCILIATION schedules with ONETIME recurrence.
+   *
+   */
+  "invoiceId"?: string;
+  /**
    * Specifies the frequency according to when the schedule will be run,
    * in the x-obmcs-recurring-time format described in [RFC 5545 section 3.3.10](https://datatracker.ietf.org/doc/html/rfc5545#section-3.3.10).
-   * Supported values are : ONE_TIME, DAILY, WEEKLY and MONTHLY.
+   * Supported values are: ONETIME, DAILY, WEEKLY, MONTHLY for COST_ANALYSIS report type. ONETIME and EVERY_INVOICE for INVOICE_RECONCILIATION report type.
    *
    */
   "scheduleRecurrences": string;
@@ -86,9 +107,20 @@ export interface Schedule {
 }
 
 export namespace Schedule {
+  export enum ReportType {
+    CostAnalysis = "COST_ANALYSIS",
+    InvoiceReconciliation = "INVOICE_RECONCILIATION",
+    /**
+     * This value is used if a service returns a value for this enum that is not recognized by this
+     * version of the SDK.
+     */
+    UnknownValue = "UNKNOWN_VALUE"
+  }
+
   export enum OutputFileFormat {
     Csv = "CSV",
     Pdf = "PDF",
+    Parquet = "PARQUET",
     /**
      * This value is used if a service returns a value for this enum that is not recognized by this
      * version of the SDK.
@@ -114,6 +146,10 @@ export namespace Schedule {
           ? model.ResultLocation.getJsonObj(obj.resultLocation)
           : undefined,
 
+        "outputOptions": obj.outputOptions
+          ? model.OutputOptions.getJsonObj(obj.outputOptions)
+          : undefined,
+
         "queryProperties": obj.queryProperties
           ? model.QueryProperties.getJsonObj(obj.queryProperties)
           : undefined
@@ -128,6 +164,10 @@ export namespace Schedule {
       ...{
         "resultLocation": obj.resultLocation
           ? model.ResultLocation.getDeserializedJsonObj(obj.resultLocation)
+          : undefined,
+
+        "outputOptions": obj.outputOptions
+          ? model.OutputOptions.getDeserializedJsonObj(obj.outputOptions)
           : undefined,
 
         "queryProperties": obj.queryProperties

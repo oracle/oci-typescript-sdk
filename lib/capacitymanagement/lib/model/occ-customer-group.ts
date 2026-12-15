@@ -35,6 +35,10 @@ export interface OccCustomerGroup {
    */
   "description"?: string;
   /**
+   * Configuration values associated with the customer group.
+   */
+  "config"?: { [key: string]: any };
+  /**
    * The time when the customer group was created.
    */
   "timeCreated"?: Date;

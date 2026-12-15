@@ -72,6 +72,22 @@ export interface UpdateSparkSecretKeyOciObjectStorageConfigDetails
 }
 
 export namespace UpdateSparkSecretKeyOciObjectStorageConfigDetails {
+  export function redactForLog(obj: UpdateSparkSecretKeyOciObjectStorageConfigDetails): object {
+    if (!obj || obj.authenticationType !== "CUSTOMER_SECRET_KEY") {
+      return model.UpdateSparkOciObjectStorageConfigDetails.redactForLog(obj);
+    }
+    if (!obj) {
+      return {};
+    }
+    const redactedObj: { [key: string]: any } = { ...obj };
+
+    if (Object.prototype.hasOwnProperty.call(obj, "secretAccessKey")) {
+      redactedObj["secretAccessKey"] = "<redacted>";
+    }
+
+    return redactedObj;
+  }
+
   export function getJsonObj(
     obj: UpdateSparkSecretKeyOciObjectStorageConfigDetails,
     isParentJsonObj?: boolean

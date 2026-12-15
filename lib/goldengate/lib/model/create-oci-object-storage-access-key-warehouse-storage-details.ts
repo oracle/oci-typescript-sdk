@@ -52,6 +52,24 @@ export interface CreateOciObjectStorageAccessKeyWarehouseStorageDetails
 }
 
 export namespace CreateOciObjectStorageAccessKeyWarehouseStorageDetails {
+  export function redactForLog(
+    obj: CreateOciObjectStorageAccessKeyWarehouseStorageDetails
+  ): object {
+    if (!obj || obj.storageType !== "OCI_OBJECT_STORAGE_ACCESS_KEY") {
+      return model.CreateWarehouseStorageDetails.redactForLog(obj);
+    }
+    if (!obj) {
+      return {};
+    }
+    const redactedObj: { [key: string]: any } = { ...obj };
+
+    if (Object.prototype.hasOwnProperty.call(obj, "secretAccessKey")) {
+      redactedObj["secretAccessKey"] = "<redacted>";
+    }
+
+    return redactedObj;
+  }
+
   export function getJsonObj(
     obj: CreateOciObjectStorageAccessKeyWarehouseStorageDetails,
     isParentJsonObj?: boolean

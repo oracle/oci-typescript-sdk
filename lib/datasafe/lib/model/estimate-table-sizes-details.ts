@@ -28,6 +28,21 @@ export interface EstimateTableSizesDetails {
 }
 
 export namespace EstimateTableSizesDetails {
+  export function redactForLog(obj: EstimateTableSizesDetails): object {
+    if (!obj) {
+      return {};
+    }
+    const redactedObj: { [key: string]: any } = { ...obj };
+
+    if (Object.prototype.hasOwnProperty.call(obj, "targetCredentials")) {
+      const value = obj.targetCredentials;
+      redactedObj["targetCredentials"] =
+        value == null ? value : model.Credentials.redactForLog(value);
+    }
+
+    return redactedObj;
+  }
+
   export function getJsonObj(obj: EstimateTableSizesDetails): object {
     const jsonObj = {
       ...obj,
