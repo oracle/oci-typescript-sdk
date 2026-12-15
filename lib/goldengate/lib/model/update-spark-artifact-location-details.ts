@@ -36,6 +36,23 @@ When set to {@code true}, the existing file or object is replaced with the newly
 }
 
 export namespace UpdateSparkArtifactLocationDetails {
+  export function redactForLog(obj: UpdateSparkArtifactLocationDetails): object {
+    if (obj && Object.prototype.hasOwnProperty.call(obj, "locationType")) {
+      switch (obj.locationType) {
+        case "OCI_OBJECT_STORAGE":
+          return model.UpdateOciObjectStorageSparkArtifactLocationDetails.redactForLog(
+            obj as model.UpdateOciObjectStorageSparkArtifactLocationDetails
+          );
+      }
+    }
+    if (!obj) {
+      return {};
+    }
+    const redactedObj: { [key: string]: any } = { ...obj };
+
+    return redactedObj;
+  }
+
   export function getJsonObj(obj: UpdateSparkArtifactLocationDetails): object {
     const jsonObj = { ...obj, ...{} };
 

@@ -52,6 +52,26 @@ export interface CreateAzureStorageIcebergStorageDetails extends model.CreateIce
 }
 
 export namespace CreateAzureStorageIcebergStorageDetails {
+  export function redactForLog(obj: CreateAzureStorageIcebergStorageDetails): object {
+    if (!obj || obj.storageType !== "AZURE_STORAGE") {
+      return model.CreateIcebergStorageDetails.redactForLog(obj);
+    }
+    if (!obj) {
+      return {};
+    }
+    const redactedObj: { [key: string]: any } = { ...obj };
+
+    if (Object.prototype.hasOwnProperty.call(obj, "accountKey")) {
+      redactedObj["accountKey"] = "<redacted>";
+    }
+
+    if (Object.prototype.hasOwnProperty.call(obj, "properties")) {
+      redactedObj["properties"] = "<redacted>";
+    }
+
+    return redactedObj;
+  }
+
   export function getJsonObj(
     obj: CreateAzureStorageIcebergStorageDetails,
     isParentJsonObj?: boolean

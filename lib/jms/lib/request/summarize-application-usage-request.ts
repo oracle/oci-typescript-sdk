@@ -108,4 +108,10 @@ export interface SummarizeApplicationUsageRequest extends common.BaseRequest {
    *
    */
   "libraryKey"?: string;
+  /**
+   * Filter results with labels containing the given value.
+   * Multiple values are OR-ed.
+   *
+   */
+  "labelsContains"?: Array<string>;
 }

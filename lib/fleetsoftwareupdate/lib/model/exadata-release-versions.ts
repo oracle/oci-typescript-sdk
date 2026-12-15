@@ -39,6 +39,7 @@ export enum ExadataReleaseVersions {
   ExaOl8241 = "EXA_OL_8_24_1",
   ExaOl8251 = "EXA_OL_8_25_1",
   ExaOl8252 = "EXA_OL_8_25_2",
+  Custom = "CUSTOM",
 
   /**
    * This value is used if a service returns a value for this enum that is not recognized by this

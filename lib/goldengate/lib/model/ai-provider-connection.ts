@@ -42,6 +42,24 @@ export namespace AiProviderConnection {
     UnknownValue = "UNKNOWN_VALUE"
   }
 
+  export function redactForLog(obj: AiProviderConnection): object {
+    if (!obj || obj.connectionType !== "AI_PROVIDER") {
+      return model.Connection.redactForLog(obj);
+    }
+    if (!obj) {
+      return {};
+    }
+    const redactedObj: { [key: string]: any } = { ...obj };
+
+    if (Object.prototype.hasOwnProperty.call(obj, "authDetails")) {
+      const value = obj.authDetails;
+      redactedObj["authDetails"] =
+        value == null ? value : model.AiModelAuthDetails.redactForLog(value);
+    }
+
+    return redactedObj;
+  }
+
   export function getJsonObj(obj: AiProviderConnection, isParentJsonObj?: boolean): object {
     const jsonObj = {
       ...(isParentJsonObj ? obj : (model.Connection.getJsonObj(obj) as AiProviderConnection)),

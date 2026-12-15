@@ -3447,6 +3447,86 @@ export class FleetSoftwareUpdateClient {
   }
 
   /**
+   * Lists release version tokens.
+   *
+   * This operation uses {@link common.OciSdkDefaultRetryConfiguration} by default if no retry configuration is defined by the user.
+   * @param ListReleaseVersionsRequest
+   * @return ListReleaseVersionsResponse
+   * @throws OciError when an error occurs
+   * @example Click {@link https://docs.oracle.com/en-us/iaas/tools/typescript-sdk-examples/latest/fleetsoftwareupdate/ListReleaseVersions.ts.html |here} to see how to use ListReleaseVersions API.
+   */
+  public async listReleaseVersions(
+    listReleaseVersionsRequest: requests.ListReleaseVersionsRequest
+  ): Promise<responses.ListReleaseVersionsResponse> {
+    if (this.logger)
+      this.logger.debug("Calling operation FleetSoftwareUpdateClient#listReleaseVersions.");
+    const operationName = "listReleaseVersions";
+    const apiReferenceLink = "";
+    const pathParams = {};
+
+    const queryParams = {
+      "versionType": listReleaseVersionsRequest.versionType,
+      "majorFamily": listReleaseVersionsRequest.majorFamily,
+      "limit": listReleaseVersionsRequest.limit,
+      "page": listReleaseVersionsRequest.page
+    };
+
+    let headerParams = {
+      "Content-Type": common.Constants.APPLICATION_JSON,
+      "opc-request-id": listReleaseVersionsRequest.opcRequestId
+    };
+
+    const specRetryConfiguration = common.OciSdkDefaultRetryConfiguration;
+    const retrier = GenericRetrier.createPreferredRetrier(
+      this._clientConfiguration ? this._clientConfiguration.retryConfiguration : undefined,
+      listReleaseVersionsRequest.retryConfiguration,
+      specRetryConfiguration
+    );
+    if (this.logger) retrier.logger = this.logger;
+    const request = await composeRequest({
+      baseEndpoint: this._endpoint,
+      defaultHeaders: this._defaultHeaders,
+      path: "/releaseVersions",
+      method: "GET",
+      pathParams: pathParams,
+      headerParams: headerParams,
+      queryParams: queryParams
+    });
+    try {
+      const response = await retrier.makeServiceCall(
+        this._httpClient,
+        request,
+        this.targetService,
+        operationName,
+        apiReferenceLink
+      );
+      const sdkResponse = composeResponse({
+        responseObject: <responses.ListReleaseVersionsResponse>{},
+        body: await response.json(),
+        bodyKey: "releaseVersionCollection",
+        bodyModel: model.ReleaseVersionCollection,
+        type: "model.ReleaseVersionCollection",
+        responseHeaders: [
+          {
+            value: response.headers.get("opc-request-id"),
+            key: "opcRequestId",
+            dataType: "string"
+          },
+          {
+            value: response.headers.get("opc-next-page"),
+            key: "opcNextPage",
+            dataType: "string"
+          }
+        ]
+      });
+
+      return sdkResponse;
+    } catch (err) {
+      throw err;
+    }
+  }
+
+  /**
    * Returns a paginated list of errors for a specified Work Request..
    *
    * This operation uses {@link common.OciSdkDefaultRetryConfiguration} by default if no retry configuration is defined by the user.

@@ -52,6 +52,12 @@ CREATED -> A demand signal is by default created in this state.
    */
   "description"?: string;
   /**
+   * Unique serial number assigned to the demand signal.
+   * Demand signals created for canary/demo customer groups always use serial number 0.
+   *  Note: Numbers greater than Number.MAX_SAFE_INTEGER will result in rounding issues.
+   */
+  "serialNumber"?: number;
+  /**
    * The current lifecycle state of the resource.
    *
    */
@@ -74,6 +80,10 @@ CREATED -> A demand signal is by default created in this state.
    *
    */
   "systemTags"?: { [key: string]: { [key: string]: any } };
+  /**
+   * The API used to create this demand signal, derived from its creation audit event. CUSTOMER means the customer API; OBO means the internal API. Absent when no creation audit event identifies the source.
+   */
+  "creationSource"?: OccmDemandSignal.CreationSource;
   /**
    * The time when the demand signal was created.
    *
@@ -108,6 +118,16 @@ export namespace OccmDemandSignal {
     Deleted = "DELETED",
     Deleting = "DELETING",
     Failed = "FAILED",
+    /**
+     * This value is used if a service returns a value for this enum that is not recognized by this
+     * version of the SDK.
+     */
+    UnknownValue = "UNKNOWN_VALUE"
+  }
+
+  export enum CreationSource {
+    Customer = "CUSTOMER",
+    Obo = "OBO",
     /**
      * This value is used if a service returns a value for this enum that is not recognized by this
      * version of the SDK.

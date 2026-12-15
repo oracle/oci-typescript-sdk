@@ -98,16 +98,31 @@ export interface OpensearchClusterPipelineSummary {
    *
    */
   "systemTags"?: { [key: string]: { [key: string]: any } };
+  "loggingConfig"?: model.LoggingConfig;
 }
 
 export namespace OpensearchClusterPipelineSummary {
   export function getJsonObj(obj: OpensearchClusterPipelineSummary): object {
-    const jsonObj = { ...obj, ...{} };
+    const jsonObj = {
+      ...obj,
+      ...{
+        "loggingConfig": obj.loggingConfig
+          ? model.LoggingConfig.getJsonObj(obj.loggingConfig)
+          : undefined
+      }
+    };
 
     return jsonObj;
   }
   export function getDeserializedJsonObj(obj: OpensearchClusterPipelineSummary): object {
-    const jsonObj = { ...obj, ...{} };
+    const jsonObj = {
+      ...obj,
+      ...{
+        "loggingConfig": obj.loggingConfig
+          ? model.LoggingConfig.getDeserializedJsonObj(obj.loggingConfig)
+          : undefined
+      }
+    };
 
     return jsonObj;
   }

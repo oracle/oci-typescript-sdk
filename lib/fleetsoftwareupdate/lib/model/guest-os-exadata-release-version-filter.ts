@@ -27,6 +27,14 @@ export interface GuestOsExadataReleaseVersionFilter extends model.GuestOsFleetDi
    *
    */
   "exadataReleases": Array<GuestOsExadataReleaseVersionFilter.ExadataReleases>;
+  /**
+   * Forward-compatible Exadata release versions to include when discovering Exadata VM Cluster targets for Guest OS updates.
+   * Applicable only when 'exadataReleases' contains CUSTOM.
+   * Specify values in the format EXA_OL_<OracleLinux majorVersion>_<Exadata major release version>_<Exadata patch release version>, for example EXA_OL_8_26_1.
+   * Supported values can be obtained by calling the ListReleaseVersions API with versionType EXADATA_RELEASE_VERSION.
+   *
+   */
+  "customExadataReleases"?: Array<string>;
 
   "type": string;
 }
@@ -48,6 +56,7 @@ export namespace GuestOsExadataReleaseVersionFilter {
     ExaOl8241 = "EXA_OL_8_24_1",
     ExaOl8251 = "EXA_OL_8_25_1",
     ExaOl8252 = "EXA_OL_8_25_2",
+    Custom = "CUSTOM",
     /**
      * This value is used if a service returns a value for this enum that is not recognized by this
      * version of the SDK.

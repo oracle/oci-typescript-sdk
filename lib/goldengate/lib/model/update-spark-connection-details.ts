@@ -220,6 +220,52 @@ Deprecated: This field is deprecated and replaced by \"sslKeyPasswordSecretId\".
 }
 
 export namespace UpdateSparkConnectionDetails {
+  export function redactForLog(obj: UpdateSparkConnectionDetails): object {
+    if (!obj || obj.connectionType !== "SPARK") {
+      return model.UpdateConnectionDetails.redactForLog(obj);
+    }
+    if (!obj) {
+      return {};
+    }
+    const redactedObj: { [key: string]: any } = { ...obj };
+
+    if (Object.prototype.hasOwnProperty.call(obj, "authSecret")) {
+      redactedObj["authSecret"] = "<redacted>";
+    }
+
+    if (Object.prototype.hasOwnProperty.call(obj, "restAuthSecretKey")) {
+      redactedObj["restAuthSecretKey"] = "<redacted>";
+    }
+
+    if (Object.prototype.hasOwnProperty.call(obj, "trustStore")) {
+      redactedObj["trustStore"] = "<redacted>";
+    }
+
+    if (Object.prototype.hasOwnProperty.call(obj, "trustStorePassword")) {
+      redactedObj["trustStorePassword"] = "<redacted>";
+    }
+
+    if (Object.prototype.hasOwnProperty.call(obj, "keyStore")) {
+      redactedObj["keyStore"] = "<redacted>";
+    }
+
+    if (Object.prototype.hasOwnProperty.call(obj, "keyStorePassword")) {
+      redactedObj["keyStorePassword"] = "<redacted>";
+    }
+
+    if (Object.prototype.hasOwnProperty.call(obj, "sslKeyPassword")) {
+      redactedObj["sslKeyPassword"] = "<redacted>";
+    }
+
+    if (Object.prototype.hasOwnProperty.call(obj, "artifactLocation")) {
+      const value = obj.artifactLocation;
+      redactedObj["artifactLocation"] =
+        value == null ? value : model.UpdateSparkArtifactLocationDetails.redactForLog(value);
+    }
+
+    return redactedObj;
+  }
+
   export function getJsonObj(obj: UpdateSparkConnectionDetails, isParentJsonObj?: boolean): object {
     const jsonObj = {
       ...(isParentJsonObj

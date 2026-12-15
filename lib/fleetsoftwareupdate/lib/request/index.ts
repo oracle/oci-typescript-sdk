@@ -93,6 +93,8 @@ import * as ListFsuJobsRequest from "./list-fsu-jobs-request";
 export import ListFsuJobsRequest = ListFsuJobsRequest.ListFsuJobsRequest;
 import * as ListFsuReadinessChecksRequest from "./list-fsu-readiness-checks-request";
 export import ListFsuReadinessChecksRequest = ListFsuReadinessChecksRequest.ListFsuReadinessChecksRequest;
+import * as ListReleaseVersionsRequest from "./list-release-versions-request";
+export import ListReleaseVersionsRequest = ListReleaseVersionsRequest.ListReleaseVersionsRequest;
 import * as ListWorkRequestErrorsRequest from "./list-work-request-errors-request";
 export import ListWorkRequestErrorsRequest = ListWorkRequestErrorsRequest.ListWorkRequestErrorsRequest;
 import * as ListWorkRequestLogsRequest from "./list-work-request-logs-request";

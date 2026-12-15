@@ -31,18 +31,47 @@ export interface CreateScheduleDetails {
    */
   "description"?: string;
   /**
+   * The scheduled report type. Defaults to COST_ANALYSIS when omitted.
+   * COST_ANALYSIS supports ONETIME, DAILY, WEEKLY, and MONTHLY recurrences
+   * and must not specify invoiceId.
+   * INVOICE_RECONCILIATION supports ONETIME and EVERY_INVOICE recurrences.
+   * For INVOICE_RECONCILIATION, invoiceId is required for ONETIME
+   * and must not be specified for EVERY_INVOICE.
+   * For COST_ANALYSIS, specify exactly one of savedReportId or queryProperties.
+   * For INVOICE_RECONCILIATION, queryProperties and savedReportId must not
+   * be specified. Requests containing either property are rejected.
+   *
+   */
+  "reportType"?: string;
+  /**
+   * The date and time after which no new scheduled runs are created.
+   */
+  "timeScheduleEnded"?: Date;
+  /**
    * Specifies the supported output file format.
    */
   "outputFileFormat"?: CreateScheduleDetails.OutputFileFormat;
+  "outputOptions"?: model.OutputOptions;
   /**
-   * The saved report ID which can also be used to generate a query.
+   * The identifier of the saved Cost Analysis report used by this schedule.
+   * For COST_ANALYSIS, specify exactly one of savedReportId or queryProperties.
+   * Must not be specified for INVOICE_RECONCILIATION.
+   *
    */
   "savedReportId"?: string;
+  /**
+   * The OCID of the billing invoice for which to generate the reconciliation report.
+   * Required when reportType is INVOICE_RECONCILIATION and
+   * scheduleRecurrences is ONETIME.
+   * Must not be specified for EVERY_INVOICE or COST_ANALYSIS schedules.
+   *
+   */
+  "invoiceId"?: string;
   "resultLocation": model.ObjectStorageLocation;
   /**
    * Specifies the frequency according to when the schedule will be run,
    * in the x-obmcs-recurring-time format described in [RFC 5545 section 3.3.10](https://datatracker.ietf.org/doc/html/rfc5545#section-3.3.10).
-   * Supported values are : ONE_TIME, DAILY, WEEKLY and MONTHLY.
+   * Supported values are: ONETIME, DAILY, WEEKLY, MONTHLY for COST_ANALYSIS report type. ONETIME and EVERY_INVOICE for INVOICE_RECONCILIATION report type.
    *
    */
   "scheduleRecurrences": string;
@@ -67,13 +96,18 @@ export interface CreateScheduleDetails {
 export namespace CreateScheduleDetails {
   export enum OutputFileFormat {
     Csv = "CSV",
-    Pdf = "PDF"
+    Pdf = "PDF",
+    Parquet = "PARQUET"
   }
 
   export function getJsonObj(obj: CreateScheduleDetails): object {
     const jsonObj = {
       ...obj,
       ...{
+        "outputOptions": obj.outputOptions
+          ? model.OutputOptions.getJsonObj(obj.outputOptions)
+          : undefined,
+
         "resultLocation": obj.resultLocation
           ? model.ResultLocation.getJsonObj(obj.resultLocation)
           : undefined,
@@ -90,6 +124,10 @@ export namespace CreateScheduleDetails {
     const jsonObj = {
       ...obj,
       ...{
+        "outputOptions": obj.outputOptions
+          ? model.OutputOptions.getDeserializedJsonObj(obj.outputOptions)
+          : undefined,
+
         "resultLocation": obj.resultLocation
           ? model.ResultLocation.getDeserializedJsonObj(obj.resultLocation)
           : undefined,

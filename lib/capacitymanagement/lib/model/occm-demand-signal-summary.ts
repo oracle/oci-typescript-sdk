@@ -52,10 +52,20 @@ CREATED -> A demand signal is by default created in this state.
    */
   "description"?: string;
   /**
+   * Unique serial number assigned to the demand signal.
+   * Demand signals created for canary/demo customer groups always use serial number 0.
+   *  Note: Numbers greater than Number.MAX_SAFE_INTEGER will result in rounding issues.
+   */
+  "serialNumber"?: number;
+  /**
    * The current lifecycle state of the demand signal.
    *
    */
   "lifecycleState": string;
+  /**
+   * The API used to create this demand signal, derived from its creation audit event. CUSTOMER means the customer API; OBO means the internal API. Absent when no creation audit event identifies the source.
+   */
+  "creationSource"?: string;
   /**
    * Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only.
    * Example: {@code {\"bar-key\": \"value\"}}

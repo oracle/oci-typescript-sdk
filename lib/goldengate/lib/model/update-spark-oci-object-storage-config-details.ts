@@ -23,6 +23,30 @@ export interface UpdateSparkOciObjectStorageConfigDetails {
 }
 
 export namespace UpdateSparkOciObjectStorageConfigDetails {
+  export function redactForLog(obj: UpdateSparkOciObjectStorageConfigDetails): object {
+    if (obj && Object.prototype.hasOwnProperty.call(obj, "authenticationType")) {
+      switch (obj.authenticationType) {
+        case "PRE_AUTHENTICATED_REQUEST":
+          return model.UpdateSparkParOciObjectStorageConfigDetails.redactForLog(
+            obj as model.UpdateSparkParOciObjectStorageConfigDetails
+          );
+        case "CUSTOMER_SECRET_KEY":
+          return model.UpdateSparkSecretKeyOciObjectStorageConfigDetails.redactForLog(
+            obj as model.UpdateSparkSecretKeyOciObjectStorageConfigDetails
+          );
+        case "USER_PRINCIPAL":
+          return model.UpdateSparkUserPrincipalOciObjectStorageConfigDetails.redactForLog(
+            obj as model.UpdateSparkUserPrincipalOciObjectStorageConfigDetails
+          );
+      }
+    }
+    if (!obj) {
+      return {};
+    }
+    const redactedObj: { [key: string]: any } = { ...obj };
+    return redactedObj;
+  }
+
   export function getJsonObj(obj: UpdateSparkOciObjectStorageConfigDetails): object {
     const jsonObj = { ...obj, ...{} };
 

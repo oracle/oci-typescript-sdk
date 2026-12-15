@@ -24,6 +24,30 @@ export interface CreateWarehouseStorageDetails {
 }
 
 export namespace CreateWarehouseStorageDetails {
+  export function redactForLog(obj: CreateWarehouseStorageDetails): object {
+    if (obj && Object.prototype.hasOwnProperty.call(obj, "storageType")) {
+      switch (obj.storageType) {
+        case "ZFS":
+          return model.CreateZfsWarehouseStorageDetails.redactForLog(
+            obj as model.CreateZfsWarehouseStorageDetails
+          );
+        case "OCI_OBJECT_STORAGE_ACCESS_KEY":
+          return model.CreateOciObjectStorageAccessKeyWarehouseStorageDetails.redactForLog(
+            obj as model.CreateOciObjectStorageAccessKeyWarehouseStorageDetails
+          );
+        case "AZURE_STORAGE":
+          return model.CreateAzureStorageWarehouseStorageDetails.redactForLog(
+            obj as model.CreateAzureStorageWarehouseStorageDetails
+          );
+      }
+    }
+    if (!obj) {
+      return {};
+    }
+    const redactedObj: { [key: string]: any } = { ...obj };
+    return redactedObj;
+  }
+
   export function getJsonObj(obj: CreateWarehouseStorageDetails): object {
     const jsonObj = { ...obj, ...{} };
 

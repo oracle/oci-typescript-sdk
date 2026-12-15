@@ -28,6 +28,21 @@ export interface PlainPasswordSecurityUserPasswordDetails
 }
 
 export namespace PlainPasswordSecurityUserPasswordDetails {
+  export function redactForLog(obj: PlainPasswordSecurityUserPasswordDetails): object {
+    if (!obj || obj.sourceType !== "PLAIN_PASSWORD") {
+      return model.SecurityUserPasswordDetails.redactForLog(obj);
+    }
+    if (!obj) {
+      return {};
+    }
+    const redactedObj: { [key: string]: any } = { ...obj };
+    if (Object.prototype.hasOwnProperty.call(obj, "plainPassword")) {
+      redactedObj["plainPassword"] = "<redacted>";
+    }
+
+    return redactedObj;
+  }
+
   export function getJsonObj(
     obj: PlainPasswordSecurityUserPasswordDetails,
     isParentJsonObj?: boolean

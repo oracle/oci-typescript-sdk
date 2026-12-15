@@ -19,7 +19,7 @@ import common = require("oci-common");
  */
 export interface OccmDemandSignalResourcePropertyConstraintsCollection {
   /**
-   * An array of items containing detailed information about a resource's property dependecies.
+   * An array of items containing detailed information about a resource's property dependencies.
    *
    */
   "items": Array<model.OccmDemandSignalResourcePropertyConstraintsSummary>;

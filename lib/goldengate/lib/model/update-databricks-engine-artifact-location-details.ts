@@ -36,6 +36,27 @@ When set to {@code true}, the existing file or object is replaced with the newly
 }
 
 export namespace UpdateDatabricksEngineArtifactLocationDetails {
+  export function redactForLog(obj: UpdateDatabricksEngineArtifactLocationDetails): object {
+    if (obj && Object.prototype.hasOwnProperty.call(obj, "locationType")) {
+      switch (obj.locationType) {
+        case "OCI_OBJECT_STORAGE":
+          return model.UpdateOciObjectStorageDatabricksEngineArtifactLocationDetails.redactForLog(
+            obj as model.UpdateOciObjectStorageDatabricksEngineArtifactLocationDetails
+          );
+        case "AZURE_DATE_LAKE_STORAGE":
+          return model.UpdateAzureDataLakeStorageDatabricksEngineArtifactLocationDetails.redactForLog(
+            obj as model.UpdateAzureDataLakeStorageDatabricksEngineArtifactLocationDetails
+          );
+      }
+    }
+    if (!obj) {
+      return {};
+    }
+    const redactedObj: { [key: string]: any } = { ...obj };
+
+    return redactedObj;
+  }
+
   export function getJsonObj(obj: UpdateDatabricksEngineArtifactLocationDetails): object {
     const jsonObj = { ...obj, ...{} };
 

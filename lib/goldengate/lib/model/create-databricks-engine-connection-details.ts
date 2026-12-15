@@ -81,6 +81,34 @@ export interface CreateDatabricksEngineConnectionDetails extends model.CreateCon
 }
 
 export namespace CreateDatabricksEngineConnectionDetails {
+  export function redactForLog(obj: CreateDatabricksEngineConnectionDetails): object {
+    if (!obj || obj.connectionType !== "DATABRICKS_ENGINE") {
+      return model.CreateConnectionDetails.redactForLog(obj);
+    }
+    if (!obj) {
+      return {};
+    }
+    const redactedObj: { [key: string]: any } = { ...obj };
+
+    if (Object.prototype.hasOwnProperty.call(obj, "authToken")) {
+      redactedObj["authToken"] = "<redacted>";
+    }
+
+    if (Object.prototype.hasOwnProperty.call(obj, "clientSecret")) {
+      redactedObj["clientSecret"] = "<redacted>";
+    }
+
+    if (Object.prototype.hasOwnProperty.call(obj, "artifactLocation")) {
+      const value = obj.artifactLocation;
+      redactedObj["artifactLocation"] =
+        value == null
+          ? value
+          : model.CreateDatabricksEngineArtifactLocationDetails.redactForLog(value);
+    }
+
+    return redactedObj;
+  }
+
   export function getJsonObj(
     obj: CreateDatabricksEngineConnectionDetails,
     isParentJsonObj?: boolean

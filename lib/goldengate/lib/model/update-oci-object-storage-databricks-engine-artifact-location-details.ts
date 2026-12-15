@@ -30,6 +30,28 @@ export interface UpdateOciObjectStorageDatabricksEngineArtifactLocationDetails
 }
 
 export namespace UpdateOciObjectStorageDatabricksEngineArtifactLocationDetails {
+  export function redactForLog(
+    obj: UpdateOciObjectStorageDatabricksEngineArtifactLocationDetails
+  ): object {
+    if (!obj || obj.locationType !== "OCI_OBJECT_STORAGE") {
+      return model.UpdateDatabricksEngineArtifactLocationDetails.redactForLog(obj);
+    }
+    if (!obj) {
+      return {};
+    }
+    const redactedObj: { [key: string]: any } = { ...obj };
+
+    if (Object.prototype.hasOwnProperty.call(obj, "configuration")) {
+      const value = obj.configuration;
+      redactedObj["configuration"] =
+        value == null
+          ? value
+          : model.UpdateDatabricksEngineOciObjectStorageConfigDetails.redactForLog(value);
+    }
+
+    return redactedObj;
+  }
+
   export function getJsonObj(
     obj: UpdateOciObjectStorageDatabricksEngineArtifactLocationDetails,
     isParentJsonObj?: boolean

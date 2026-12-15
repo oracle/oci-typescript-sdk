@@ -30,6 +30,24 @@ export interface CreateOciObjectStorageSparkArtifactLocationDetails
 }
 
 export namespace CreateOciObjectStorageSparkArtifactLocationDetails {
+  export function redactForLog(obj: CreateOciObjectStorageSparkArtifactLocationDetails): object {
+    if (!obj || obj.locationType !== "OCI_OBJECT_STORAGE") {
+      return model.CreateSparkArtifactLocationDetails.redactForLog(obj);
+    }
+    if (!obj) {
+      return {};
+    }
+    const redactedObj: { [key: string]: any } = { ...obj };
+
+    if (Object.prototype.hasOwnProperty.call(obj, "configuration")) {
+      const value = obj.configuration;
+      redactedObj["configuration"] =
+        value == null ? value : model.CreateSparkOciObjectStorageConfigDetails.redactForLog(value);
+    }
+
+    return redactedObj;
+  }
+
   export function getJsonObj(
     obj: CreateOciObjectStorageSparkArtifactLocationDetails,
     isParentJsonObj?: boolean

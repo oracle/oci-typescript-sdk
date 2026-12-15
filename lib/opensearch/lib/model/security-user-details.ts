@@ -28,6 +28,21 @@ export interface SecurityUserDetails {
 }
 
 export namespace SecurityUserDetails {
+  export function redactForLog(obj: SecurityUserDetails): object {
+    if (!obj) {
+      return {};
+    }
+    const redactedObj: { [key: string]: any } = { ...obj };
+
+    if (Object.prototype.hasOwnProperty.call(obj, "passwordDetails")) {
+      const value = obj.passwordDetails;
+      redactedObj["passwordDetails"] =
+        value == null ? value : model.SecurityUserPasswordDetails.redactForLog(value);
+    }
+
+    return redactedObj;
+  }
+
   export function getJsonObj(obj: SecurityUserDetails): object {
     const jsonObj = {
       ...obj,

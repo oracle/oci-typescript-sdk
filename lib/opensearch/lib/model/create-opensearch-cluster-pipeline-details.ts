@@ -76,6 +76,7 @@ export interface CreateOpensearchClusterPipelineDetails {
    * The customer IP and the corresponding fully qualified domain name that the pipeline will connect to.
    */
   "reverseConnectionEndpoints"?: Array<model.OpensearchPipelineReverseConnectionEndpoint>;
+  "loggingConfig"?: model.LoggingConfig;
   /**
    * Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only.
    * Example: {@code {\"bar-key\": \"value\"}}
@@ -99,6 +100,9 @@ export namespace CreateOpensearchClusterPipelineDetails {
           ? obj.reverseConnectionEndpoints.map(item => {
               return model.OpensearchPipelineReverseConnectionEndpoint.getJsonObj(item);
             })
+          : undefined,
+        "loggingConfig": obj.loggingConfig
+          ? model.LoggingConfig.getJsonObj(obj.loggingConfig)
           : undefined
       }
     };
@@ -113,6 +117,9 @@ export namespace CreateOpensearchClusterPipelineDetails {
           ? obj.reverseConnectionEndpoints.map(item => {
               return model.OpensearchPipelineReverseConnectionEndpoint.getDeserializedJsonObj(item);
             })
+          : undefined,
+        "loggingConfig": obj.loggingConfig
+          ? model.LoggingConfig.getDeserializedJsonObj(obj.loggingConfig)
           : undefined
       }
     };

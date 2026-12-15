@@ -19,6 +19,10 @@ import common = require("oci-common");
  */
 export interface UsageSummary {
   /**
+   * The OCID of the billing invoice when the usage is associated with an invoice.
+   */
+  "invoiceId"?: string;
+  /**
    * The tenancy OCID.
    */
   "tenantId"?: string;

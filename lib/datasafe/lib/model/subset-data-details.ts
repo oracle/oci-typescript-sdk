@@ -95,6 +95,21 @@ export namespace SubsetDataDetails {
     PostSubsettingScript = "POST_SUBSETTING_SCRIPT"
   }
 
+  export function redactForLog(obj: SubsetDataDetails): object {
+    if (!obj) {
+      return {};
+    }
+    const redactedObj: { [key: string]: any } = { ...obj };
+
+    if (Object.prototype.hasOwnProperty.call(obj, "targetCredentials")) {
+      const value = obj.targetCredentials;
+      redactedObj["targetCredentials"] =
+        value == null ? value : model.Credentials.redactForLog(value);
+    }
+
+    return redactedObj;
+  }
+
   export function getJsonObj(obj: SubsetDataDetails): object {
     const jsonObj = {
       ...obj,

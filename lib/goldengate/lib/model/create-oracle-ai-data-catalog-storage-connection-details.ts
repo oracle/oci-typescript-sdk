@@ -40,6 +40,24 @@ export interface CreateOracleAiDataCatalogStorageConnectionDetails
 }
 
 export namespace CreateOracleAiDataCatalogStorageConnectionDetails {
+  export function redactForLog(obj: CreateOracleAiDataCatalogStorageConnectionDetails): object {
+    if (!obj || obj.connectionType !== "ORACLE_AI_DATA_CATALOG_STORAGE") {
+      return model.CreateConnectionDetails.redactForLog(obj);
+    }
+    if (!obj) {
+      return {};
+    }
+    const redactedObj: { [key: string]: any } = { ...obj };
+
+    if (Object.prototype.hasOwnProperty.call(obj, "warehouseStorage")) {
+      const value = obj.warehouseStorage;
+      redactedObj["warehouseStorage"] =
+        value == null ? value : model.CreateWarehouseStorageDetails.redactForLog(value);
+    }
+
+    return redactedObj;
+  }
+
   export function getJsonObj(
     obj: CreateOracleAiDataCatalogStorageConnectionDetails,
     isParentJsonObj?: boolean

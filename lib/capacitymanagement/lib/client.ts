@@ -17,7 +17,6 @@ import * as model from "./model";
 import * as responses from "./response";
 import { CapacityManagementWaiter } from "./capacitymanagement-waiter";
 import { DemandSignalWaiter } from "./demandsignal-waiter";
-import { InternalDemandSignalWaiter } from "./internaldemandsignal-waiter";
 import {
   composeResponse,
   composeRequest,
@@ -1180,272 +1179,6 @@ export class CapacityManagementClient {
   }
 
   /**
-   * Lists an overview of all resources in that namespace in a given time interval.
-   *
-   * This operation uses {@link common.OciSdkDefaultRetryConfiguration} by default if no retry configuration is defined by the user.
-   * @param ListInternalNamespaceOccOverviewsRequest
-   * @return ListInternalNamespaceOccOverviewsResponse
-   * @throws OciError when an error occurs
-   * @example Click {@link https://docs.oracle.com/en-us/iaas/tools/typescript-sdk-examples/latest/capacitymanagement/ListInternalNamespaceOccOverviews.ts.html |here} to see how to use ListInternalNamespaceOccOverviews API.
-   */
-  public async listInternalNamespaceOccOverviews(
-    listInternalNamespaceOccOverviewsRequest: requests.ListInternalNamespaceOccOverviewsRequest
-  ): Promise<responses.ListInternalNamespaceOccOverviewsResponse> {
-    if (this.logger)
-      this.logger.debug(
-        "Calling operation CapacityManagementClient#listInternalNamespaceOccOverviews."
-      );
-    const operationName = "listInternalNamespaceOccOverviews";
-    const apiReferenceLink = "";
-    const pathParams = {
-      "{namespace}": listInternalNamespaceOccOverviewsRequest.namespace
-    };
-
-    const queryParams = {
-      "compartmentId": listInternalNamespaceOccOverviewsRequest.compartmentId,
-      "occCustomerGroupId": listInternalNamespaceOccOverviewsRequest.occCustomerGroupId,
-      "workloadType": listInternalNamespaceOccOverviewsRequest.workloadType,
-      "from": listInternalNamespaceOccOverviewsRequest.from,
-      "to": listInternalNamespaceOccOverviewsRequest.to,
-      "limit": listInternalNamespaceOccOverviewsRequest.limit,
-      "page": listInternalNamespaceOccOverviewsRequest.page,
-      "sortOrder": listInternalNamespaceOccOverviewsRequest.sortOrder,
-      "sortBy": listInternalNamespaceOccOverviewsRequest.sortBy
-    };
-
-    let headerParams = {
-      "Content-Type": common.Constants.APPLICATION_JSON,
-      "opc-request-id": listInternalNamespaceOccOverviewsRequest.opcRequestId
-    };
-
-    const specRetryConfiguration = common.OciSdkDefaultRetryConfiguration;
-    const retrier = GenericRetrier.createPreferredRetrier(
-      this._clientConfiguration ? this._clientConfiguration.retryConfiguration : undefined,
-      listInternalNamespaceOccOverviewsRequest.retryConfiguration,
-      specRetryConfiguration
-    );
-    if (this.logger) retrier.logger = this.logger;
-    const request = await composeRequest({
-      baseEndpoint: this._endpoint,
-      defaultHeaders: this._defaultHeaders,
-      path: "/internal/namespace/{namespace}/occOverview",
-      method: "GET",
-      pathParams: pathParams,
-      headerParams: headerParams,
-      queryParams: queryParams
-    });
-    try {
-      const response = await retrier.makeServiceCall(
-        this._httpClient,
-        request,
-        this.targetService,
-        operationName,
-        apiReferenceLink
-      );
-      const sdkResponse = composeResponse({
-        responseObject: <responses.ListInternalNamespaceOccOverviewsResponse>{},
-        body: await response.json(),
-        bodyKey: "occOverviewCollection",
-        bodyModel: model.OccOverviewCollection,
-        type: "model.OccOverviewCollection",
-        responseHeaders: [
-          {
-            value: response.headers.get("opc-request-id"),
-            key: "opcRequestId",
-            dataType: "string"
-          },
-          {
-            value: response.headers.get("opc-next-page"),
-            key: "opcNextPage",
-            dataType: "string"
-          }
-        ]
-      });
-
-      return sdkResponse;
-    } catch (err) {
-      throw err;
-    }
-  }
-
-  /**
-   * List details about a given occHandoverResourceBlock.
-   *
-   * This operation uses {@link common.OciSdkDefaultRetryConfiguration} by default if no retry configuration is defined by the user.
-   * @param ListInternalOccHandoverResourceBlockDetailsRequest
-   * @return ListInternalOccHandoverResourceBlockDetailsResponse
-   * @throws OciError when an error occurs
-   * @example Click {@link https://docs.oracle.com/en-us/iaas/tools/typescript-sdk-examples/latest/capacitymanagement/ListInternalOccHandoverResourceBlockDetails.ts.html |here} to see how to use ListInternalOccHandoverResourceBlockDetails API.
-   */
-  public async listInternalOccHandoverResourceBlockDetails(
-    listInternalOccHandoverResourceBlockDetailsRequest: requests.ListInternalOccHandoverResourceBlockDetailsRequest
-  ): Promise<responses.ListInternalOccHandoverResourceBlockDetailsResponse> {
-    if (this.logger)
-      this.logger.debug(
-        "Calling operation CapacityManagementClient#listInternalOccHandoverResourceBlockDetails."
-      );
-    const operationName = "listInternalOccHandoverResourceBlockDetails";
-    const apiReferenceLink = "";
-    const pathParams = {};
-
-    const queryParams = {
-      "occHandoverResourceBlockId":
-        listInternalOccHandoverResourceBlockDetailsRequest.occHandoverResourceBlockId,
-      "hostId": listInternalOccHandoverResourceBlockDetailsRequest.hostId,
-      "limit": listInternalOccHandoverResourceBlockDetailsRequest.limit,
-      "page": listInternalOccHandoverResourceBlockDetailsRequest.page,
-      "sortOrder": listInternalOccHandoverResourceBlockDetailsRequest.sortOrder,
-      "sortBy": listInternalOccHandoverResourceBlockDetailsRequest.sortBy
-    };
-
-    let headerParams = {
-      "Content-Type": common.Constants.APPLICATION_JSON,
-      "opc-request-id": listInternalOccHandoverResourceBlockDetailsRequest.opcRequestId
-    };
-
-    const specRetryConfiguration = common.OciSdkDefaultRetryConfiguration;
-    const retrier = GenericRetrier.createPreferredRetrier(
-      this._clientConfiguration ? this._clientConfiguration.retryConfiguration : undefined,
-      listInternalOccHandoverResourceBlockDetailsRequest.retryConfiguration,
-      specRetryConfiguration
-    );
-    if (this.logger) retrier.logger = this.logger;
-    const request = await composeRequest({
-      baseEndpoint: this._endpoint,
-      defaultHeaders: this._defaultHeaders,
-      path: "/internal/occHandoverResourceBlockDetails",
-      method: "GET",
-      pathParams: pathParams,
-      headerParams: headerParams,
-      queryParams: queryParams
-    });
-    try {
-      const response = await retrier.makeServiceCall(
-        this._httpClient,
-        request,
-        this.targetService,
-        operationName,
-        apiReferenceLink
-      );
-      const sdkResponse = composeResponse({
-        responseObject: <responses.ListInternalOccHandoverResourceBlockDetailsResponse>{},
-        body: await response.json(),
-        bodyKey: "occHandoverResourceBlockDetailCollection",
-        bodyModel: model.OccHandoverResourceBlockDetailCollection,
-        type: "model.OccHandoverResourceBlockDetailCollection",
-        responseHeaders: [
-          {
-            value: response.headers.get("opc-request-id"),
-            key: "opcRequestId",
-            dataType: "string"
-          },
-          {
-            value: response.headers.get("opc-next-page"),
-            key: "opcNextPage",
-            dataType: "string"
-          }
-        ]
-      });
-
-      return sdkResponse;
-    } catch (err) {
-      throw err;
-    }
-  }
-
-  /**
-   * List Occ Handover Resource blocks.
-   *
-   * This operation uses {@link common.OciSdkDefaultRetryConfiguration} by default if no retry configuration is defined by the user.
-   * @param ListInternalOccHandoverResourceBlocksRequest
-   * @return ListInternalOccHandoverResourceBlocksResponse
-   * @throws OciError when an error occurs
-   * @example Click {@link https://docs.oracle.com/en-us/iaas/tools/typescript-sdk-examples/latest/capacitymanagement/ListInternalOccHandoverResourceBlocks.ts.html |here} to see how to use ListInternalOccHandoverResourceBlocks API.
-   */
-  public async listInternalOccHandoverResourceBlocks(
-    listInternalOccHandoverResourceBlocksRequest: requests.ListInternalOccHandoverResourceBlocksRequest
-  ): Promise<responses.ListInternalOccHandoverResourceBlocksResponse> {
-    if (this.logger)
-      this.logger.debug(
-        "Calling operation CapacityManagementClient#listInternalOccHandoverResourceBlocks."
-      );
-    const operationName = "listInternalOccHandoverResourceBlocks";
-    const apiReferenceLink = "";
-    const pathParams = {};
-
-    const queryParams = {
-      "namespace": listInternalOccHandoverResourceBlocksRequest.namespace,
-      "compartmentId": listInternalOccHandoverResourceBlocksRequest.compartmentId,
-      "occCustomerGroupId": listInternalOccHandoverResourceBlocksRequest.occCustomerGroupId,
-      "handoverResourceName": listInternalOccHandoverResourceBlocksRequest.handoverResourceName,
-      "handoverDateGreaterThanOrEqualTo":
-        listInternalOccHandoverResourceBlocksRequest.handoverDateGreaterThanOrEqualTo,
-      "handoverDateLessThanOrEqualTo":
-        listInternalOccHandoverResourceBlocksRequest.handoverDateLessThanOrEqualTo,
-      "occHandoverResourceBlockId":
-        listInternalOccHandoverResourceBlocksRequest.occHandoverResourceBlockId,
-      "limit": listInternalOccHandoverResourceBlocksRequest.limit,
-      "page": listInternalOccHandoverResourceBlocksRequest.page,
-      "sortOrder": listInternalOccHandoverResourceBlocksRequest.sortOrder,
-      "sortBy": listInternalOccHandoverResourceBlocksRequest.sortBy
-    };
-
-    let headerParams = {
-      "Content-Type": common.Constants.APPLICATION_JSON,
-      "opc-request-id": listInternalOccHandoverResourceBlocksRequest.opcRequestId
-    };
-
-    const specRetryConfiguration = common.OciSdkDefaultRetryConfiguration;
-    const retrier = GenericRetrier.createPreferredRetrier(
-      this._clientConfiguration ? this._clientConfiguration.retryConfiguration : undefined,
-      listInternalOccHandoverResourceBlocksRequest.retryConfiguration,
-      specRetryConfiguration
-    );
-    if (this.logger) retrier.logger = this.logger;
-    const request = await composeRequest({
-      baseEndpoint: this._endpoint,
-      defaultHeaders: this._defaultHeaders,
-      path: "/internal/occHandoverResourceBlocks",
-      method: "GET",
-      pathParams: pathParams,
-      headerParams: headerParams,
-      queryParams: queryParams
-    });
-    try {
-      const response = await retrier.makeServiceCall(
-        this._httpClient,
-        request,
-        this.targetService,
-        operationName,
-        apiReferenceLink
-      );
-      const sdkResponse = composeResponse({
-        responseObject: <responses.ListInternalOccHandoverResourceBlocksResponse>{},
-        body: await response.json(),
-        bodyKey: "occHandoverResourceBlockCollection",
-        bodyModel: model.OccHandoverResourceBlockCollection,
-        type: "model.OccHandoverResourceBlockCollection",
-        responseHeaders: [
-          {
-            value: response.headers.get("opc-request-id"),
-            key: "opcRequestId",
-            dataType: "string"
-          },
-          {
-            value: response.headers.get("opc-next-page"),
-            key: "opcNextPage",
-            dataType: "string"
-          }
-        ]
-      });
-
-      return sdkResponse;
-    } catch (err) {
-      throw err;
-    }
-  }
-
-  /**
    * Lists availabilities for a particular availability catalog.
    * This operation uses {@link common.OciSdkDefaultRetryConfiguration} by default if no retry configuration is defined by the user.
    * @param ListOccAvailabilitiesRequest
@@ -1615,93 +1348,6 @@ export class CapacityManagementClient {
   }
 
   /**
-   * An internal api to list availability catalogs.
-   * This operation uses {@link common.OciSdkDefaultRetryConfiguration} by default if no retry configuration is defined by the user.
-   * @param ListOccAvailabilityCatalogsInternalRequest
-   * @return ListOccAvailabilityCatalogsInternalResponse
-   * @throws OciError when an error occurs
-   * @example Click {@link https://docs.oracle.com/en-us/iaas/tools/typescript-sdk-examples/latest/capacitymanagement/ListOccAvailabilityCatalogsInternal.ts.html |here} to see how to use ListOccAvailabilityCatalogsInternal API.
-   */
-  public async listOccAvailabilityCatalogsInternal(
-    listOccAvailabilityCatalogsInternalRequest: requests.ListOccAvailabilityCatalogsInternalRequest
-  ): Promise<responses.ListOccAvailabilityCatalogsInternalResponse> {
-    if (this.logger)
-      this.logger.debug(
-        "Calling operation CapacityManagementClient#listOccAvailabilityCatalogsInternal."
-      );
-    const operationName = "listOccAvailabilityCatalogsInternal";
-    const apiReferenceLink = "";
-    const pathParams = {};
-
-    const queryParams = {
-      "compartmentId": listOccAvailabilityCatalogsInternalRequest.compartmentId,
-      "namespace": listOccAvailabilityCatalogsInternalRequest.namespace,
-      "id": listOccAvailabilityCatalogsInternalRequest.id,
-      "displayName": listOccAvailabilityCatalogsInternalRequest.displayName,
-      "catalogState": listOccAvailabilityCatalogsInternalRequest.catalogState,
-      "occCustomerGroupId": listOccAvailabilityCatalogsInternalRequest.occCustomerGroupId,
-      "limit": listOccAvailabilityCatalogsInternalRequest.limit,
-      "page": listOccAvailabilityCatalogsInternalRequest.page,
-      "sortOrder": listOccAvailabilityCatalogsInternalRequest.sortOrder,
-      "sortBy": listOccAvailabilityCatalogsInternalRequest.sortBy
-    };
-
-    let headerParams = {
-      "Content-Type": common.Constants.APPLICATION_JSON,
-      "opc-request-id": listOccAvailabilityCatalogsInternalRequest.opcRequestId
-    };
-
-    const specRetryConfiguration = common.OciSdkDefaultRetryConfiguration;
-    const retrier = GenericRetrier.createPreferredRetrier(
-      this._clientConfiguration ? this._clientConfiguration.retryConfiguration : undefined,
-      listOccAvailabilityCatalogsInternalRequest.retryConfiguration,
-      specRetryConfiguration
-    );
-    if (this.logger) retrier.logger = this.logger;
-    const request = await composeRequest({
-      baseEndpoint: this._endpoint,
-      defaultHeaders: this._defaultHeaders,
-      path: "/internal/occAvailabilityCatalogs",
-      method: "GET",
-      pathParams: pathParams,
-      headerParams: headerParams,
-      queryParams: queryParams
-    });
-    try {
-      const response = await retrier.makeServiceCall(
-        this._httpClient,
-        request,
-        this.targetService,
-        operationName,
-        apiReferenceLink
-      );
-      const sdkResponse = composeResponse({
-        responseObject: <responses.ListOccAvailabilityCatalogsInternalResponse>{},
-        body: await response.json(),
-        bodyKey: "occAvailabilityCatalogCollection",
-        bodyModel: model.OccAvailabilityCatalogCollection,
-        type: "model.OccAvailabilityCatalogCollection",
-        responseHeaders: [
-          {
-            value: response.headers.get("opc-request-id"),
-            key: "opcRequestId",
-            dataType: "string"
-          },
-          {
-            value: response.headers.get("opc-next-page"),
-            key: "opcNextPage",
-            dataType: "string"
-          }
-        ]
-      });
-
-      return sdkResponse;
-    } catch (err) {
-      throw err;
-    }
-  }
-
-  /**
    * Lists all capacity requests.
    * This operation uses {@link common.OciSdkDefaultRetryConfiguration} by default if no retry configuration is defined by the user.
    * @param ListOccCapacityRequestsRequest
@@ -1762,94 +1408,6 @@ export class CapacityManagementClient {
       );
       const sdkResponse = composeResponse({
         responseObject: <responses.ListOccCapacityRequestsResponse>{},
-        body: await response.json(),
-        bodyKey: "occCapacityRequestCollection",
-        bodyModel: model.OccCapacityRequestCollection,
-        type: "model.OccCapacityRequestCollection",
-        responseHeaders: [
-          {
-            value: response.headers.get("opc-request-id"),
-            key: "opcRequestId",
-            dataType: "string"
-          },
-          {
-            value: response.headers.get("opc-next-page"),
-            key: "opcNextPage",
-            dataType: "string"
-          }
-        ]
-      });
-
-      return sdkResponse;
-    } catch (err) {
-      throw err;
-    }
-  }
-
-  /**
-   * An internal api to list all capacity requests.
-   * This operation uses {@link common.OciSdkDefaultRetryConfiguration} by default if no retry configuration is defined by the user.
-   * @param ListOccCapacityRequestsInternalRequest
-   * @return ListOccCapacityRequestsInternalResponse
-   * @throws OciError when an error occurs
-   * @example Click {@link https://docs.oracle.com/en-us/iaas/tools/typescript-sdk-examples/latest/capacitymanagement/ListOccCapacityRequestsInternal.ts.html |here} to see how to use ListOccCapacityRequestsInternal API.
-   */
-  public async listOccCapacityRequestsInternal(
-    listOccCapacityRequestsInternalRequest: requests.ListOccCapacityRequestsInternalRequest
-  ): Promise<responses.ListOccCapacityRequestsInternalResponse> {
-    if (this.logger)
-      this.logger.debug(
-        "Calling operation CapacityManagementClient#listOccCapacityRequestsInternal."
-      );
-    const operationName = "listOccCapacityRequestsInternal";
-    const apiReferenceLink = "";
-    const pathParams = {};
-
-    const queryParams = {
-      "compartmentId": listOccCapacityRequestsInternalRequest.compartmentId,
-      "occCustomerGroupId": listOccCapacityRequestsInternalRequest.occCustomerGroupId,
-      "occAvailabilityCatalogId": listOccCapacityRequestsInternalRequest.occAvailabilityCatalogId,
-      "namespace": listOccCapacityRequestsInternalRequest.namespace,
-      "displayName": listOccCapacityRequestsInternalRequest.displayName,
-      "requestType": listOccCapacityRequestsInternalRequest.requestType,
-      "id": listOccCapacityRequestsInternalRequest.id,
-      "limit": listOccCapacityRequestsInternalRequest.limit,
-      "page": listOccCapacityRequestsInternalRequest.page,
-      "sortOrder": listOccCapacityRequestsInternalRequest.sortOrder,
-      "sortBy": listOccCapacityRequestsInternalRequest.sortBy
-    };
-
-    let headerParams = {
-      "Content-Type": common.Constants.APPLICATION_JSON,
-      "opc-request-id": listOccCapacityRequestsInternalRequest.opcRequestId
-    };
-
-    const specRetryConfiguration = common.OciSdkDefaultRetryConfiguration;
-    const retrier = GenericRetrier.createPreferredRetrier(
-      this._clientConfiguration ? this._clientConfiguration.retryConfiguration : undefined,
-      listOccCapacityRequestsInternalRequest.retryConfiguration,
-      specRetryConfiguration
-    );
-    if (this.logger) retrier.logger = this.logger;
-    const request = await composeRequest({
-      baseEndpoint: this._endpoint,
-      defaultHeaders: this._defaultHeaders,
-      path: "/internal/occCapacityRequests",
-      method: "GET",
-      pathParams: pathParams,
-      headerParams: headerParams,
-      queryParams: queryParams
-    });
-    try {
-      const response = await retrier.makeServiceCall(
-        this._httpClient,
-        request,
-        this.targetService,
-        operationName,
-        apiReferenceLink
-      );
-      const sdkResponse = composeResponse({
-        responseObject: <responses.ListOccCapacityRequestsInternalResponse>{},
         body: await response.json(),
         bodyKey: "occCapacityRequestCollection",
         bodyModel: model.OccCapacityRequestCollection,
@@ -2222,90 +1780,6 @@ export class CapacityManagementClient {
   /**
    * Updates the OccCapacityRequest by evaluating a sequence of instructions.
    * This operation uses {@link common.OciSdkDefaultRetryConfiguration} by default if no retry configuration is defined by the user.
-   * @param PatchInternalOccCapacityRequestRequest
-   * @return PatchInternalOccCapacityRequestResponse
-   * @throws OciError when an error occurs
-   * @example Click {@link https://docs.oracle.com/en-us/iaas/tools/typescript-sdk-examples/latest/capacitymanagement/PatchInternalOccCapacityRequest.ts.html |here} to see how to use PatchInternalOccCapacityRequest API.
-   */
-  public async patchInternalOccCapacityRequest(
-    patchInternalOccCapacityRequestRequest: requests.PatchInternalOccCapacityRequestRequest
-  ): Promise<responses.PatchInternalOccCapacityRequestResponse> {
-    if (this.logger)
-      this.logger.debug(
-        "Calling operation CapacityManagementClient#patchInternalOccCapacityRequest."
-      );
-    const operationName = "patchInternalOccCapacityRequest";
-    const apiReferenceLink = "";
-    const pathParams = {
-      "{occCapacityRequestId}": patchInternalOccCapacityRequestRequest.occCapacityRequestId
-    };
-
-    const queryParams = {};
-
-    let headerParams = {
-      "Content-Type": common.Constants.APPLICATION_JSON,
-      "if-match": patchInternalOccCapacityRequestRequest.ifMatch,
-      "opc-request-id": patchInternalOccCapacityRequestRequest.opcRequestId
-    };
-
-    const specRetryConfiguration = common.OciSdkDefaultRetryConfiguration;
-    const retrier = GenericRetrier.createPreferredRetrier(
-      this._clientConfiguration ? this._clientConfiguration.retryConfiguration : undefined,
-      patchInternalOccCapacityRequestRequest.retryConfiguration,
-      specRetryConfiguration
-    );
-    if (this.logger) retrier.logger = this.logger;
-    const request = await composeRequest({
-      baseEndpoint: this._endpoint,
-      defaultHeaders: this._defaultHeaders,
-      path: "/internal/occCapacityRequests/{occCapacityRequestId}",
-      method: "PATCH",
-      bodyContent: common.ObjectSerializer.serialize(
-        patchInternalOccCapacityRequestRequest.patchOccCapacityRequestDetails,
-        "PatchOccCapacityRequestDetails",
-        model.PatchOccCapacityRequestDetails.getJsonObj
-      ),
-      pathParams: pathParams,
-      headerParams: headerParams,
-      queryParams: queryParams
-    });
-    try {
-      const response = await retrier.makeServiceCall(
-        this._httpClient,
-        request,
-        this.targetService,
-        operationName,
-        apiReferenceLink
-      );
-      const sdkResponse = composeResponse({
-        responseObject: <responses.PatchInternalOccCapacityRequestResponse>{},
-        body: await response.json(),
-        bodyKey: "occCapacityRequest",
-        bodyModel: model.OccCapacityRequest,
-        type: "model.OccCapacityRequest",
-        responseHeaders: [
-          {
-            value: response.headers.get("opc-request-id"),
-            key: "opcRequestId",
-            dataType: "string"
-          },
-          {
-            value: response.headers.get("etag"),
-            key: "etag",
-            dataType: "string"
-          }
-        ]
-      });
-
-      return sdkResponse;
-    } catch (err) {
-      throw err;
-    }
-  }
-
-  /**
-   * Updates the OccCapacityRequest by evaluating a sequence of instructions.
-   * This operation uses {@link common.OciSdkDefaultRetryConfiguration} by default if no retry configuration is defined by the user.
    * @param PatchOccCapacityRequestRequest
    * @return PatchOccCapacityRequestResponse
    * @throws OciError when an error occurs
@@ -2447,95 +1921,6 @@ export class CapacityManagementClient {
             value: response.headers.get("opc-request-id"),
             key: "opcRequestId",
             dataType: "string"
-          }
-        ]
-      });
-
-      return sdkResponse;
-    } catch (err) {
-      throw err;
-    }
-  }
-
-  /**
-   * The internal api to update the capacity request. This api will be used by operators for updating the capacity request to either completed, resubmitted or rejected.
-   * This operation uses {@link common.OciSdkDefaultRetryConfiguration} by default if no retry configuration is defined by the user.
-   * @param UpdateInternalOccCapacityRequestRequest
-   * @return UpdateInternalOccCapacityRequestResponse
-   * @throws OciError when an error occurs
-   * @example Click {@link https://docs.oracle.com/en-us/iaas/tools/typescript-sdk-examples/latest/capacitymanagement/UpdateInternalOccCapacityRequest.ts.html |here} to see how to use UpdateInternalOccCapacityRequest API.
-   */
-  public async updateInternalOccCapacityRequest(
-    updateInternalOccCapacityRequestRequest: requests.UpdateInternalOccCapacityRequestRequest
-  ): Promise<responses.UpdateInternalOccCapacityRequestResponse> {
-    if (this.logger)
-      this.logger.debug(
-        "Calling operation CapacityManagementClient#updateInternalOccCapacityRequest."
-      );
-    const operationName = "updateInternalOccCapacityRequest";
-    const apiReferenceLink = "";
-    const pathParams = {
-      "{occCapacityRequestId}": updateInternalOccCapacityRequestRequest.occCapacityRequestId
-    };
-
-    const queryParams = {};
-
-    let headerParams = {
-      "Content-Type": common.Constants.APPLICATION_JSON,
-      "if-match": updateInternalOccCapacityRequestRequest.ifMatch,
-      "opc-request-id": updateInternalOccCapacityRequestRequest.opcRequestId
-    };
-
-    const specRetryConfiguration = common.OciSdkDefaultRetryConfiguration;
-    const retrier = GenericRetrier.createPreferredRetrier(
-      this._clientConfiguration ? this._clientConfiguration.retryConfiguration : undefined,
-      updateInternalOccCapacityRequestRequest.retryConfiguration,
-      specRetryConfiguration
-    );
-    if (this.logger) retrier.logger = this.logger;
-    const request = await composeRequest({
-      baseEndpoint: this._endpoint,
-      defaultHeaders: this._defaultHeaders,
-      path: "/internal/occCapacityRequests/{occCapacityRequestId}",
-      method: "PUT",
-      bodyContent: common.ObjectSerializer.serialize(
-        updateInternalOccCapacityRequestRequest.updateInternalOccCapacityRequestDetails,
-        "UpdateInternalOccCapacityRequestDetails",
-        model.UpdateInternalOccCapacityRequestDetails.getJsonObj
-      ),
-      pathParams: pathParams,
-      headerParams: headerParams,
-      queryParams: queryParams
-    });
-    try {
-      const response = await retrier.makeServiceCall(
-        this._httpClient,
-        request,
-        this.targetService,
-        operationName,
-        apiReferenceLink
-      );
-      const sdkResponse = composeResponse({
-        responseObject: <responses.UpdateInternalOccCapacityRequestResponse>{},
-        body: await response.json(),
-        bodyKey: "occCapacityRequest",
-        bodyModel: model.OccCapacityRequest,
-        type: "model.OccCapacityRequest",
-        responseHeaders: [
-          {
-            value: response.headers.get("etag"),
-            key: "etag",
-            dataType: "string"
-          },
-          {
-            value: response.headers.get("opc-request-id"),
-            key: "opcRequestId",
-            dataType: "string"
-          },
-          {
-            value: response.headers.get("retry-after"),
-            key: "retryAfter",
-            dataType: "number"
           }
         ]
       });
@@ -3349,7 +2734,98 @@ export class DemandSignalClient {
   }
 
   /**
-   * This is a DELETE API which deletes a demand signal with the provided demand signal ocid.
+   * This is a post API to create occm demand signal notification configuration.
+   * compartmentId is the immutable owning compartment or tenancy and is used for authorization.
+   * topicCompartmentId identifies the destination ONS topic's compartment and does not set ownership.
+   *
+   * This operation uses {@link common.OciSdkDefaultRetryConfiguration} by default if no retry configuration is defined by the user.
+   * @param CreateOccmDemandSignalNotificationConfRequest
+   * @return CreateOccmDemandSignalNotificationConfResponse
+   * @throws OciError when an error occurs
+   * @example Click {@link https://docs.oracle.com/en-us/iaas/tools/typescript-sdk-examples/latest/capacitymanagement/CreateOccmDemandSignalNotificationConf.ts.html |here} to see how to use CreateOccmDemandSignalNotificationConf API.
+   */
+  public async createOccmDemandSignalNotificationConf(
+    createOccmDemandSignalNotificationConfRequest: requests.CreateOccmDemandSignalNotificationConfRequest
+  ): Promise<responses.CreateOccmDemandSignalNotificationConfResponse> {
+    if (this.logger)
+      this.logger.debug(
+        "Calling operation DemandSignalClient#createOccmDemandSignalNotificationConf."
+      );
+    const operationName = "createOccmDemandSignalNotificationConf";
+    const apiReferenceLink = "";
+    const pathParams = {};
+
+    const queryParams = {};
+
+    let headerParams = {
+      "Content-Type": common.Constants.APPLICATION_JSON,
+      "opc-retry-token": createOccmDemandSignalNotificationConfRequest.opcRetryToken,
+      "opc-request-id": createOccmDemandSignalNotificationConfRequest.opcRequestId
+    };
+
+    const specRetryConfiguration = common.OciSdkDefaultRetryConfiguration;
+    const retrier = GenericRetrier.createPreferredRetrier(
+      this._clientConfiguration ? this._clientConfiguration.retryConfiguration : undefined,
+      createOccmDemandSignalNotificationConfRequest.retryConfiguration,
+      specRetryConfiguration
+    );
+    if (this.logger) retrier.logger = this.logger;
+    const request = await composeRequest({
+      baseEndpoint: this._endpoint,
+      defaultHeaders: this._defaultHeaders,
+      path: "/occmDemandSignalNotificationConfs",
+      method: "POST",
+      bodyContent: common.ObjectSerializer.serialize(
+        createOccmDemandSignalNotificationConfRequest.createOccmDemandSignalNotificationConfDetails,
+        "CreateOccmDemandSignalNotificationConfDetails",
+        model.CreateOccmDemandSignalNotificationConfDetails.getJsonObj
+      ),
+      pathParams: pathParams,
+      headerParams: headerParams,
+      queryParams: queryParams
+    });
+    try {
+      const response = await retrier.makeServiceCall(
+        this._httpClient,
+        request,
+        this.targetService,
+        operationName,
+        apiReferenceLink
+      );
+      const sdkResponse = composeResponse({
+        responseObject: <responses.CreateOccmDemandSignalNotificationConfResponse>{},
+        body: await response.json(),
+        bodyKey: "occmDemandSignalNotificationConf",
+        bodyModel: model.OccmDemandSignalNotificationConf,
+        type: "model.OccmDemandSignalNotificationConf",
+        responseHeaders: [
+          {
+            value: response.headers.get("etag"),
+            key: "etag",
+            dataType: "string"
+          },
+          {
+            value: response.headers.get("opc-request-id"),
+            key: "opcRequestId",
+            dataType: "string"
+          },
+          {
+            value: response.headers.get("retry-after"),
+            key: "retryAfter",
+            dataType: "number"
+          }
+        ]
+      });
+
+      return sdkResponse;
+    } catch (err) {
+      throw err;
+    }
+  }
+
+  /**
+   * Marks the latest demand signal version as deleted. The demand signal, its version history,
+   * demand signal items, and delivery schedules are retained.
    *
    * This operation uses {@link common.OciSdkDefaultRetryConfiguration} by default if no retry configuration is defined by the user.
    * @param DeleteOccmDemandSignalRequest
@@ -3497,6 +2973,233 @@ export class DemandSignalClient {
   }
 
   /**
+   * Marks the demand signal notification configuration as deleted.
+   *
+   * This operation uses {@link common.OciSdkDefaultRetryConfiguration} by default if no retry configuration is defined by the user.
+   * @param DeleteOccmDemandSignalNotificationConfRequest
+   * @return DeleteOccmDemandSignalNotificationConfResponse
+   * @throws OciError when an error occurs
+   * @example Click {@link https://docs.oracle.com/en-us/iaas/tools/typescript-sdk-examples/latest/capacitymanagement/DeleteOccmDemandSignalNotificationConf.ts.html |here} to see how to use DeleteOccmDemandSignalNotificationConf API.
+   */
+  public async deleteOccmDemandSignalNotificationConf(
+    deleteOccmDemandSignalNotificationConfRequest: requests.DeleteOccmDemandSignalNotificationConfRequest
+  ): Promise<responses.DeleteOccmDemandSignalNotificationConfResponse> {
+    if (this.logger)
+      this.logger.debug(
+        "Calling operation DemandSignalClient#deleteOccmDemandSignalNotificationConf."
+      );
+    const operationName = "deleteOccmDemandSignalNotificationConf";
+    const apiReferenceLink = "";
+    const pathParams = {
+      "{occmDemandSignalNotificationConfId}":
+        deleteOccmDemandSignalNotificationConfRequest.occmDemandSignalNotificationConfId
+    };
+
+    const queryParams = {};
+
+    let headerParams = {
+      "Content-Type": common.Constants.APPLICATION_JSON,
+      "if-match": deleteOccmDemandSignalNotificationConfRequest.ifMatch,
+      "opc-request-id": deleteOccmDemandSignalNotificationConfRequest.opcRequestId
+    };
+
+    const specRetryConfiguration = common.OciSdkDefaultRetryConfiguration;
+    const retrier = GenericRetrier.createPreferredRetrier(
+      this._clientConfiguration ? this._clientConfiguration.retryConfiguration : undefined,
+      deleteOccmDemandSignalNotificationConfRequest.retryConfiguration,
+      specRetryConfiguration
+    );
+    if (this.logger) retrier.logger = this.logger;
+    const request = await composeRequest({
+      baseEndpoint: this._endpoint,
+      defaultHeaders: this._defaultHeaders,
+      path: "/occmDemandSignalNotificationConfs/{occmDemandSignalNotificationConfId}",
+      method: "DELETE",
+      pathParams: pathParams,
+      headerParams: headerParams,
+      queryParams: queryParams
+    });
+    try {
+      const response = await retrier.makeServiceCall(
+        this._httpClient,
+        request,
+        this.targetService,
+        operationName,
+        apiReferenceLink
+      );
+      const sdkResponse = composeResponse({
+        responseObject: <responses.DeleteOccmDemandSignalNotificationConfResponse>{},
+        responseHeaders: [
+          {
+            value: response.headers.get("opc-request-id"),
+            key: "opcRequestId",
+            dataType: "string"
+          },
+          {
+            value: response.headers.get("retry-after"),
+            key: "retryAfter",
+            dataType: "number"
+          }
+        ]
+      });
+
+      return sdkResponse;
+    } catch (err) {
+      throw err;
+    }
+  }
+
+  /**
+   * Get a saved capacity movement instruction. Confirmed supplied resources are available through the delivery resource LIST filtered by capacityMoveRequestId. Resolve authorization from saved ownership. A missing or unauthorized resource returns NotAuthorizedOrNotFound.
+   * This operation uses {@link common.OciSdkDefaultRetryConfiguration} by default if no retry configuration is defined by the user.
+   * @param GetOccmCapacityMoveRequestRequest
+   * @return GetOccmCapacityMoveRequestResponse
+   * @throws OciError when an error occurs
+   * @example Click {@link https://docs.oracle.com/en-us/iaas/tools/typescript-sdk-examples/latest/capacitymanagement/GetOccmCapacityMoveRequest.ts.html |here} to see how to use GetOccmCapacityMoveRequest API.
+   */
+  public async getOccmCapacityMoveRequest(
+    getOccmCapacityMoveRequestRequest: requests.GetOccmCapacityMoveRequestRequest
+  ): Promise<responses.GetOccmCapacityMoveRequestResponse> {
+    if (this.logger)
+      this.logger.debug("Calling operation DemandSignalClient#getOccmCapacityMoveRequest.");
+    const operationName = "getOccmCapacityMoveRequest";
+    const apiReferenceLink = "";
+    const pathParams = {
+      "{occmCapacityMoveRequestId}": getOccmCapacityMoveRequestRequest.occmCapacityMoveRequestId
+    };
+
+    const queryParams = {};
+
+    let headerParams = {
+      "Content-Type": common.Constants.APPLICATION_JSON,
+      "opc-request-id": getOccmCapacityMoveRequestRequest.opcRequestId
+    };
+
+    const specRetryConfiguration = common.OciSdkDefaultRetryConfiguration;
+    const retrier = GenericRetrier.createPreferredRetrier(
+      this._clientConfiguration ? this._clientConfiguration.retryConfiguration : undefined,
+      getOccmCapacityMoveRequestRequest.retryConfiguration,
+      specRetryConfiguration
+    );
+    if (this.logger) retrier.logger = this.logger;
+    const request = await composeRequest({
+      baseEndpoint: this._endpoint,
+      defaultHeaders: this._defaultHeaders,
+      path: "/occmCapacityMoveRequests/{occmCapacityMoveRequestId}",
+      method: "GET",
+      pathParams: pathParams,
+      headerParams: headerParams,
+      queryParams: queryParams
+    });
+    try {
+      const response = await retrier.makeServiceCall(
+        this._httpClient,
+        request,
+        this.targetService,
+        operationName,
+        apiReferenceLink
+      );
+      const sdkResponse = composeResponse({
+        responseObject: <responses.GetOccmCapacityMoveRequestResponse>{},
+        body: await response.json(),
+        bodyKey: "occmCapacityMoveRequest",
+        bodyModel: model.OccmCapacityMoveRequest,
+        type: "model.OccmCapacityMoveRequest",
+        responseHeaders: [
+          {
+            value: response.headers.get("opc-request-id"),
+            key: "opcRequestId",
+            dataType: "string"
+          },
+          {
+            value: response.headers.get("etag"),
+            key: "etag",
+            dataType: "string"
+          }
+        ]
+      });
+
+      return sdkResponse;
+    } catch (err) {
+      throw err;
+    }
+  }
+
+  /**
+   * Gets all configuration entries for the customer group associated with the specified compartment.
+   * Each top-level key in the stored configuration is returned as a separate item.
+   * This is a read-only configuration endpoint; the configuration has no separate resource OCID.
+   *
+   * This operation uses {@link common.OciSdkDefaultRetryConfiguration} by default if no retry configuration is defined by the user.
+   * @param GetOccmCustomerGroupConfigRequest
+   * @return GetOccmCustomerGroupConfigResponse
+   * @throws OciError when an error occurs
+   * @example Click {@link https://docs.oracle.com/en-us/iaas/tools/typescript-sdk-examples/latest/capacitymanagement/GetOccmCustomerGroupConfig.ts.html |here} to see how to use GetOccmCustomerGroupConfig API.
+   */
+  public async getOccmCustomerGroupConfig(
+    getOccmCustomerGroupConfigRequest: requests.GetOccmCustomerGroupConfigRequest
+  ): Promise<responses.GetOccmCustomerGroupConfigResponse> {
+    if (this.logger)
+      this.logger.debug("Calling operation DemandSignalClient#getOccmCustomerGroupConfig.");
+    const operationName = "getOccmCustomerGroupConfig";
+    const apiReferenceLink = "";
+    const pathParams = {};
+
+    const queryParams = {
+      "compartmentId": getOccmCustomerGroupConfigRequest.compartmentId
+    };
+
+    let headerParams = {
+      "Content-Type": common.Constants.APPLICATION_JSON,
+      "opc-request-id": getOccmCustomerGroupConfigRequest.opcRequestId
+    };
+
+    const specRetryConfiguration = common.OciSdkDefaultRetryConfiguration;
+    const retrier = GenericRetrier.createPreferredRetrier(
+      this._clientConfiguration ? this._clientConfiguration.retryConfiguration : undefined,
+      getOccmCustomerGroupConfigRequest.retryConfiguration,
+      specRetryConfiguration
+    );
+    if (this.logger) retrier.logger = this.logger;
+    const request = await composeRequest({
+      baseEndpoint: this._endpoint,
+      defaultHeaders: this._defaultHeaders,
+      path: "/occmCustomerGroupConfig",
+      method: "GET",
+      pathParams: pathParams,
+      headerParams: headerParams,
+      queryParams: queryParams
+    });
+    try {
+      const response = await retrier.makeServiceCall(
+        this._httpClient,
+        request,
+        this.targetService,
+        operationName,
+        apiReferenceLink
+      );
+      const sdkResponse = composeResponse({
+        responseObject: <responses.GetOccmCustomerGroupConfigResponse>{},
+        body: await response.json(),
+        bodyKey: "occmCustomerGroupConfigCollection",
+        bodyModel: model.OccmCustomerGroupConfigCollection,
+        type: "model.OccmCustomerGroupConfigCollection",
+        responseHeaders: [
+          {
+            value: response.headers.get("opc-request-id"),
+            key: "opcRequestId",
+            dataType: "string"
+          }
+        ]
+      });
+
+      return sdkResponse;
+    } catch (err) {
+      throw err;
+    }
+  }
+
+  /**
    * This is a GET API which gets the detailed information about a specific demand signal.
    *
    * This operation uses {@link common.OciSdkDefaultRetryConfiguration} by default if no retry configuration is defined by the user.
@@ -3558,6 +3261,87 @@ export class DemandSignalClient {
             key: "etag",
             dataType: "string"
           },
+          {
+            value: response.headers.get("opc-request-id"),
+            key: "opcRequestId",
+            dataType: "string"
+          }
+        ]
+      });
+
+      return sdkResponse;
+    } catch (err) {
+      throw err;
+    }
+  }
+
+  /**
+   * Get the fulfillment summary attributed to this delivery schedule. Schedule quantities are informational; customers initiate movement only against an item.
+   * Require CONTROL_CENTER_DEMAND_SIGNAL_DELIVERY_READ. Resolve compartment and customer ownership
+   * from the saved resource identified by the path parameter, never from caller-supplied ownership claims.
+   * Allow every existing authorized resource. Missing
+   * and unauthorized resources receive NotAuthorizedOrNotFound. Existing item and delivery
+   * API contracts are unchanged. Return every summary property with explicit null for an unknown value,
+   * never N/A or an invented zero. This GET returns one summary; use the corresponding fulfillment LIST for a paginated collection. No resource history or date breakdown is returned.
+   *
+   * This operation uses {@link common.OciSdkDefaultRetryConfiguration} by default if no retry configuration is defined by the user.
+   * @param GetOccmDemandSignalDeliveryFulfillmentRequest
+   * @return GetOccmDemandSignalDeliveryFulfillmentResponse
+   * @throws OciError when an error occurs
+   * @example Click {@link https://docs.oracle.com/en-us/iaas/tools/typescript-sdk-examples/latest/capacitymanagement/GetOccmDemandSignalDeliveryFulfillment.ts.html |here} to see how to use GetOccmDemandSignalDeliveryFulfillment API.
+   */
+  public async getOccmDemandSignalDeliveryFulfillment(
+    getOccmDemandSignalDeliveryFulfillmentRequest: requests.GetOccmDemandSignalDeliveryFulfillmentRequest
+  ): Promise<responses.GetOccmDemandSignalDeliveryFulfillmentResponse> {
+    if (this.logger)
+      this.logger.debug(
+        "Calling operation DemandSignalClient#getOccmDemandSignalDeliveryFulfillment."
+      );
+    const operationName = "getOccmDemandSignalDeliveryFulfillment";
+    const apiReferenceLink = "";
+    const pathParams = {
+      "{occmDemandSignalDeliveryId}":
+        getOccmDemandSignalDeliveryFulfillmentRequest.occmDemandSignalDeliveryId
+    };
+
+    const queryParams = {};
+
+    let headerParams = {
+      "Content-Type": common.Constants.APPLICATION_JSON,
+      "opc-request-id": getOccmDemandSignalDeliveryFulfillmentRequest.opcRequestId
+    };
+
+    const specRetryConfiguration = common.OciSdkDefaultRetryConfiguration;
+    const retrier = GenericRetrier.createPreferredRetrier(
+      this._clientConfiguration ? this._clientConfiguration.retryConfiguration : undefined,
+      getOccmDemandSignalDeliveryFulfillmentRequest.retryConfiguration,
+      specRetryConfiguration
+    );
+    if (this.logger) retrier.logger = this.logger;
+    const request = await composeRequest({
+      baseEndpoint: this._endpoint,
+      defaultHeaders: this._defaultHeaders,
+      path: "/occmDemandSignalDeliveryFulfillments/{occmDemandSignalDeliveryId}",
+      method: "GET",
+      pathParams: pathParams,
+      headerParams: headerParams,
+      queryParams: queryParams
+    });
+    try {
+      const response = await retrier.makeServiceCall(
+        this._httpClient,
+        request,
+        this.targetService,
+        operationName,
+        apiReferenceLink
+      );
+      const sdkResponse = composeResponse({
+        responseObject: <responses.GetOccmDemandSignalDeliveryFulfillmentResponse>{},
+        body: await response.json(),
+        bodyKey: "occmDemandSignalDeliveryFulfillment",
+        bodyModel: model.OccmDemandSignalDeliveryFulfillment,
+        type: "model.OccmDemandSignalDeliveryFulfillment",
+        responseHeaders: [
           {
             value: response.headers.get("opc-request-id"),
             key: "opcRequestId",
@@ -3638,6 +3422,272 @@ export class DemandSignalClient {
           {
             value: response.headers.get("opc-request-id"),
             key: "opcRequestId",
+            dataType: "string"
+          }
+        ]
+      });
+
+      return sdkResponse;
+    } catch (err) {
+      throw err;
+    }
+  }
+
+  /**
+   * Get the aggregate fulfillment summary for this exact demand signal item version.
+   * Require CONTROL_CENTER_DEMAND_SIGNAL_DELIVERY_READ. Resolve compartment and customer ownership
+   * from the saved resource identified by the path parameter, never from caller-supplied ownership claims.
+   * Allow every existing authorized resource. Missing
+   * and unauthorized resources receive NotAuthorizedOrNotFound. Existing item and delivery
+   * API contracts are unchanged. Return every summary property with explicit null for an unknown value,
+   * never N/A or an invented zero. This GET returns one summary; use the corresponding fulfillment LIST for a paginated collection. No resource history or date breakdown is returned.
+   *
+   * This operation uses {@link common.OciSdkDefaultRetryConfiguration} by default if no retry configuration is defined by the user.
+   * @param GetOccmDemandSignalItemFulfillmentRequest
+   * @return GetOccmDemandSignalItemFulfillmentResponse
+   * @throws OciError when an error occurs
+   * @example Click {@link https://docs.oracle.com/en-us/iaas/tools/typescript-sdk-examples/latest/capacitymanagement/GetOccmDemandSignalItemFulfillment.ts.html |here} to see how to use GetOccmDemandSignalItemFulfillment API.
+   */
+  public async getOccmDemandSignalItemFulfillment(
+    getOccmDemandSignalItemFulfillmentRequest: requests.GetOccmDemandSignalItemFulfillmentRequest
+  ): Promise<responses.GetOccmDemandSignalItemFulfillmentResponse> {
+    if (this.logger)
+      this.logger.debug("Calling operation DemandSignalClient#getOccmDemandSignalItemFulfillment.");
+    const operationName = "getOccmDemandSignalItemFulfillment";
+    const apiReferenceLink = "";
+    const pathParams = {
+      "{occmDemandSignalItemId}": getOccmDemandSignalItemFulfillmentRequest.occmDemandSignalItemId
+    };
+
+    const queryParams = {};
+
+    let headerParams = {
+      "Content-Type": common.Constants.APPLICATION_JSON,
+      "opc-request-id": getOccmDemandSignalItemFulfillmentRequest.opcRequestId
+    };
+
+    const specRetryConfiguration = common.OciSdkDefaultRetryConfiguration;
+    const retrier = GenericRetrier.createPreferredRetrier(
+      this._clientConfiguration ? this._clientConfiguration.retryConfiguration : undefined,
+      getOccmDemandSignalItemFulfillmentRequest.retryConfiguration,
+      specRetryConfiguration
+    );
+    if (this.logger) retrier.logger = this.logger;
+    const request = await composeRequest({
+      baseEndpoint: this._endpoint,
+      defaultHeaders: this._defaultHeaders,
+      path: "/occmDemandSignalItemFulfillments/{occmDemandSignalItemId}",
+      method: "GET",
+      pathParams: pathParams,
+      headerParams: headerParams,
+      queryParams: queryParams
+    });
+    try {
+      const response = await retrier.makeServiceCall(
+        this._httpClient,
+        request,
+        this.targetService,
+        operationName,
+        apiReferenceLink
+      );
+      const sdkResponse = composeResponse({
+        responseObject: <responses.GetOccmDemandSignalItemFulfillmentResponse>{},
+        body: await response.json(),
+        bodyKey: "occmDemandSignalItemFulfillment",
+        bodyModel: model.OccmDemandSignalItemFulfillment,
+        type: "model.OccmDemandSignalItemFulfillment",
+        responseHeaders: [
+          {
+            value: response.headers.get("opc-request-id"),
+            key: "opcRequestId",
+            dataType: "string"
+          }
+        ]
+      });
+
+      return sdkResponse;
+    } catch (err) {
+      throw err;
+    }
+  }
+
+  /**
+   * This is a GET API which gets the detailed information about a specific demand signal notification configuration.
+   *
+   * This operation uses {@link common.OciSdkDefaultRetryConfiguration} by default if no retry configuration is defined by the user.
+   * @param GetOccmDemandSignalNotificationConfRequest
+   * @return GetOccmDemandSignalNotificationConfResponse
+   * @throws OciError when an error occurs
+   * @example Click {@link https://docs.oracle.com/en-us/iaas/tools/typescript-sdk-examples/latest/capacitymanagement/GetOccmDemandSignalNotificationConf.ts.html |here} to see how to use GetOccmDemandSignalNotificationConf API.
+   */
+  public async getOccmDemandSignalNotificationConf(
+    getOccmDemandSignalNotificationConfRequest: requests.GetOccmDemandSignalNotificationConfRequest
+  ): Promise<responses.GetOccmDemandSignalNotificationConfResponse> {
+    if (this.logger)
+      this.logger.debug(
+        "Calling operation DemandSignalClient#getOccmDemandSignalNotificationConf."
+      );
+    const operationName = "getOccmDemandSignalNotificationConf";
+    const apiReferenceLink = "";
+    const pathParams = {
+      "{occmDemandSignalNotificationConfId}":
+        getOccmDemandSignalNotificationConfRequest.occmDemandSignalNotificationConfId
+    };
+
+    const queryParams = {};
+
+    let headerParams = {
+      "Content-Type": common.Constants.APPLICATION_JSON,
+      "opc-request-id": getOccmDemandSignalNotificationConfRequest.opcRequestId
+    };
+
+    const specRetryConfiguration = common.OciSdkDefaultRetryConfiguration;
+    const retrier = GenericRetrier.createPreferredRetrier(
+      this._clientConfiguration ? this._clientConfiguration.retryConfiguration : undefined,
+      getOccmDemandSignalNotificationConfRequest.retryConfiguration,
+      specRetryConfiguration
+    );
+    if (this.logger) retrier.logger = this.logger;
+    const request = await composeRequest({
+      baseEndpoint: this._endpoint,
+      defaultHeaders: this._defaultHeaders,
+      path: "/occmDemandSignalNotificationConfs/{occmDemandSignalNotificationConfId}",
+      method: "GET",
+      pathParams: pathParams,
+      headerParams: headerParams,
+      queryParams: queryParams
+    });
+    try {
+      const response = await retrier.makeServiceCall(
+        this._httpClient,
+        request,
+        this.targetService,
+        operationName,
+        apiReferenceLink
+      );
+      const sdkResponse = composeResponse({
+        responseObject: <responses.GetOccmDemandSignalNotificationConfResponse>{},
+        body: await response.json(),
+        bodyKey: "occmDemandSignalNotificationConf",
+        bodyModel: model.OccmDemandSignalNotificationConf,
+        type: "model.OccmDemandSignalNotificationConf",
+        responseHeaders: [
+          {
+            value: response.headers.get("etag"),
+            key: "etag",
+            dataType: "string"
+          },
+          {
+            value: response.headers.get("opc-request-id"),
+            key: "opcRequestId",
+            dataType: "string"
+          }
+        ]
+      });
+
+      return sdkResponse;
+    } catch (err) {
+      throw err;
+    }
+  }
+
+  /**
+   * List saved capacity movement instructions and their current progress. Supply compartmentId for collection
+   * listing, or capacityMoveRequestId for an exact single-request lookup without requiring compartmentId.
+   * Omitting both parameters returns MissingParameter. Other filters do not replace this scope requirement.
+   * For collection listing, authorize CONTROL_CENTER_DEMAND_SIGNAL_DELIVERY_INSPECT against the requested
+   * compartment. For an ID-only lookup, resolve the persisted owning compartment internally and authorize the
+   * same INSPECT permission there; this ownership lookup does not require the caller's DELIVERY_READ permission.
+   * Return only the inspect-safe summary collection, not the full GET representation.
+   * All supplied filters apply together against persisted customer ownership and saved demand/item relationships.
+   * When compartmentId is supplied, a request from another compartment does not match. Query filters never grant
+   * access. Unauthorized scopes receive NotAuthorizedOrNotFound. For ID-only
+   * lookup, a missing request or unresolvable saved owner also returns NotAuthorizedOrNotFound. Within an authorized
+   * scope, no matching request returns 200 with an empty items array.
+   * Apply exact capacityMoveRequestId filtering before pagination, so the first page contains at most one summary
+   * and has no opc-next-page token. Page tokens bind the complete filter set, including capacityMoveRequestId,
+   * compartment scope and sort order; reject reuse with changed filters. Page tokens do not reserve capacity.
+   * Each entry represents one movement request with request-wide quantities, even when the request is fulfilled
+   * across multiple delivery schedules.
+   * Timestamp ranges are optional and inclusive. Supply complete RFC 3339 timestamps with a timezone;
+   * date-only values are invalid. Either bound may be omitted; equal bounds are valid. Invalid timestamps
+   * or a From bound after To return 400. Compare full instants, including offsets and fractional seconds.
+   * Apply all filters before pagination and bind each supplied bound to continuation tokens. Unknown values
+   * do not match an explicit bound; omitting a range preserves the existing view and does not set a default window.
+   *
+   * This operation uses {@link common.OciSdkDefaultRetryConfiguration} by default if no retry configuration is defined by the user.
+   * @param ListOccmCapacityMoveRequestsRequest
+   * @return ListOccmCapacityMoveRequestsResponse
+   * @throws OciError when an error occurs
+   * @example Click {@link https://docs.oracle.com/en-us/iaas/tools/typescript-sdk-examples/latest/capacitymanagement/ListOccmCapacityMoveRequests.ts.html |here} to see how to use ListOccmCapacityMoveRequests API.
+   */
+  public async listOccmCapacityMoveRequests(
+    listOccmCapacityMoveRequestsRequest: requests.ListOccmCapacityMoveRequestsRequest
+  ): Promise<responses.ListOccmCapacityMoveRequestsResponse> {
+    if (this.logger)
+      this.logger.debug("Calling operation DemandSignalClient#listOccmCapacityMoveRequests.");
+    const operationName = "listOccmCapacityMoveRequests";
+    const apiReferenceLink = "";
+    const pathParams = {};
+
+    const queryParams = {
+      "compartmentId": listOccmCapacityMoveRequestsRequest.compartmentId,
+      "capacityMoveRequestId": listOccmCapacityMoveRequestsRequest.capacityMoveRequestId,
+      "occmDemandSignalId": listOccmCapacityMoveRequestsRequest.occmDemandSignalId,
+      "occmDemandSignalItemId": listOccmCapacityMoveRequestsRequest.occmDemandSignalItemId,
+      "lifecycleState": listOccmCapacityMoveRequestsRequest.lifecycleState,
+      "timeCreatedFrom": listOccmCapacityMoveRequestsRequest.timeCreatedFrom,
+      "timeCreatedTo": listOccmCapacityMoveRequestsRequest.timeCreatedTo,
+      "limit": listOccmCapacityMoveRequestsRequest.limit,
+      "page": listOccmCapacityMoveRequestsRequest.page,
+      "sortOrder": listOccmCapacityMoveRequestsRequest.sortOrder,
+      "sortBy": listOccmCapacityMoveRequestsRequest.sortBy
+    };
+
+    let headerParams = {
+      "Content-Type": common.Constants.APPLICATION_JSON,
+      "opc-request-id": listOccmCapacityMoveRequestsRequest.opcRequestId
+    };
+
+    const specRetryConfiguration = common.OciSdkDefaultRetryConfiguration;
+    const retrier = GenericRetrier.createPreferredRetrier(
+      this._clientConfiguration ? this._clientConfiguration.retryConfiguration : undefined,
+      listOccmCapacityMoveRequestsRequest.retryConfiguration,
+      specRetryConfiguration
+    );
+    if (this.logger) retrier.logger = this.logger;
+    const request = await composeRequest({
+      baseEndpoint: this._endpoint,
+      defaultHeaders: this._defaultHeaders,
+      path: "/occmCapacityMoveRequests",
+      method: "GET",
+      pathParams: pathParams,
+      headerParams: headerParams,
+      queryParams: queryParams
+    });
+    try {
+      const response = await retrier.makeServiceCall(
+        this._httpClient,
+        request,
+        this.targetService,
+        operationName,
+        apiReferenceLink
+      );
+      const sdkResponse = composeResponse({
+        responseObject: <responses.ListOccmCapacityMoveRequestsResponse>{},
+        body: await response.json(),
+        bodyKey: "occmCapacityMoveRequestCollection",
+        bodyModel: model.OccmCapacityMoveRequestCollection,
+        type: "model.OccmCapacityMoveRequestCollection",
+        responseHeaders: [
+          {
+            value: response.headers.get("opc-request-id"),
+            key: "opcRequestId",
+            dataType: "string"
+          },
+          {
+            value: response.headers.get("opc-next-page"),
+            key: "opcNextPage",
             dataType: "string"
           }
         ]
@@ -3818,6 +3868,475 @@ export class DemandSignalClient {
   }
 
   /**
+   * List one coherent current fulfillment summary per matching delivery. Supply compartmentId for
+   * collection listing, or occmDemandSignalDeliveryId for an exact lookup without requiring compartmentId.
+   * Omitting both returns MissingParameter; other filters do not replace this scope requirement.
+   * For an ID-only lookup, resolve the persisted owning compartment internally and authorize
+   * CONTROL_CENTER_DEMAND_SIGNAL_DELIVERY_INSPECT there. This ownership lookup does not require
+   * the caller's DELIVERY_READ permission and returns only an inspect-safe summary collection.
+   * With no demand, item or delivery ID filter, include only resources from the latest demand signal versions.
+   * Each supplied ID selects that exact saved version, including historical versions; never substitute an ID
+   * from a newer version. All filters intersect the saved compartment, customer ownership and relationships.
+   * Mismatched relationships do not match. An item filter selects all that item's deliveries; an exact delivery filter returns at most one row.
+   * Require CONTROL_CENTER_DEMAND_SIGNAL_DELIVERY_INSPECT.
+   * Unauthorized scopes receive NotAuthorizedOrNotFound. An ID-only
+   * lookup for a missing resource or unresolvable saved owner also returns NotAuthorizedOrNotFound.
+   * When compartmentId is supplied, a resource from another compartment does not match.
+   * Filters never grant access; an authorized scope with no matches returns 200 with an empty items array.
+   * An exact delivery filter is applied before pagination and returns at most one summary without
+   * an opc-next-page token. Continuation tokens bind the complete filter set, scope and sorting; reject
+   * reuse with changed filters. Default to descending selected resource OCID order (demandSignalItemId for items,
+   * demandSignalDeliveryId for deliveries). Each row
+   * is coherent, but pages are not a frozen historical snapshot. Unknown status matches no explicit status
+   * filter; omitting the filter includes it. Return unknown optional facts as JSON null and known empty
+   * systemTags as {}. Quantities, attribution and status follow the corresponding exact-version GET.
+   * Delivery quantities are informational; customers request movement only against an item.
+   * For resource-ID sorting, each request examines at most 1000 candidates after the cursor
+   * and stops when the requested limit is reached. A filtered ID-sorted page may contain fewer
+   * results, including zero, and still include opc-next-page. Continue until that header is absent.
+   * Quantity sorting calculates and sorts the complete matching result on every request, then
+   * applies offset pagination. Unknown quantities sort last in both directions; equal quantities
+   * use resource OCID ascending. This can increase latency for large collections. Pages reflect
+   * current data rather than a frozen snapshot, so changing quantities may shift rows between pages.
+   * Tokens bind the filters, sort field and direction; ID and quantity cursors are not interchangeable.
+   * Optional ociCommittedDateFrom and ociCommittedDateTo select an inclusive YYYY-MM-DD range
+   * against the latest saved commitment date; timestamps use their UTC calendar date. Either
+   * bound may be supplied alone. Reject invalid dates or a from bound after the to bound.
+   * Item lists match if any nondeleted delivery falls within the complete range, without
+   * narrowing the item's returned quantities. Delivery lists match the selected delivery only.
+   * Missing or invalid saved dates do not match an active date filter. Date bounds also bind
+   * continuation tokens and intersect all existing filters.
+   *
+   * This operation uses {@link common.OciSdkDefaultRetryConfiguration} by default if no retry configuration is defined by the user.
+   * @param ListOccmDemandSignalDeliveryFulfillmentsRequest
+   * @return ListOccmDemandSignalDeliveryFulfillmentsResponse
+   * @throws OciError when an error occurs
+   * @example Click {@link https://docs.oracle.com/en-us/iaas/tools/typescript-sdk-examples/latest/capacitymanagement/ListOccmDemandSignalDeliveryFulfillments.ts.html |here} to see how to use ListOccmDemandSignalDeliveryFulfillments API.
+   */
+  public async listOccmDemandSignalDeliveryFulfillments(
+    listOccmDemandSignalDeliveryFulfillmentsRequest: requests.ListOccmDemandSignalDeliveryFulfillmentsRequest
+  ): Promise<responses.ListOccmDemandSignalDeliveryFulfillmentsResponse> {
+    if (this.logger)
+      this.logger.debug(
+        "Calling operation DemandSignalClient#listOccmDemandSignalDeliveryFulfillments."
+      );
+    const operationName = "listOccmDemandSignalDeliveryFulfillments";
+    const apiReferenceLink = "";
+    const pathParams = {};
+
+    const queryParams = {
+      "compartmentId": listOccmDemandSignalDeliveryFulfillmentsRequest.compartmentId,
+      "occmDemandSignalId": listOccmDemandSignalDeliveryFulfillmentsRequest.occmDemandSignalId,
+      "occmDemandSignalItemId":
+        listOccmDemandSignalDeliveryFulfillmentsRequest.occmDemandSignalItemId,
+      "occmDemandSignalDeliveryId":
+        listOccmDemandSignalDeliveryFulfillmentsRequest.occmDemandSignalDeliveryId,
+      "status": listOccmDemandSignalDeliveryFulfillmentsRequest.status,
+      "ociCommittedDateFrom": listOccmDemandSignalDeliveryFulfillmentsRequest.ociCommittedDateFrom,
+      "ociCommittedDateTo": listOccmDemandSignalDeliveryFulfillmentsRequest.ociCommittedDateTo,
+      "limit": listOccmDemandSignalDeliveryFulfillmentsRequest.limit,
+      "page": listOccmDemandSignalDeliveryFulfillmentsRequest.page,
+      "sortOrder": listOccmDemandSignalDeliveryFulfillmentsRequest.sortOrder,
+      "sortBy": listOccmDemandSignalDeliveryFulfillmentsRequest.sortBy
+    };
+
+    let headerParams = {
+      "Content-Type": common.Constants.APPLICATION_JSON,
+      "opc-request-id": listOccmDemandSignalDeliveryFulfillmentsRequest.opcRequestId
+    };
+
+    const specRetryConfiguration = common.OciSdkDefaultRetryConfiguration;
+    const retrier = GenericRetrier.createPreferredRetrier(
+      this._clientConfiguration ? this._clientConfiguration.retryConfiguration : undefined,
+      listOccmDemandSignalDeliveryFulfillmentsRequest.retryConfiguration,
+      specRetryConfiguration
+    );
+    if (this.logger) retrier.logger = this.logger;
+    const request = await composeRequest({
+      baseEndpoint: this._endpoint,
+      defaultHeaders: this._defaultHeaders,
+      path: "/occmDemandSignalDeliveryFulfillments",
+      method: "GET",
+      pathParams: pathParams,
+      headerParams: headerParams,
+      queryParams: queryParams
+    });
+    try {
+      const response = await retrier.makeServiceCall(
+        this._httpClient,
+        request,
+        this.targetService,
+        operationName,
+        apiReferenceLink
+      );
+      const sdkResponse = composeResponse({
+        responseObject: <responses.ListOccmDemandSignalDeliveryFulfillmentsResponse>{},
+        body: await response.json(),
+        bodyKey: "occmDemandSignalDeliveryFulfillmentCollection",
+        bodyModel: model.OccmDemandSignalDeliveryFulfillmentCollection,
+        type: "model.OccmDemandSignalDeliveryFulfillmentCollection",
+        responseHeaders: [
+          {
+            value: response.headers.get("opc-request-id"),
+            key: "opcRequestId",
+            dataType: "string"
+          },
+          {
+            value: response.headers.get("opc-next-page"),
+            key: "opcNextPage",
+            dataType: "string"
+          }
+        ]
+      });
+
+      return sdkResponse;
+    } catch (err) {
+      throw err;
+    }
+  }
+
+  /**
+   * List physical holding entries with positive holdingQuantity, including expired entries that still
+   * contain capacity. Pending and requestable balances are provided by fulfillment; customers request
+   * movement against an item, not a holding entry.
+   * Read current allocation quantity, physical arrival, source location, reported update time and stored
+   * expiry from OCCM_PARTNER_ALLOCATION. Read commitment from the associated saved Kiev delivery
+   * timeDelivered. Derive expiryIntervalInDays as complete elapsed days between the later of arrival
+   * and commitment and the stored expiry, discarding partial days; missing inputs produce null.
+   * Return stored expiry directly without applying a 30/45-day formula.
+   * compartmentId is required. With no item or delivery filter, return all matching entries in that
+   * compartment. An item filter includes entries across that item's deliveries; a delivery filter
+   * selects entries for that delivery. Supplied demand, item and delivery filters all apply together
+   * to the saved relationships and never grant access. Require CONTROL_CENTER_DEMAND_SIGNAL_DELIVERY_INSPECT
+   * and enforce saved customer ownership and server-controlled feature entitlement. Never-enabled
+   * customer groups receive NotAuthorizedOrNotFound.
+   * All scopes use the same paginated response. Bind continuation tokens to the authorized scope,
+   * filters and sort order; tokens do not reserve capacity. Default to timeExpires ASC (earliest expiration first), with
+   * unknown sort values last and an internal stable tie-breaker. Return unknown optional facts as JSON null.
+   * Timestamp ranges are optional and inclusive. Supply complete RFC 3339 timestamps with a timezone;
+   * date-only values are invalid. Either bound may be omitted; equal bounds are valid. Invalid timestamps
+   * or a From bound after To return 400. Compare full instants, including offsets and fractional seconds.
+   * Apply all filters before pagination and bind each supplied bound to continuation tokens. Missing physical availability returns 500; unknown optional expiry does not match an explicit bound; omitting a range preserves the existing view and does not set a default window.
+   *
+   * This operation uses {@link common.OciSdkDefaultRetryConfiguration} by default if no retry configuration is defined by the user.
+   * @param ListOccmDemandSignalDeliveryHoldingAvailabilitiesRequest
+   * @return ListOccmDemandSignalDeliveryHoldingAvailabilitiesResponse
+   * @throws OciError when an error occurs
+   * @example Click {@link https://docs.oracle.com/en-us/iaas/tools/typescript-sdk-examples/latest/capacitymanagement/ListOccmDemandSignalDeliveryHoldingAvailabilities.ts.html |here} to see how to use ListOccmDemandSignalDeliveryHoldingAvailabilities API.
+   */
+  public async listOccmDemandSignalDeliveryHoldingAvailabilities(
+    listOccmDemandSignalDeliveryHoldingAvailabilitiesRequest: requests.ListOccmDemandSignalDeliveryHoldingAvailabilitiesRequest
+  ): Promise<responses.ListOccmDemandSignalDeliveryHoldingAvailabilitiesResponse> {
+    if (this.logger)
+      this.logger.debug(
+        "Calling operation DemandSignalClient#listOccmDemandSignalDeliveryHoldingAvailabilities."
+      );
+    const operationName = "listOccmDemandSignalDeliveryHoldingAvailabilities";
+    const apiReferenceLink = "";
+    const pathParams = {};
+
+    const queryParams = {
+      "compartmentId": listOccmDemandSignalDeliveryHoldingAvailabilitiesRequest.compartmentId,
+      "occmDemandSignalId":
+        listOccmDemandSignalDeliveryHoldingAvailabilitiesRequest.occmDemandSignalId,
+      "occmDemandSignalItemId":
+        listOccmDemandSignalDeliveryHoldingAvailabilitiesRequest.occmDemandSignalItemId,
+      "occmDemandSignalDeliveryId":
+        listOccmDemandSignalDeliveryHoldingAvailabilitiesRequest.occmDemandSignalDeliveryId,
+      "timeAvailableFrom":
+        listOccmDemandSignalDeliveryHoldingAvailabilitiesRequest.timeAvailableFrom,
+      "timeAvailableTo": listOccmDemandSignalDeliveryHoldingAvailabilitiesRequest.timeAvailableTo,
+      "timeExpiresFrom": listOccmDemandSignalDeliveryHoldingAvailabilitiesRequest.timeExpiresFrom,
+      "timeExpiresTo": listOccmDemandSignalDeliveryHoldingAvailabilitiesRequest.timeExpiresTo,
+      "limit": listOccmDemandSignalDeliveryHoldingAvailabilitiesRequest.limit,
+      "page": listOccmDemandSignalDeliveryHoldingAvailabilitiesRequest.page,
+      "sortOrder": listOccmDemandSignalDeliveryHoldingAvailabilitiesRequest.sortOrder,
+      "sortBy": listOccmDemandSignalDeliveryHoldingAvailabilitiesRequest.sortBy
+    };
+
+    let headerParams = {
+      "Content-Type": common.Constants.APPLICATION_JSON,
+      "opc-request-id": listOccmDemandSignalDeliveryHoldingAvailabilitiesRequest.opcRequestId
+    };
+
+    const specRetryConfiguration = common.OciSdkDefaultRetryConfiguration;
+    const retrier = GenericRetrier.createPreferredRetrier(
+      this._clientConfiguration ? this._clientConfiguration.retryConfiguration : undefined,
+      listOccmDemandSignalDeliveryHoldingAvailabilitiesRequest.retryConfiguration,
+      specRetryConfiguration
+    );
+    if (this.logger) retrier.logger = this.logger;
+    const request = await composeRequest({
+      baseEndpoint: this._endpoint,
+      defaultHeaders: this._defaultHeaders,
+      path: "/occmDemandSignalDeliveryHoldingAvailabilities",
+      method: "GET",
+      pathParams: pathParams,
+      headerParams: headerParams,
+      queryParams: queryParams
+    });
+    try {
+      const response = await retrier.makeServiceCall(
+        this._httpClient,
+        request,
+        this.targetService,
+        operationName,
+        apiReferenceLink
+      );
+      const sdkResponse = composeResponse({
+        responseObject: <responses.ListOccmDemandSignalDeliveryHoldingAvailabilitiesResponse>{},
+        body: await response.json(),
+        bodyKey: "occmDemandSignalDeliveryHoldingAvailabilityCollection",
+        bodyModel: model.OccmDemandSignalDeliveryHoldingAvailabilityCollection,
+        type: "model.OccmDemandSignalDeliveryHoldingAvailabilityCollection",
+        responseHeaders: [
+          {
+            value: response.headers.get("opc-request-id"),
+            key: "opcRequestId",
+            dataType: "string"
+          },
+          {
+            value: response.headers.get("opc-next-page"),
+            key: "opcNextPage",
+            dataType: "string"
+          }
+        ]
+      });
+
+      return sdkResponse;
+    } catch (err) {
+      throw err;
+    }
+  }
+
+  /**
+   * List one historical entry per resource in each confirmed supply event. Resource IDs may repeat across events. Resource-specific details are returned in
+   * resourceProperties; its keys vary by resource type and are not filterable. Returned resource and location
+   * details are inspect-safe customer summaries. Filter by demand signal, item, delivery, movement request, region or availability
+   * domain; all supplied filters apply together against saved ownership and attribution. Results are restricted to
+   * persisted customer ownership. Query filters never grant access. Never-enabled customer groups receive
+   * NotAuthorizedOrNotFound. Page tokens bind the query scope and sort order and do not reserve capacity.
+   * Sort by actual timeSupplied, defaulting to DESC; equal values use a stable internal record tie-breaker.
+   * Timestamp ranges are optional and inclusive. Supply complete RFC 3339 timestamps with a timezone;
+   * date-only values are invalid. Either bound may be omitted; equal bounds are valid. Invalid timestamps
+   * or a From bound after To return 400. Compare full instants, including offsets and fractional seconds.
+   * Apply all filters before pagination and bind each supplied bound to continuation tokens. Missing saved supply times return 500; omitting a range preserves the existing view and does not set a default window.
+   *
+   * This operation uses {@link common.OciSdkDefaultRetryConfiguration} by default if no retry configuration is defined by the user.
+   * @param ListOccmDemandSignalDeliveryResourcesRequest
+   * @return ListOccmDemandSignalDeliveryResourcesResponse
+   * @throws OciError when an error occurs
+   * @example Click {@link https://docs.oracle.com/en-us/iaas/tools/typescript-sdk-examples/latest/capacitymanagement/ListOccmDemandSignalDeliveryResources.ts.html |here} to see how to use ListOccmDemandSignalDeliveryResources API.
+   */
+  public async listOccmDemandSignalDeliveryResources(
+    listOccmDemandSignalDeliveryResourcesRequest: requests.ListOccmDemandSignalDeliveryResourcesRequest
+  ): Promise<responses.ListOccmDemandSignalDeliveryResourcesResponse> {
+    if (this.logger)
+      this.logger.debug(
+        "Calling operation DemandSignalClient#listOccmDemandSignalDeliveryResources."
+      );
+    const operationName = "listOccmDemandSignalDeliveryResources";
+    const apiReferenceLink = "";
+    const pathParams = {};
+
+    const queryParams = {
+      "compartmentId": listOccmDemandSignalDeliveryResourcesRequest.compartmentId,
+      "occmDemandSignalId": listOccmDemandSignalDeliveryResourcesRequest.occmDemandSignalId,
+      "occmDemandSignalItemId": listOccmDemandSignalDeliveryResourcesRequest.occmDemandSignalItemId,
+      "occmDemandSignalDeliveryId":
+        listOccmDemandSignalDeliveryResourcesRequest.occmDemandSignalDeliveryId,
+      "capacityMoveRequestId": listOccmDemandSignalDeliveryResourcesRequest.capacityMoveRequestId,
+      "region": listOccmDemandSignalDeliveryResourcesRequest.region,
+      "availabilityDomain": listOccmDemandSignalDeliveryResourcesRequest.availabilityDomain,
+      "timeSuppliedFrom": listOccmDemandSignalDeliveryResourcesRequest.timeSuppliedFrom,
+      "timeSuppliedTo": listOccmDemandSignalDeliveryResourcesRequest.timeSuppliedTo,
+      "limit": listOccmDemandSignalDeliveryResourcesRequest.limit,
+      "page": listOccmDemandSignalDeliveryResourcesRequest.page,
+      "sortOrder": listOccmDemandSignalDeliveryResourcesRequest.sortOrder,
+      "sortBy": listOccmDemandSignalDeliveryResourcesRequest.sortBy
+    };
+
+    let headerParams = {
+      "Content-Type": common.Constants.APPLICATION_JSON,
+      "opc-request-id": listOccmDemandSignalDeliveryResourcesRequest.opcRequestId
+    };
+
+    const specRetryConfiguration = common.OciSdkDefaultRetryConfiguration;
+    const retrier = GenericRetrier.createPreferredRetrier(
+      this._clientConfiguration ? this._clientConfiguration.retryConfiguration : undefined,
+      listOccmDemandSignalDeliveryResourcesRequest.retryConfiguration,
+      specRetryConfiguration
+    );
+    if (this.logger) retrier.logger = this.logger;
+    const request = await composeRequest({
+      baseEndpoint: this._endpoint,
+      defaultHeaders: this._defaultHeaders,
+      path: "/occmDemandSignalDeliveryResources",
+      method: "GET",
+      pathParams: pathParams,
+      headerParams: headerParams,
+      queryParams: queryParams
+    });
+    try {
+      const response = await retrier.makeServiceCall(
+        this._httpClient,
+        request,
+        this.targetService,
+        operationName,
+        apiReferenceLink
+      );
+      const sdkResponse = composeResponse({
+        responseObject: <responses.ListOccmDemandSignalDeliveryResourcesResponse>{},
+        body: await response.json(),
+        bodyKey: "occmDemandSignalDeliveryResourceCollection",
+        bodyModel: model.OccmDemandSignalDeliveryResourceCollection,
+        type: "model.OccmDemandSignalDeliveryResourceCollection",
+        responseHeaders: [
+          {
+            value: response.headers.get("opc-request-id"),
+            key: "opcRequestId",
+            dataType: "string"
+          },
+          {
+            value: response.headers.get("opc-next-page"),
+            key: "opcNextPage",
+            dataType: "string"
+          }
+        ]
+      });
+
+      return sdkResponse;
+    } catch (err) {
+      throw err;
+    }
+  }
+
+  /**
+   * List one coherent current fulfillment summary per matching item. Supply compartmentId for
+   * collection listing, or occmDemandSignalItemId for an exact lookup without requiring compartmentId.
+   * Omitting both returns MissingParameter; other filters do not replace this scope requirement.
+   * For an ID-only lookup, resolve the persisted owning compartment internally and authorize
+   * CONTROL_CENTER_DEMAND_SIGNAL_DELIVERY_INSPECT there. This ownership lookup does not require
+   * the caller's DELIVERY_READ permission and returns only an inspect-safe summary collection.
+   * With no demand, item or delivery ID filter, include only resources from the latest demand signal versions.
+   * Each supplied ID selects that exact saved version, including historical versions; never substitute an ID
+   * from a newer version. All filters intersect the saved compartment, customer ownership and relationships.
+   * Mismatched relationships do not match. An exact item filter returns at most one row.
+   * Require CONTROL_CENTER_DEMAND_SIGNAL_DELIVERY_INSPECT.
+   * Unauthorized scopes receive NotAuthorizedOrNotFound. An ID-only
+   * lookup for a missing resource or unresolvable saved owner also returns NotAuthorizedOrNotFound.
+   * When compartmentId is supplied, a resource from another compartment does not match.
+   * Filters never grant access; an authorized scope with no matches returns 200 with an empty items array.
+   * An exact item filter is applied before pagination and returns at most one summary without
+   * an opc-next-page token. Continuation tokens bind the complete filter set, scope and sorting; reject
+   * reuse with changed filters. Default to descending selected resource OCID order (demandSignalItemId for items,
+   * demandSignalDeliveryId for deliveries). Each row
+   * is coherent, but pages are not a frozen historical snapshot. Unknown status matches no explicit status
+   * filter; omitting the filter includes it. Return unknown optional facts as JSON null and known empty
+   * systemTags as {}. Quantities, attribution and status follow the corresponding exact-version GET.
+   * Delivery quantities are informational; customers request movement only against an item.
+   * For resource-ID sorting, each request examines at most 1000 candidates after the cursor
+   * and stops when the requested limit is reached. A filtered ID-sorted page may contain fewer
+   * results, including zero, and still include opc-next-page. Continue until that header is absent.
+   * Quantity sorting calculates and sorts the complete matching result on every request, then
+   * applies offset pagination. Unknown quantities sort last in both directions; equal quantities
+   * use resource OCID ascending. This can increase latency for large collections. Pages reflect
+   * current data rather than a frozen snapshot, so changing quantities may shift rows between pages.
+   * Tokens bind the filters, sort field and direction; ID and quantity cursors are not interchangeable.
+   * Optional ociCommittedDateFrom and ociCommittedDateTo select an inclusive YYYY-MM-DD range
+   * against the latest saved commitment date; timestamps use their UTC calendar date. Either
+   * bound may be supplied alone. Reject invalid dates or a from bound after the to bound.
+   * Item lists match if any nondeleted delivery falls within the complete range, without
+   * narrowing the item's returned quantities. Delivery lists match the selected delivery only.
+   * Missing or invalid saved dates do not match an active date filter. Date bounds also bind
+   * continuation tokens and intersect all existing filters.
+   *
+   * This operation uses {@link common.OciSdkDefaultRetryConfiguration} by default if no retry configuration is defined by the user.
+   * @param ListOccmDemandSignalItemFulfillmentsRequest
+   * @return ListOccmDemandSignalItemFulfillmentsResponse
+   * @throws OciError when an error occurs
+   * @example Click {@link https://docs.oracle.com/en-us/iaas/tools/typescript-sdk-examples/latest/capacitymanagement/ListOccmDemandSignalItemFulfillments.ts.html |here} to see how to use ListOccmDemandSignalItemFulfillments API.
+   */
+  public async listOccmDemandSignalItemFulfillments(
+    listOccmDemandSignalItemFulfillmentsRequest: requests.ListOccmDemandSignalItemFulfillmentsRequest
+  ): Promise<responses.ListOccmDemandSignalItemFulfillmentsResponse> {
+    if (this.logger)
+      this.logger.debug(
+        "Calling operation DemandSignalClient#listOccmDemandSignalItemFulfillments."
+      );
+    const operationName = "listOccmDemandSignalItemFulfillments";
+    const apiReferenceLink = "";
+    const pathParams = {};
+
+    const queryParams = {
+      "compartmentId": listOccmDemandSignalItemFulfillmentsRequest.compartmentId,
+      "occmDemandSignalId": listOccmDemandSignalItemFulfillmentsRequest.occmDemandSignalId,
+      "occmDemandSignalItemId": listOccmDemandSignalItemFulfillmentsRequest.occmDemandSignalItemId,
+      "status": listOccmDemandSignalItemFulfillmentsRequest.status,
+      "ociCommittedDateFrom": listOccmDemandSignalItemFulfillmentsRequest.ociCommittedDateFrom,
+      "ociCommittedDateTo": listOccmDemandSignalItemFulfillmentsRequest.ociCommittedDateTo,
+      "limit": listOccmDemandSignalItemFulfillmentsRequest.limit,
+      "page": listOccmDemandSignalItemFulfillmentsRequest.page,
+      "sortOrder": listOccmDemandSignalItemFulfillmentsRequest.sortOrder,
+      "sortBy": listOccmDemandSignalItemFulfillmentsRequest.sortBy
+    };
+
+    let headerParams = {
+      "Content-Type": common.Constants.APPLICATION_JSON,
+      "opc-request-id": listOccmDemandSignalItemFulfillmentsRequest.opcRequestId
+    };
+
+    const specRetryConfiguration = common.OciSdkDefaultRetryConfiguration;
+    const retrier = GenericRetrier.createPreferredRetrier(
+      this._clientConfiguration ? this._clientConfiguration.retryConfiguration : undefined,
+      listOccmDemandSignalItemFulfillmentsRequest.retryConfiguration,
+      specRetryConfiguration
+    );
+    if (this.logger) retrier.logger = this.logger;
+    const request = await composeRequest({
+      baseEndpoint: this._endpoint,
+      defaultHeaders: this._defaultHeaders,
+      path: "/occmDemandSignalItemFulfillments",
+      method: "GET",
+      pathParams: pathParams,
+      headerParams: headerParams,
+      queryParams: queryParams
+    });
+    try {
+      const response = await retrier.makeServiceCall(
+        this._httpClient,
+        request,
+        this.targetService,
+        operationName,
+        apiReferenceLink
+      );
+      const sdkResponse = composeResponse({
+        responseObject: <responses.ListOccmDemandSignalItemFulfillmentsResponse>{},
+        body: await response.json(),
+        bodyKey: "occmDemandSignalItemFulfillmentCollection",
+        bodyModel: model.OccmDemandSignalItemFulfillmentCollection,
+        type: "model.OccmDemandSignalItemFulfillmentCollection",
+        responseHeaders: [
+          {
+            value: response.headers.get("opc-request-id"),
+            key: "opcRequestId",
+            dataType: "string"
+          },
+          {
+            value: response.headers.get("opc-next-page"),
+            key: "opcNextPage",
+            dataType: "string"
+          }
+        ]
+      });
+
+      return sdkResponse;
+    } catch (err) {
+      throw err;
+    }
+  }
+
+  /**
    * This API will list the detailed information about the resources demanded as part of the demand signal.
    *
    * This operation uses {@link common.OciSdkDefaultRetryConfiguration} by default if no retry configuration is defined by the user.
@@ -3881,6 +4400,99 @@ export class DemandSignalClient {
         bodyKey: "occmDemandSignalItemCollection",
         bodyModel: model.OccmDemandSignalItemCollection,
         type: "model.OccmDemandSignalItemCollection",
+        responseHeaders: [
+          {
+            value: response.headers.get("opc-request-id"),
+            key: "opcRequestId",
+            dataType: "string"
+          },
+          {
+            value: response.headers.get("opc-next-page"),
+            key: "opcNextPage",
+            dataType: "string"
+          }
+        ]
+      });
+
+      return sdkResponse;
+    } catch (err) {
+      throw err;
+    }
+  }
+
+  /**
+   * Lists notification configurations in the required owning compartment or tenancy, compartmentId.
+   * Authorize INSPECT against compartmentId and return only configurations with that saved ownership.
+   * Other filters, including topicId, intersect with this scope and do not grant access.
+   * topicCompartmentId is the destination topic's compartment, not the configuration's ownership scope.
+   * Configurations have no user-assigned name or displayName, so name-based filtering is not exposed.
+   * Use the topicId filter to select configurations within the required owning compartment.
+   * notificationType describes the events the configuration publishes.
+   * Apply filters before pagination and bind continuation tokens to compartmentId and all supplied filters.
+   *
+   * This operation uses {@link common.OciSdkDefaultRetryConfiguration} by default if no retry configuration is defined by the user.
+   * @param ListOccmDemandSignalNotificationConfsRequest
+   * @return ListOccmDemandSignalNotificationConfsResponse
+   * @throws OciError when an error occurs
+   * @example Click {@link https://docs.oracle.com/en-us/iaas/tools/typescript-sdk-examples/latest/capacitymanagement/ListOccmDemandSignalNotificationConfs.ts.html |here} to see how to use ListOccmDemandSignalNotificationConfs API.
+   */
+  public async listOccmDemandSignalNotificationConfs(
+    listOccmDemandSignalNotificationConfsRequest: requests.ListOccmDemandSignalNotificationConfsRequest
+  ): Promise<responses.ListOccmDemandSignalNotificationConfsResponse> {
+    if (this.logger)
+      this.logger.debug(
+        "Calling operation DemandSignalClient#listOccmDemandSignalNotificationConfs."
+      );
+    const operationName = "listOccmDemandSignalNotificationConfs";
+    const apiReferenceLink = "";
+    const pathParams = {};
+
+    const queryParams = {
+      "compartmentId": listOccmDemandSignalNotificationConfsRequest.compartmentId,
+      "topicId": listOccmDemandSignalNotificationConfsRequest.topicId,
+      "notificationType": listOccmDemandSignalNotificationConfsRequest.notificationType,
+      "lifecycleState": listOccmDemandSignalNotificationConfsRequest.lifecycleState,
+      "limit": listOccmDemandSignalNotificationConfsRequest.limit,
+      "page": listOccmDemandSignalNotificationConfsRequest.page,
+      "sortOrder": listOccmDemandSignalNotificationConfsRequest.sortOrder,
+      "sortBy": listOccmDemandSignalNotificationConfsRequest.sortBy
+    };
+
+    let headerParams = {
+      "Content-Type": common.Constants.APPLICATION_JSON,
+      "opc-request-id": listOccmDemandSignalNotificationConfsRequest.opcRequestId
+    };
+
+    const specRetryConfiguration = common.OciSdkDefaultRetryConfiguration;
+    const retrier = GenericRetrier.createPreferredRetrier(
+      this._clientConfiguration ? this._clientConfiguration.retryConfiguration : undefined,
+      listOccmDemandSignalNotificationConfsRequest.retryConfiguration,
+      specRetryConfiguration
+    );
+    if (this.logger) retrier.logger = this.logger;
+    const request = await composeRequest({
+      baseEndpoint: this._endpoint,
+      defaultHeaders: this._defaultHeaders,
+      path: "/occmDemandSignalNotificationConfs",
+      method: "GET",
+      pathParams: pathParams,
+      headerParams: headerParams,
+      queryParams: queryParams
+    });
+    try {
+      const response = await retrier.makeServiceCall(
+        this._httpClient,
+        request,
+        this.targetService,
+        operationName,
+        apiReferenceLink
+      );
+      const sdkResponse = composeResponse({
+        responseObject: <responses.ListOccmDemandSignalNotificationConfsResponse>{},
+        body: await response.json(),
+        bodyKey: "occmDemandSignalNotificationConfCollection",
+        bodyModel: model.OccmDemandSignalNotificationConfCollection,
+        type: "model.OccmDemandSignalNotificationConfCollection",
         responseHeaders: [
           {
             value: response.headers.get("opc-request-id"),
@@ -3975,6 +4587,191 @@ export class DemandSignalClient {
             value: response.headers.get("opc-next-page"),
             key: "opcNextPage",
             dataType: "string"
+          }
+        ]
+      });
+
+      return sdkResponse;
+    } catch (err) {
+      throw err;
+    }
+  }
+
+  /**
+   * Synchronously create a durable movement instruction for a positive quantity against one existing demand signal item. Atomically persist the immutable instruction, protected claim and recoverable dispatch intent before returning 201. Reconstruct the original creation response from immutable saved facts for equivalent retries. The instruction is fully created and immediately readable through GetOccmCapacityMoveRequest when the response is returned. Return its complete resource representation and absolute resource URI in Location and Content-Location. Creation does not wait for partner acceptance or physical movement, which are subsequent business lifecycle transitions. Use the handover SLA defined in the existing allocation tables. Track business progress using capacityMoveRequestId and the instruction GET API. At admission, recompute the authoritative item-level requestableQuantity using current eligibility, expiry and every saved outstanding claim, including claims awaiting CCMS attribution. Check requestedQuantity against that value and protect it in the same transaction as instruction creation. Raw holdingQuantity totals and only the known delivery requestable totals are not admission limits. Reject excessive requests in full without creating a request or clipping quantity. Saving the claim immediately contributes to the item's pendingSupplyQuantity and reduces its requestableQuantity, before partner acceptance. Other unclaimed item capacity remains requestable. Same-token equivalent retries return the original 201 response, resource representation, resource URI, ETag, ID and creation time; changed instructions conflict. Echo the current opc-request-id for each attempt. Never release protection on timeout or uncertain outcomes. Persisted ownership and the operation's authorization are required. Return every response field, using JSON null for unknown optional values. The client cannot choose schedules, PORs, destination overrides or dates.
+   * This operation uses {@link common.OciSdkDefaultRetryConfiguration} by default if no retry configuration is defined by the user.
+   * @param RequestOccmCapacityMoveRequest
+   * @return RequestOccmCapacityMoveResponse
+   * @throws OciError when an error occurs
+   * @example Click {@link https://docs.oracle.com/en-us/iaas/tools/typescript-sdk-examples/latest/capacitymanagement/RequestOccmCapacityMove.ts.html |here} to see how to use RequestOccmCapacityMove API.
+   */
+  public async requestOccmCapacityMove(
+    requestOccmCapacityMoveRequest: requests.RequestOccmCapacityMoveRequest
+  ): Promise<responses.RequestOccmCapacityMoveResponse> {
+    if (this.logger)
+      this.logger.debug("Calling operation DemandSignalClient#requestOccmCapacityMove.");
+    const operationName = "requestOccmCapacityMove";
+    const apiReferenceLink = "";
+    const pathParams = {
+      "{occmDemandSignalItemId}": requestOccmCapacityMoveRequest.occmDemandSignalItemId
+    };
+
+    const queryParams = {};
+
+    let headerParams = {
+      "Content-Type": common.Constants.APPLICATION_JSON,
+      "opc-retry-token": requestOccmCapacityMoveRequest.opcRetryToken,
+      "if-match": requestOccmCapacityMoveRequest.ifMatch,
+      "opc-request-id": requestOccmCapacityMoveRequest.opcRequestId
+    };
+
+    const specRetryConfiguration = common.OciSdkDefaultRetryConfiguration;
+    const retrier = GenericRetrier.createPreferredRetrier(
+      this._clientConfiguration ? this._clientConfiguration.retryConfiguration : undefined,
+      requestOccmCapacityMoveRequest.retryConfiguration,
+      specRetryConfiguration
+    );
+    if (this.logger) retrier.logger = this.logger;
+    const request = await composeRequest({
+      baseEndpoint: this._endpoint,
+      defaultHeaders: this._defaultHeaders,
+      path: "/occmDemandSignalItems/{occmDemandSignalItemId}/actions/requestCapacityMove",
+      method: "POST",
+      bodyContent: common.ObjectSerializer.serialize(
+        requestOccmCapacityMoveRequest.requestOccmCapacityMoveDetails,
+        "RequestOccmCapacityMoveDetails",
+        model.RequestOccmCapacityMoveDetails.getJsonObj
+      ),
+      pathParams: pathParams,
+      headerParams: headerParams,
+      queryParams: queryParams
+    });
+    try {
+      const response = await retrier.makeServiceCall(
+        this._httpClient,
+        request,
+        this.targetService,
+        operationName,
+        apiReferenceLink
+      );
+      const sdkResponse = composeResponse({
+        responseObject: <responses.RequestOccmCapacityMoveResponse>{},
+        body: await response.json(),
+        bodyKey: "occmCapacityMoveRequest",
+        bodyModel: model.OccmCapacityMoveRequest,
+        type: "model.OccmCapacityMoveRequest",
+        responseHeaders: [
+          {
+            value: response.headers.get("opc-request-id"),
+            key: "opcRequestId",
+            dataType: "string"
+          },
+          {
+            value: response.headers.get("etag"),
+            key: "etag",
+            dataType: "string"
+          },
+          {
+            value: response.headers.get("location"),
+            key: "location",
+            dataType: "string"
+          },
+          {
+            value: response.headers.get("content-location"),
+            key: "contentLocation",
+            dataType: "string"
+          }
+        ]
+      });
+
+      return sdkResponse;
+    } catch (err) {
+      throw err;
+    }
+  }
+
+  /**
+   * Sends a test notification to the destination topic saved in the specified notification configuration.
+   * Requires CONTROL_CENTER_DEMAND_SIGNAL_NOTIFICATION_CONF_READ in the configuration's saved compartmentId.
+   * Reads the saved configuration without modifying it; sending a test notification does not require UPDATE permission.
+   * Resolve ownership internally and check READ against that saved owner.
+   * Derive the target-tenancyId header from the same saved owner. Request-supplied compartment or topic values
+   * do not change the authorization scope. A missing configuration or unresolvable owner returns NotAuthorizedOrNotFound.
+   * Publishing to the configured ONS topic is a downstream service operation, not a cross-tenancy grant to the caller.
+   *
+   * This operation uses {@link common.OciSdkDefaultRetryConfiguration} by default if no retry configuration is defined by the user.
+   * @param SendTestNotificationRequest
+   * @return SendTestNotificationResponse
+   * @throws OciError when an error occurs
+   * @example Click {@link https://docs.oracle.com/en-us/iaas/tools/typescript-sdk-examples/latest/capacitymanagement/SendTestNotification.ts.html |here} to see how to use SendTestNotification API.
+   */
+  public async sendTestNotification(
+    sendTestNotificationRequest: requests.SendTestNotificationRequest
+  ): Promise<responses.SendTestNotificationResponse> {
+    if (this.logger)
+      this.logger.debug("Calling operation DemandSignalClient#sendTestNotification.");
+    const operationName = "sendTestNotification";
+    const apiReferenceLink = "";
+    const pathParams = {};
+
+    const queryParams = {};
+
+    let headerParams = {
+      "Content-Type": common.Constants.APPLICATION_JSON,
+      "opc-retry-token": sendTestNotificationRequest.opcRetryToken,
+      "opc-request-id": sendTestNotificationRequest.opcRequestId
+    };
+
+    const specRetryConfiguration = common.OciSdkDefaultRetryConfiguration;
+    const retrier = GenericRetrier.createPreferredRetrier(
+      this._clientConfiguration ? this._clientConfiguration.retryConfiguration : undefined,
+      sendTestNotificationRequest.retryConfiguration,
+      specRetryConfiguration
+    );
+    if (this.logger) retrier.logger = this.logger;
+    const request = await composeRequest({
+      baseEndpoint: this._endpoint,
+      defaultHeaders: this._defaultHeaders,
+      path: "/occmDemandSignalNotificationConfs/actions/sendTestNotification",
+      method: "POST",
+      bodyContent: common.ObjectSerializer.serialize(
+        sendTestNotificationRequest.sendTestNotificationDetails,
+        "SendTestNotificationDetails",
+        model.SendTestNotificationDetails.getJsonObj
+      ),
+      pathParams: pathParams,
+      headerParams: headerParams,
+      queryParams: queryParams
+    });
+    try {
+      const response = await retrier.makeServiceCall(
+        this._httpClient,
+        request,
+        this.targetService,
+        operationName,
+        apiReferenceLink
+      );
+      const sdkResponse = composeResponse({
+        responseObject: <responses.SendTestNotificationResponse>{},
+        body: await response.json(),
+        bodyKey: "testNotification",
+        bodyModel: model.TestNotification,
+        type: "model.TestNotification",
+        responseHeaders: [
+          {
+            value: response.headers.get("etag"),
+            key: "etag",
+            dataType: "string"
+          },
+          {
+            value: response.headers.get("opc-request-id"),
+            key: "opcRequestId",
+            dataType: "string"
+          },
+          {
+            value: response.headers.get("retry-after"),
+            key: "retryAfter",
+            dataType: "number"
           }
         ]
       });
@@ -4160,1104 +4957,56 @@ export class DemandSignalClient {
       throw err;
     }
   }
-}
-export enum InternalDemandSignalApiKeys {}
-/**
- * This service client uses {@link common.CircuitBreaker.DefaultConfiguration} for all the operations by default if no circuit breaker configuration is defined by the user.
- */
-export class InternalDemandSignalClient {
-  protected static serviceEndpointTemplate =
-    "https://control-center-cp.{region}.oci.{secondLevelDomain}";
-  protected static endpointServiceName = "control-center-cp";
-  protected "_realmSpecificEndpointTemplateEnabled": boolean | undefined = undefined;
-  protected "_endpoint": string = "";
-  protected "_defaultHeaders": any = {};
-  protected "_waiters": InternalDemandSignalWaiter;
-  protected "_clientConfiguration": common.ClientConfiguration;
-  protected _circuitBreaker: typeof Breaker | null = null;
-  protected _httpOptions: any = undefined;
-  protected _bodyDuplexMode: any = undefined;
-  public targetService = "InternalDemandSignal";
-  protected _regionId: string = "";
-  protected "_region": common.Region;
-  protected _lastSetRegionOrRegionId: string = "";
-
-  protected _httpClient: common.HttpClient;
-  protected _authProvider: common.AuthenticationDetailsProvider | undefined;
-
-  constructor(params: common.AuthParams, clientConfiguration?: common.ClientConfiguration) {
-    const requestSigner = params.authenticationDetailsProvider
-      ? new common.DefaultRequestSigner(params.authenticationDetailsProvider)
-      : null;
-    this._authProvider = params.authenticationDetailsProvider;
-    if (clientConfiguration) {
-      this._clientConfiguration = clientConfiguration;
-      this._circuitBreaker = clientConfiguration.circuitBreaker
-        ? clientConfiguration.circuitBreaker!.circuit
-        : null;
-      this._httpOptions = clientConfiguration.httpOptions
-        ? clientConfiguration.httpOptions
-        : undefined;
-      this._bodyDuplexMode = clientConfiguration.bodyDuplexMode
-        ? clientConfiguration.bodyDuplexMode
-        : undefined;
-    }
-
-    if (!developerToolConfiguration.isServiceEnabled("capacitymanagement")) {
-      let errmsg =
-        "The developerToolConfiguration configuration disabled this service, this behavior is controlled by developerToolConfiguration.ociEnabledServiceSet variable. Please check if your local developer_tool_configuration file has configured the service you're targeting or contact the cloud provider on the availability of this service : ";
-      throw errmsg.concat("capacitymanagement");
-    }
-
-    // if circuit breaker is not created, check if circuit breaker system is enabled to use default circuit breaker
-    const specCircuitBreakerEnabled = true;
-    if (
-      !this._circuitBreaker &&
-      common.utils.isCircuitBreakerSystemEnabled(clientConfiguration!) &&
-      (specCircuitBreakerEnabled || common.CircuitBreaker.DefaultCircuitBreakerOverriden)
-    ) {
-      this._circuitBreaker = new common.CircuitBreaker().circuit;
-    }
-    this._httpClient =
-      params.httpClient ||
-      new common.FetchHttpClient(
-        requestSigner,
-        this._circuitBreaker,
-        this._httpOptions,
-        this._bodyDuplexMode
-      );
-
-    if (
-      params.authenticationDetailsProvider &&
-      common.isRegionProvider(params.authenticationDetailsProvider)
-    ) {
-      const provider: common.RegionProvider = params.authenticationDetailsProvider;
-      if (provider.getRegion()) {
-        this.region = provider.getRegion();
-      }
-    }
-  }
 
   /**
-   * Get the endpoint that is being used to call (ex, https://www.example.com).
-   */
-  public get endpoint() {
-    return this._endpoint;
-  }
-
-  /**
-   * Sets the endpoint to call (ex, https://www.example.com).
-   * @param endpoint The endpoint of the service.
-   */
-  public set endpoint(endpoint: string) {
-    this._endpoint = endpoint;
-    this._endpoint = this._endpoint + "/20231107";
-    if (this.logger)
-      this.logger.info(`InternalDemandSignalClient endpoint set to ${this._endpoint}`);
-  }
-
-  public get logger() {
-    return common.LOG.logger;
-  }
-
-  /**
-   * Determines whether realm specific endpoint should be used or not.
-   * Set realmSpecificEndpointTemplateEnabled to "true" if the user wants to enable use of realm specific endpoint template, otherwise set it to "false"
-   * @param realmSpecificEndpointTemplateEnabled flag to enable the use of realm specific endpoint template
-   */
-  public set useRealmSpecificEndpointTemplate(realmSpecificEndpointTemplateEnabled: boolean) {
-    this._realmSpecificEndpointTemplateEnabled = realmSpecificEndpointTemplateEnabled;
-    if (this.logger)
-      this.logger.info(
-        `realmSpecificEndpointTemplateEnabled set to ${this._realmSpecificEndpointTemplateEnabled}`
-      );
-    if (this._lastSetRegionOrRegionId === common.Region.REGION_STRING) {
-      this.endpoint = common.EndpointBuilder.createEndpointFromRegion(
-        InternalDemandSignalClient.serviceEndpointTemplate,
-        this._region,
-        InternalDemandSignalClient.endpointServiceName
-      );
-    } else if (this._lastSetRegionOrRegionId === common.Region.REGION_ID_STRING) {
-      this.endpoint = common.EndpointBuilder.createEndpointFromRegionId(
-        InternalDemandSignalClient.serviceEndpointTemplate,
-        this._regionId,
-        InternalDemandSignalClient.endpointServiceName
-      );
-    }
-  }
-
-  /**
-   * Sets the region to call (ex, Region.US_PHOENIX_1).
-   * Note, this will call {@link #endpoint(String) endpoint} after resolving the endpoint.
-   * @param region The region of the service.
-   */
-  public set region(region: common.Region) {
-    this._region = region;
-    this.endpoint = common.EndpointBuilder.createEndpointFromRegion(
-      InternalDemandSignalClient.serviceEndpointTemplate,
-      region,
-      InternalDemandSignalClient.endpointServiceName
-    );
-    this._lastSetRegionOrRegionId = common.Region.REGION_STRING;
-  }
-
-  /**
-   * Sets the regionId to call (ex, 'us-phoenix-1').
-   *
-   * Note, this will first try to map the region ID to a known Region and call {@link #region(Region) region}.
-   * If no known Region could be determined, it will create an endpoint assuming its in default Realm OC1
-   * and then call {@link #endpoint(String) endpoint}.
-   * @param regionId The public region ID.
-   */
-  public set regionId(regionId: string) {
-    this._regionId = regionId;
-    this.endpoint = common.EndpointBuilder.createEndpointFromRegionId(
-      InternalDemandSignalClient.serviceEndpointTemplate,
-      regionId,
-      InternalDemandSignalClient.endpointServiceName
-    );
-    this._lastSetRegionOrRegionId = common.Region.REGION_ID_STRING;
-  }
-
-  /**
-   * Creates a new InternalDemandSignalWaiter for resources for this service.
-   *
-   * @param config The waiter configuration for termination and delay strategy
-   * @return The service waiters.
-   */
-  public createWaiters(config?: common.WaiterConfiguration): InternalDemandSignalWaiter {
-    this._waiters = new InternalDemandSignalWaiter(this, config);
-    return this._waiters;
-  }
-
-  /**
-   * Gets the waiters available for resources for this service.
-   *
-   * @return The service waiters.
-   */
-  public getWaiters(): InternalDemandSignalWaiter {
-    if (this._waiters) {
-      return this._waiters;
-    }
-    throw Error("Waiters do not exist. Please create waiters.");
-  }
-
-  /**
-   * Shutdown the circuit breaker used by the client when it is no longer needed
-   */
-  public shutdownCircuitBreaker() {
-    if (this._circuitBreaker) {
-      this._circuitBreaker.shutdown();
-    }
-  }
-
-  /**
-   * Close the provider if possible which in turn shuts down any associated circuit breaker
-   */
-  public closeProvider() {
-    if (this._authProvider) {
-      if (this._authProvider instanceof common.AbstractRequestingAuthenticationDetailsProvider)
-        (<common.AbstractRequestingAuthenticationDetailsProvider>(
-          this._authProvider
-        )).closeProvider();
-    }
-  }
-
-  /**
-   * Close the client once it is no longer needed
-   */
-  public close() {
-    this.shutdownCircuitBreaker();
-    this.closeProvider();
-  }
-
-  /**
-   * This is a post API which is used to create a demand signal delivery resource.
-   * operationId: CreateInternalOccmDemandSignalDelivery
-   * summary: A post call to create a demand signal delivery.
+   * This is a PUT API which shall be used to update the metadata of the demand signal notification configuration.
+   * Authorize against the saved compartmentId. The owning compartment or tenancy is immutable.
+   * Updating the destination topic does not change ownership.
    *
    * This operation uses {@link common.OciSdkDefaultRetryConfiguration} by default if no retry configuration is defined by the user.
-   * @param CreateInternalOccmDemandSignalDeliveryRequest
-   * @return CreateInternalOccmDemandSignalDeliveryResponse
+   * @param UpdateOccmDemandSignalNotificationConfRequest
+   * @return UpdateOccmDemandSignalNotificationConfResponse
    * @throws OciError when an error occurs
-   * @example Click {@link https://docs.oracle.com/en-us/iaas/tools/typescript-sdk-examples/latest/capacitymanagement/CreateInternalOccmDemandSignalDelivery.ts.html |here} to see how to use CreateInternalOccmDemandSignalDelivery API.
+   * @example Click {@link https://docs.oracle.com/en-us/iaas/tools/typescript-sdk-examples/latest/capacitymanagement/UpdateOccmDemandSignalNotificationConf.ts.html |here} to see how to use UpdateOccmDemandSignalNotificationConf API.
    */
-  public async createInternalOccmDemandSignalDelivery(
-    createInternalOccmDemandSignalDeliveryRequest: requests.CreateInternalOccmDemandSignalDeliveryRequest
-  ): Promise<responses.CreateInternalOccmDemandSignalDeliveryResponse> {
+  public async updateOccmDemandSignalNotificationConf(
+    updateOccmDemandSignalNotificationConfRequest: requests.UpdateOccmDemandSignalNotificationConfRequest
+  ): Promise<responses.UpdateOccmDemandSignalNotificationConfResponse> {
     if (this.logger)
       this.logger.debug(
-        "Calling operation InternalDemandSignalClient#createInternalOccmDemandSignalDelivery."
+        "Calling operation DemandSignalClient#updateOccmDemandSignalNotificationConf."
       );
-    const operationName = "createInternalOccmDemandSignalDelivery";
-    const apiReferenceLink = "";
-    const pathParams = {};
-
-    const queryParams = {};
-
-    let headerParams = {
-      "Content-Type": common.Constants.APPLICATION_JSON,
-      "opc-retry-token": createInternalOccmDemandSignalDeliveryRequest.opcRetryToken,
-      "opc-request-id": createInternalOccmDemandSignalDeliveryRequest.opcRequestId
-    };
-
-    const specRetryConfiguration = common.OciSdkDefaultRetryConfiguration;
-    const retrier = GenericRetrier.createPreferredRetrier(
-      this._clientConfiguration ? this._clientConfiguration.retryConfiguration : undefined,
-      createInternalOccmDemandSignalDeliveryRequest.retryConfiguration,
-      specRetryConfiguration
-    );
-    if (this.logger) retrier.logger = this.logger;
-    const request = await composeRequest({
-      baseEndpoint: this._endpoint,
-      defaultHeaders: this._defaultHeaders,
-      path: "/internal/occmDemandSignalDeliveries",
-      method: "POST",
-      bodyContent: common.ObjectSerializer.serialize(
-        createInternalOccmDemandSignalDeliveryRequest.createInternalOccmDemandSignalDeliveryDetails,
-        "CreateInternalOccmDemandSignalDeliveryDetails",
-        model.CreateInternalOccmDemandSignalDeliveryDetails.getJsonObj
-      ),
-      pathParams: pathParams,
-      headerParams: headerParams,
-      queryParams: queryParams
-    });
-    try {
-      const response = await retrier.makeServiceCall(
-        this._httpClient,
-        request,
-        this.targetService,
-        operationName,
-        apiReferenceLink
-      );
-      const sdkResponse = composeResponse({
-        responseObject: <responses.CreateInternalOccmDemandSignalDeliveryResponse>{},
-        body: await response.json(),
-        bodyKey: "internalOccmDemandSignalDelivery",
-        bodyModel: model.InternalOccmDemandSignalDelivery,
-        type: "model.InternalOccmDemandSignalDelivery",
-        responseHeaders: [
-          {
-            value: response.headers.get("etag"),
-            key: "etag",
-            dataType: "string"
-          },
-          {
-            value: response.headers.get("opc-request-id"),
-            key: "opcRequestId",
-            dataType: "string"
-          },
-          {
-            value: response.headers.get("retry-after"),
-            key: "retryAfter",
-            dataType: "number"
-          }
-        ]
-      });
-
-      return sdkResponse;
-    } catch (err) {
-      throw err;
-    }
-  }
-
-  /**
-   * This is an internal DELETE API which is used to delete a demand signal delivery resource.
-   *
-   * This operation uses {@link common.OciSdkDefaultRetryConfiguration} by default if no retry configuration is defined by the user.
-   * @param DeleteInternalOccmDemandSignalDeliveryRequest
-   * @return DeleteInternalOccmDemandSignalDeliveryResponse
-   * @throws OciError when an error occurs
-   * @example Click {@link https://docs.oracle.com/en-us/iaas/tools/typescript-sdk-examples/latest/capacitymanagement/DeleteInternalOccmDemandSignalDelivery.ts.html |here} to see how to use DeleteInternalOccmDemandSignalDelivery API.
-   */
-  public async deleteInternalOccmDemandSignalDelivery(
-    deleteInternalOccmDemandSignalDeliveryRequest: requests.DeleteInternalOccmDemandSignalDeliveryRequest
-  ): Promise<responses.DeleteInternalOccmDemandSignalDeliveryResponse> {
-    if (this.logger)
-      this.logger.debug(
-        "Calling operation InternalDemandSignalClient#deleteInternalOccmDemandSignalDelivery."
-      );
-    const operationName = "deleteInternalOccmDemandSignalDelivery";
+    const operationName = "updateOccmDemandSignalNotificationConf";
     const apiReferenceLink = "";
     const pathParams = {
-      "{occmDemandSignalDeliveryId}":
-        deleteInternalOccmDemandSignalDeliveryRequest.occmDemandSignalDeliveryId
+      "{occmDemandSignalNotificationConfId}":
+        updateOccmDemandSignalNotificationConfRequest.occmDemandSignalNotificationConfId
     };
 
     const queryParams = {};
 
     let headerParams = {
       "Content-Type": common.Constants.APPLICATION_JSON,
-      "opc-request-id": deleteInternalOccmDemandSignalDeliveryRequest.opcRequestId,
-      "if-match": deleteInternalOccmDemandSignalDeliveryRequest.ifMatch
+      "if-match": updateOccmDemandSignalNotificationConfRequest.ifMatch,
+      "opc-request-id": updateOccmDemandSignalNotificationConfRequest.opcRequestId
     };
 
     const specRetryConfiguration = common.OciSdkDefaultRetryConfiguration;
     const retrier = GenericRetrier.createPreferredRetrier(
       this._clientConfiguration ? this._clientConfiguration.retryConfiguration : undefined,
-      deleteInternalOccmDemandSignalDeliveryRequest.retryConfiguration,
+      updateOccmDemandSignalNotificationConfRequest.retryConfiguration,
       specRetryConfiguration
     );
     if (this.logger) retrier.logger = this.logger;
     const request = await composeRequest({
       baseEndpoint: this._endpoint,
       defaultHeaders: this._defaultHeaders,
-      path: "/internal/occmDemandSignalDeliveries/{occmDemandSignalDeliveryId}",
-      method: "DELETE",
-      pathParams: pathParams,
-      headerParams: headerParams,
-      queryParams: queryParams
-    });
-    try {
-      const response = await retrier.makeServiceCall(
-        this._httpClient,
-        request,
-        this.targetService,
-        operationName,
-        apiReferenceLink
-      );
-      const sdkResponse = composeResponse({
-        responseObject: <responses.DeleteInternalOccmDemandSignalDeliveryResponse>{},
-        responseHeaders: [
-          {
-            value: response.headers.get("opc-request-id"),
-            key: "opcRequestId",
-            dataType: "string"
-          },
-          {
-            value: response.headers.get("retry-after"),
-            key: "retryAfter",
-            dataType: "number"
-          }
-        ]
-      });
-
-      return sdkResponse;
-    } catch (err) {
-      throw err;
-    }
-  }
-
-  /**
-   * This is an internal GET API which gets the detailed information about a specific demand signal.
-   *
-   * This operation uses {@link common.OciSdkDefaultRetryConfiguration} by default if no retry configuration is defined by the user.
-   * @param GetInternalOccmDemandSignalRequest
-   * @return GetInternalOccmDemandSignalResponse
-   * @throws OciError when an error occurs
-   * @example Click {@link https://docs.oracle.com/en-us/iaas/tools/typescript-sdk-examples/latest/capacitymanagement/GetInternalOccmDemandSignal.ts.html |here} to see how to use GetInternalOccmDemandSignal API.
-   */
-  public async getInternalOccmDemandSignal(
-    getInternalOccmDemandSignalRequest: requests.GetInternalOccmDemandSignalRequest
-  ): Promise<responses.GetInternalOccmDemandSignalResponse> {
-    if (this.logger)
-      this.logger.debug(
-        "Calling operation InternalDemandSignalClient#getInternalOccmDemandSignal."
-      );
-    const operationName = "getInternalOccmDemandSignal";
-    const apiReferenceLink = "";
-    const pathParams = {
-      "{occmDemandSignalId}": getInternalOccmDemandSignalRequest.occmDemandSignalId
-    };
-
-    const queryParams = {};
-
-    let headerParams = {
-      "Content-Type": common.Constants.APPLICATION_JSON,
-      "opc-request-id": getInternalOccmDemandSignalRequest.opcRequestId
-    };
-
-    const specRetryConfiguration = common.OciSdkDefaultRetryConfiguration;
-    const retrier = GenericRetrier.createPreferredRetrier(
-      this._clientConfiguration ? this._clientConfiguration.retryConfiguration : undefined,
-      getInternalOccmDemandSignalRequest.retryConfiguration,
-      specRetryConfiguration
-    );
-    if (this.logger) retrier.logger = this.logger;
-    const request = await composeRequest({
-      baseEndpoint: this._endpoint,
-      defaultHeaders: this._defaultHeaders,
-      path: "/internal/occmDemandSignals/{occmDemandSignalId}",
-      method: "GET",
-      pathParams: pathParams,
-      headerParams: headerParams,
-      queryParams: queryParams
-    });
-    try {
-      const response = await retrier.makeServiceCall(
-        this._httpClient,
-        request,
-        this.targetService,
-        operationName,
-        apiReferenceLink
-      );
-      const sdkResponse = composeResponse({
-        responseObject: <responses.GetInternalOccmDemandSignalResponse>{},
-        body: await response.json(),
-        bodyKey: "internalOccmDemandSignal",
-        bodyModel: model.InternalOccmDemandSignal,
-        type: "model.InternalOccmDemandSignal",
-        responseHeaders: [
-          {
-            value: response.headers.get("etag"),
-            key: "etag",
-            dataType: "string"
-          },
-          {
-            value: response.headers.get("opc-request-id"),
-            key: "opcRequestId",
-            dataType: "string"
-          }
-        ]
-      });
-
-      return sdkResponse;
-    } catch (err) {
-      throw err;
-    }
-  }
-
-  /**
-   * This API helps in getting the details about a specific occm demand signal catalog.
-   *
-   * This operation uses {@link common.OciSdkDefaultRetryConfiguration} by default if no retry configuration is defined by the user.
-   * @param GetInternalOccmDemandSignalCatalogRequest
-   * @return GetInternalOccmDemandSignalCatalogResponse
-   * @throws OciError when an error occurs
-   * @example Click {@link https://docs.oracle.com/en-us/iaas/tools/typescript-sdk-examples/latest/capacitymanagement/GetInternalOccmDemandSignalCatalog.ts.html |here} to see how to use GetInternalOccmDemandSignalCatalog API.
-   */
-  public async getInternalOccmDemandSignalCatalog(
-    getInternalOccmDemandSignalCatalogRequest: requests.GetInternalOccmDemandSignalCatalogRequest
-  ): Promise<responses.GetInternalOccmDemandSignalCatalogResponse> {
-    if (this.logger)
-      this.logger.debug(
-        "Calling operation InternalDemandSignalClient#getInternalOccmDemandSignalCatalog."
-      );
-    const operationName = "getInternalOccmDemandSignalCatalog";
-    const apiReferenceLink = "";
-    const pathParams = {
-      "{occmDemandSignalCatalogId}":
-        getInternalOccmDemandSignalCatalogRequest.occmDemandSignalCatalogId
-    };
-
-    const queryParams = {};
-
-    let headerParams = {
-      "Content-Type": common.Constants.APPLICATION_JSON,
-      "opc-request-id": getInternalOccmDemandSignalCatalogRequest.opcRequestId
-    };
-
-    const specRetryConfiguration = common.OciSdkDefaultRetryConfiguration;
-    const retrier = GenericRetrier.createPreferredRetrier(
-      this._clientConfiguration ? this._clientConfiguration.retryConfiguration : undefined,
-      getInternalOccmDemandSignalCatalogRequest.retryConfiguration,
-      specRetryConfiguration
-    );
-    if (this.logger) retrier.logger = this.logger;
-    const request = await composeRequest({
-      baseEndpoint: this._endpoint,
-      defaultHeaders: this._defaultHeaders,
-      path: "/internal/occmDemandSignalCatalog/{occmDemandSignalCatalogId}",
-      method: "GET",
-      pathParams: pathParams,
-      headerParams: headerParams,
-      queryParams: queryParams
-    });
-    try {
-      const response = await retrier.makeServiceCall(
-        this._httpClient,
-        request,
-        this.targetService,
-        operationName,
-        apiReferenceLink
-      );
-      const sdkResponse = composeResponse({
-        responseObject: <responses.GetInternalOccmDemandSignalCatalogResponse>{},
-        body: await response.json(),
-        bodyKey: "occmDemandSignalCatalog",
-        bodyModel: model.OccmDemandSignalCatalog,
-        type: "model.OccmDemandSignalCatalog",
-        responseHeaders: [
-          {
-            value: response.headers.get("etag"),
-            key: "etag",
-            dataType: "string"
-          },
-          {
-            value: response.headers.get("opc-request-id"),
-            key: "opcRequestId",
-            dataType: "string"
-          }
-        ]
-      });
-
-      return sdkResponse;
-    } catch (err) {
-      throw err;
-    }
-  }
-
-  /**
-   * This is an internal GET API to get the details of a demand signal delivery resource corresponding to a demand signal item.
-   *
-   * This operation uses {@link common.OciSdkDefaultRetryConfiguration} by default if no retry configuration is defined by the user.
-   * @param GetInternalOccmDemandSignalDeliveryRequest
-   * @return GetInternalOccmDemandSignalDeliveryResponse
-   * @throws OciError when an error occurs
-   * @example Click {@link https://docs.oracle.com/en-us/iaas/tools/typescript-sdk-examples/latest/capacitymanagement/GetInternalOccmDemandSignalDelivery.ts.html |here} to see how to use GetInternalOccmDemandSignalDelivery API.
-   */
-  public async getInternalOccmDemandSignalDelivery(
-    getInternalOccmDemandSignalDeliveryRequest: requests.GetInternalOccmDemandSignalDeliveryRequest
-  ): Promise<responses.GetInternalOccmDemandSignalDeliveryResponse> {
-    if (this.logger)
-      this.logger.debug(
-        "Calling operation InternalDemandSignalClient#getInternalOccmDemandSignalDelivery."
-      );
-    const operationName = "getInternalOccmDemandSignalDelivery";
-    const apiReferenceLink = "";
-    const pathParams = {
-      "{occmDemandSignalDeliveryId}":
-        getInternalOccmDemandSignalDeliveryRequest.occmDemandSignalDeliveryId
-    };
-
-    const queryParams = {};
-
-    let headerParams = {
-      "Content-Type": common.Constants.APPLICATION_JSON,
-      "opc-request-id": getInternalOccmDemandSignalDeliveryRequest.opcRequestId
-    };
-
-    const specRetryConfiguration = common.OciSdkDefaultRetryConfiguration;
-    const retrier = GenericRetrier.createPreferredRetrier(
-      this._clientConfiguration ? this._clientConfiguration.retryConfiguration : undefined,
-      getInternalOccmDemandSignalDeliveryRequest.retryConfiguration,
-      specRetryConfiguration
-    );
-    if (this.logger) retrier.logger = this.logger;
-    const request = await composeRequest({
-      baseEndpoint: this._endpoint,
-      defaultHeaders: this._defaultHeaders,
-      path: "/internal/occmDemandSignalDeliveries/{occmDemandSignalDeliveryId}",
-      method: "GET",
-      pathParams: pathParams,
-      headerParams: headerParams,
-      queryParams: queryParams
-    });
-    try {
-      const response = await retrier.makeServiceCall(
-        this._httpClient,
-        request,
-        this.targetService,
-        operationName,
-        apiReferenceLink
-      );
-      const sdkResponse = composeResponse({
-        responseObject: <responses.GetInternalOccmDemandSignalDeliveryResponse>{},
-        body: await response.json(),
-        bodyKey: "internalOccmDemandSignalDelivery",
-        bodyModel: model.InternalOccmDemandSignalDelivery,
-        type: "model.InternalOccmDemandSignalDelivery",
-        responseHeaders: [
-          {
-            value: response.headers.get("etag"),
-            key: "etag",
-            dataType: "string"
-          },
-          {
-            value: response.headers.get("opc-request-id"),
-            key: "opcRequestId",
-            dataType: "string"
-          }
-        ]
-      });
-
-      return sdkResponse;
-    } catch (err) {
-      throw err;
-    }
-  }
-
-  /**
-   * This API will list all the  resources across all demand signal catalogs for a given namespace and customer group.
-   *
-   * This operation uses {@link common.OciSdkDefaultRetryConfiguration} by default if no retry configuration is defined by the user.
-   * @param ListInternalOccmDemandSignalCatalogResourcesRequest
-   * @return ListInternalOccmDemandSignalCatalogResourcesResponse
-   * @throws OciError when an error occurs
-   * @example Click {@link https://docs.oracle.com/en-us/iaas/tools/typescript-sdk-examples/latest/capacitymanagement/ListInternalOccmDemandSignalCatalogResources.ts.html |here} to see how to use ListInternalOccmDemandSignalCatalogResources API.
-   */
-  public async listInternalOccmDemandSignalCatalogResources(
-    listInternalOccmDemandSignalCatalogResourcesRequest: requests.ListInternalOccmDemandSignalCatalogResourcesRequest
-  ): Promise<responses.ListInternalOccmDemandSignalCatalogResourcesResponse> {
-    if (this.logger)
-      this.logger.debug(
-        "Calling operation InternalDemandSignalClient#listInternalOccmDemandSignalCatalogResources."
-      );
-    const operationName = "listInternalOccmDemandSignalCatalogResources";
-    const apiReferenceLink = "";
-    const pathParams = {};
-
-    const queryParams = {
-      "compartmentId": listInternalOccmDemandSignalCatalogResourcesRequest.compartmentId,
-      "occCustomerGroupId": listInternalOccmDemandSignalCatalogResourcesRequest.occCustomerGroupId,
-      "occmDemandSignalCatalogId":
-        listInternalOccmDemandSignalCatalogResourcesRequest.occmDemandSignalCatalogId,
-      "name": listInternalOccmDemandSignalCatalogResourcesRequest.name,
-      "demandSignalNamespace":
-        listInternalOccmDemandSignalCatalogResourcesRequest.demandSignalNamespace,
-      "limit": listInternalOccmDemandSignalCatalogResourcesRequest.limit,
-      "page": listInternalOccmDemandSignalCatalogResourcesRequest.page,
-      "sortOrder": listInternalOccmDemandSignalCatalogResourcesRequest.sortOrder,
-      "sortBy": listInternalOccmDemandSignalCatalogResourcesRequest.sortBy
-    };
-
-    let headerParams = {
-      "Content-Type": common.Constants.APPLICATION_JSON,
-      "opc-request-id": listInternalOccmDemandSignalCatalogResourcesRequest.opcRequestId
-    };
-
-    const specRetryConfiguration = common.OciSdkDefaultRetryConfiguration;
-    const retrier = GenericRetrier.createPreferredRetrier(
-      this._clientConfiguration ? this._clientConfiguration.retryConfiguration : undefined,
-      listInternalOccmDemandSignalCatalogResourcesRequest.retryConfiguration,
-      specRetryConfiguration
-    );
-    if (this.logger) retrier.logger = this.logger;
-    const request = await composeRequest({
-      baseEndpoint: this._endpoint,
-      defaultHeaders: this._defaultHeaders,
-      path: "/internal/occmDemandSignalCatalogResources",
-      method: "GET",
-      pathParams: pathParams,
-      headerParams: headerParams,
-      queryParams: queryParams
-    });
-    try {
-      const response = await retrier.makeServiceCall(
-        this._httpClient,
-        request,
-        this.targetService,
-        operationName,
-        apiReferenceLink
-      );
-      const sdkResponse = composeResponse({
-        responseObject: <responses.ListInternalOccmDemandSignalCatalogResourcesResponse>{},
-        body: await response.json(),
-        bodyKey: "internalOccmDemandSignalCatalogResourceCollection",
-        bodyModel: model.InternalOccmDemandSignalCatalogResourceCollection,
-        type: "model.InternalOccmDemandSignalCatalogResourceCollection",
-        responseHeaders: [
-          {
-            value: response.headers.get("opc-request-id"),
-            key: "opcRequestId",
-            dataType: "string"
-          },
-          {
-            value: response.headers.get("opc-next-page"),
-            key: "opcNextPage",
-            dataType: "string"
-          }
-        ]
-      });
-
-      return sdkResponse;
-    } catch (err) {
-      throw err;
-    }
-  }
-
-  /**
-   * This API will list demand signal catalogs for a given customer group.
-   *
-   * This operation uses {@link common.OciSdkDefaultRetryConfiguration} by default if no retry configuration is defined by the user.
-   * @param ListInternalOccmDemandSignalCatalogsRequest
-   * @return ListInternalOccmDemandSignalCatalogsResponse
-   * @throws OciError when an error occurs
-   * @example Click {@link https://docs.oracle.com/en-us/iaas/tools/typescript-sdk-examples/latest/capacitymanagement/ListInternalOccmDemandSignalCatalogs.ts.html |here} to see how to use ListInternalOccmDemandSignalCatalogs API.
-   */
-  public async listInternalOccmDemandSignalCatalogs(
-    listInternalOccmDemandSignalCatalogsRequest: requests.ListInternalOccmDemandSignalCatalogsRequest
-  ): Promise<responses.ListInternalOccmDemandSignalCatalogsResponse> {
-    if (this.logger)
-      this.logger.debug(
-        "Calling operation InternalDemandSignalClient#listInternalOccmDemandSignalCatalogs."
-      );
-    const operationName = "listInternalOccmDemandSignalCatalogs";
-    const apiReferenceLink = "";
-    const pathParams = {};
-
-    const queryParams = {
-      "compartmentId": listInternalOccmDemandSignalCatalogsRequest.compartmentId,
-      "occCustomerGroupId": listInternalOccmDemandSignalCatalogsRequest.occCustomerGroupId,
-      "displayName": listInternalOccmDemandSignalCatalogsRequest.displayName,
-      "limit": listInternalOccmDemandSignalCatalogsRequest.limit,
-      "page": listInternalOccmDemandSignalCatalogsRequest.page,
-      "sortOrder": listInternalOccmDemandSignalCatalogsRequest.sortOrder,
-      "sortBy": listInternalOccmDemandSignalCatalogsRequest.sortBy
-    };
-
-    let headerParams = {
-      "Content-Type": common.Constants.APPLICATION_JSON,
-      "opc-request-id": listInternalOccmDemandSignalCatalogsRequest.opcRequestId
-    };
-
-    const specRetryConfiguration = common.OciSdkDefaultRetryConfiguration;
-    const retrier = GenericRetrier.createPreferredRetrier(
-      this._clientConfiguration ? this._clientConfiguration.retryConfiguration : undefined,
-      listInternalOccmDemandSignalCatalogsRequest.retryConfiguration,
-      specRetryConfiguration
-    );
-    if (this.logger) retrier.logger = this.logger;
-    const request = await composeRequest({
-      baseEndpoint: this._endpoint,
-      defaultHeaders: this._defaultHeaders,
-      path: "/internal/occmDemandSignalCatalog",
-      method: "GET",
-      pathParams: pathParams,
-      headerParams: headerParams,
-      queryParams: queryParams
-    });
-    try {
-      const response = await retrier.makeServiceCall(
-        this._httpClient,
-        request,
-        this.targetService,
-        operationName,
-        apiReferenceLink
-      );
-      const sdkResponse = composeResponse({
-        responseObject: <responses.ListInternalOccmDemandSignalCatalogsResponse>{},
-        body: await response.json(),
-        bodyKey: "occmDemandSignalCatalogCollection",
-        bodyModel: model.OccmDemandSignalCatalogCollection,
-        type: "model.OccmDemandSignalCatalogCollection",
-        responseHeaders: [
-          {
-            value: response.headers.get("opc-request-id"),
-            key: "opcRequestId",
-            dataType: "string"
-          },
-          {
-            value: response.headers.get("opc-next-page"),
-            key: "opcNextPage",
-            dataType: "string"
-          }
-        ]
-      });
-
-      return sdkResponse;
-    } catch (err) {
-      throw err;
-    }
-  }
-
-  /**
-   * This GET call is used to list all demand signal delivery resources within the customer group passed as a query parameter.
-   *
-   * This operation uses {@link common.OciSdkDefaultRetryConfiguration} by default if no retry configuration is defined by the user.
-   * @param ListInternalOccmDemandSignalDeliveriesRequest
-   * @return ListInternalOccmDemandSignalDeliveriesResponse
-   * @throws OciError when an error occurs
-   * @example Click {@link https://docs.oracle.com/en-us/iaas/tools/typescript-sdk-examples/latest/capacitymanagement/ListInternalOccmDemandSignalDeliveries.ts.html |here} to see how to use ListInternalOccmDemandSignalDeliveries API.
-   */
-  public async listInternalOccmDemandSignalDeliveries(
-    listInternalOccmDemandSignalDeliveriesRequest: requests.ListInternalOccmDemandSignalDeliveriesRequest
-  ): Promise<responses.ListInternalOccmDemandSignalDeliveriesResponse> {
-    if (this.logger)
-      this.logger.debug(
-        "Calling operation InternalDemandSignalClient#listInternalOccmDemandSignalDeliveries."
-      );
-    const operationName = "listInternalOccmDemandSignalDeliveries";
-    const apiReferenceLink = "";
-    const pathParams = {};
-
-    const queryParams = {
-      "compartmentId": listInternalOccmDemandSignalDeliveriesRequest.compartmentId,
-      "occCustomerGroupId": listInternalOccmDemandSignalDeliveriesRequest.occCustomerGroupId,
-      "id": listInternalOccmDemandSignalDeliveriesRequest.id,
-      "occmDemandSignalItemId":
-        listInternalOccmDemandSignalDeliveriesRequest.occmDemandSignalItemId,
-      "limit": listInternalOccmDemandSignalDeliveriesRequest.limit,
-      "page": listInternalOccmDemandSignalDeliveriesRequest.page,
-      "sortOrder": listInternalOccmDemandSignalDeliveriesRequest.sortOrder,
-      "sortBy": listInternalOccmDemandSignalDeliveriesRequest.sortBy
-    };
-
-    let headerParams = {
-      "Content-Type": common.Constants.APPLICATION_JSON,
-      "opc-request-id": listInternalOccmDemandSignalDeliveriesRequest.opcRequestId
-    };
-
-    const specRetryConfiguration = common.OciSdkDefaultRetryConfiguration;
-    const retrier = GenericRetrier.createPreferredRetrier(
-      this._clientConfiguration ? this._clientConfiguration.retryConfiguration : undefined,
-      listInternalOccmDemandSignalDeliveriesRequest.retryConfiguration,
-      specRetryConfiguration
-    );
-    if (this.logger) retrier.logger = this.logger;
-    const request = await composeRequest({
-      baseEndpoint: this._endpoint,
-      defaultHeaders: this._defaultHeaders,
-      path: "/internal/occmDemandSignalDeliveries",
-      method: "GET",
-      pathParams: pathParams,
-      headerParams: headerParams,
-      queryParams: queryParams
-    });
-    try {
-      const response = await retrier.makeServiceCall(
-        this._httpClient,
-        request,
-        this.targetService,
-        operationName,
-        apiReferenceLink
-      );
-      const sdkResponse = composeResponse({
-        responseObject: <responses.ListInternalOccmDemandSignalDeliveriesResponse>{},
-        body: await response.json(),
-        bodyKey: "internalOccmDemandSignalDeliveryCollection",
-        bodyModel: model.InternalOccmDemandSignalDeliveryCollection,
-        type: "model.InternalOccmDemandSignalDeliveryCollection",
-        responseHeaders: [
-          {
-            value: response.headers.get("opc-request-id"),
-            key: "opcRequestId",
-            dataType: "string"
-          },
-          {
-            value: response.headers.get("opc-next-page"),
-            key: "opcNextPage",
-            dataType: "string"
-          }
-        ]
-      });
-
-      return sdkResponse;
-    } catch (err) {
-      throw err;
-    }
-  }
-
-  /**
-   * This internal API will list the detailed information about the resources demanded as part of the demand signal.
-   *
-   * This operation uses {@link common.OciSdkDefaultRetryConfiguration} by default if no retry configuration is defined by the user.
-   * @param ListInternalOccmDemandSignalItemsRequest
-   * @return ListInternalOccmDemandSignalItemsResponse
-   * @throws OciError when an error occurs
-   * @example Click {@link https://docs.oracle.com/en-us/iaas/tools/typescript-sdk-examples/latest/capacitymanagement/ListInternalOccmDemandSignalItems.ts.html |here} to see how to use ListInternalOccmDemandSignalItems API.
-   */
-  public async listInternalOccmDemandSignalItems(
-    listInternalOccmDemandSignalItemsRequest: requests.ListInternalOccmDemandSignalItemsRequest
-  ): Promise<responses.ListInternalOccmDemandSignalItemsResponse> {
-    if (this.logger)
-      this.logger.debug(
-        "Calling operation InternalDemandSignalClient#listInternalOccmDemandSignalItems."
-      );
-    const operationName = "listInternalOccmDemandSignalItems";
-    const apiReferenceLink = "";
-    const pathParams = {};
-
-    const queryParams = {
-      "compartmentId": listInternalOccmDemandSignalItemsRequest.compartmentId,
-      "occCustomerGroupId": listInternalOccmDemandSignalItemsRequest.occCustomerGroupId,
-      "occmDemandSignalId": listInternalOccmDemandSignalItemsRequest.occmDemandSignalId,
-      "resourceName": listInternalOccmDemandSignalItemsRequest.resourceName,
-      "demandSignalNamespace": listInternalOccmDemandSignalItemsRequest.demandSignalNamespace,
-      "limit": listInternalOccmDemandSignalItemsRequest.limit,
-      "page": listInternalOccmDemandSignalItemsRequest.page,
-      "sortOrder": listInternalOccmDemandSignalItemsRequest.sortOrder,
-      "sortBy": listInternalOccmDemandSignalItemsRequest.sortBy
-    };
-
-    let headerParams = {
-      "Content-Type": common.Constants.APPLICATION_JSON,
-      "opc-request-id": listInternalOccmDemandSignalItemsRequest.opcRequestId
-    };
-
-    const specRetryConfiguration = common.OciSdkDefaultRetryConfiguration;
-    const retrier = GenericRetrier.createPreferredRetrier(
-      this._clientConfiguration ? this._clientConfiguration.retryConfiguration : undefined,
-      listInternalOccmDemandSignalItemsRequest.retryConfiguration,
-      specRetryConfiguration
-    );
-    if (this.logger) retrier.logger = this.logger;
-    const request = await composeRequest({
-      baseEndpoint: this._endpoint,
-      defaultHeaders: this._defaultHeaders,
-      path: "/internal/occmDemandSignalItems",
-      method: "GET",
-      pathParams: pathParams,
-      headerParams: headerParams,
-      queryParams: queryParams
-    });
-    try {
-      const response = await retrier.makeServiceCall(
-        this._httpClient,
-        request,
-        this.targetService,
-        operationName,
-        apiReferenceLink
-      );
-      const sdkResponse = composeResponse({
-        responseObject: <responses.ListInternalOccmDemandSignalItemsResponse>{},
-        body: await response.json(),
-        bodyKey: "internalOccmDemandSignalItemCollection",
-        bodyModel: model.InternalOccmDemandSignalItemCollection,
-        type: "model.InternalOccmDemandSignalItemCollection",
-        responseHeaders: [
-          {
-            value: response.headers.get("opc-request-id"),
-            key: "opcRequestId",
-            dataType: "string"
-          },
-          {
-            value: response.headers.get("opc-next-page"),
-            key: "opcNextPage",
-            dataType: "string"
-          }
-        ]
-      });
-
-      return sdkResponse;
-    } catch (err) {
-      throw err;
-    }
-  }
-
-  /**
-   * This is an internal GET call is used to list all demand signals within the compartment passed as a query parameter.
-   *
-   * This operation uses {@link common.OciSdkDefaultRetryConfiguration} by default if no retry configuration is defined by the user.
-   * @param ListInternalOccmDemandSignalsRequest
-   * @return ListInternalOccmDemandSignalsResponse
-   * @throws OciError when an error occurs
-   * @example Click {@link https://docs.oracle.com/en-us/iaas/tools/typescript-sdk-examples/latest/capacitymanagement/ListInternalOccmDemandSignals.ts.html |here} to see how to use ListInternalOccmDemandSignals API.
-   */
-  public async listInternalOccmDemandSignals(
-    listInternalOccmDemandSignalsRequest: requests.ListInternalOccmDemandSignalsRequest
-  ): Promise<responses.ListInternalOccmDemandSignalsResponse> {
-    if (this.logger)
-      this.logger.debug(
-        "Calling operation InternalDemandSignalClient#listInternalOccmDemandSignals."
-      );
-    const operationName = "listInternalOccmDemandSignals";
-    const apiReferenceLink = "";
-    const pathParams = {};
-
-    const queryParams = {
-      "compartmentId": listInternalOccmDemandSignalsRequest.compartmentId,
-      "occCustomerGroupId": listInternalOccmDemandSignalsRequest.occCustomerGroupId,
-      "id": listInternalOccmDemandSignalsRequest.id,
-      "lifecycleDetails": listInternalOccmDemandSignalsRequest.lifecycleDetails,
-      "displayName": listInternalOccmDemandSignalsRequest.displayName,
-      "limit": listInternalOccmDemandSignalsRequest.limit,
-      "page": listInternalOccmDemandSignalsRequest.page,
-      "sortOrder": listInternalOccmDemandSignalsRequest.sortOrder,
-      "sortBy": listInternalOccmDemandSignalsRequest.sortBy
-    };
-
-    let headerParams = {
-      "Content-Type": common.Constants.APPLICATION_JSON,
-      "opc-request-id": listInternalOccmDemandSignalsRequest.opcRequestId
-    };
-
-    const specRetryConfiguration = common.OciSdkDefaultRetryConfiguration;
-    const retrier = GenericRetrier.createPreferredRetrier(
-      this._clientConfiguration ? this._clientConfiguration.retryConfiguration : undefined,
-      listInternalOccmDemandSignalsRequest.retryConfiguration,
-      specRetryConfiguration
-    );
-    if (this.logger) retrier.logger = this.logger;
-    const request = await composeRequest({
-      baseEndpoint: this._endpoint,
-      defaultHeaders: this._defaultHeaders,
-      path: "/internal/occmDemandSignals",
-      method: "GET",
-      pathParams: pathParams,
-      headerParams: headerParams,
-      queryParams: queryParams
-    });
-    try {
-      const response = await retrier.makeServiceCall(
-        this._httpClient,
-        request,
-        this.targetService,
-        operationName,
-        apiReferenceLink
-      );
-      const sdkResponse = composeResponse({
-        responseObject: <responses.ListInternalOccmDemandSignalsResponse>{},
-        body: await response.json(),
-        bodyKey: "internalOccmDemandSignalCollection",
-        bodyModel: model.InternalOccmDemandSignalCollection,
-        type: "model.InternalOccmDemandSignalCollection",
-        responseHeaders: [
-          {
-            value: response.headers.get("opc-request-id"),
-            key: "opcRequestId",
-            dataType: "string"
-          },
-          {
-            value: response.headers.get("opc-next-page"),
-            key: "opcNextPage",
-            dataType: "string"
-          }
-        ]
-      });
-
-      return sdkResponse;
-    } catch (err) {
-      throw err;
-    }
-  }
-
-  /**
-   * This is a internal PUT API which shall be used to update the metadata of the demand signal.
-   *
-   * This operation uses {@link common.OciSdkDefaultRetryConfiguration} by default if no retry configuration is defined by the user.
-   * @param UpdateInternalOccmDemandSignalRequest
-   * @return UpdateInternalOccmDemandSignalResponse
-   * @throws OciError when an error occurs
-   * @example Click {@link https://docs.oracle.com/en-us/iaas/tools/typescript-sdk-examples/latest/capacitymanagement/UpdateInternalOccmDemandSignal.ts.html |here} to see how to use UpdateInternalOccmDemandSignal API.
-   */
-  public async updateInternalOccmDemandSignal(
-    updateInternalOccmDemandSignalRequest: requests.UpdateInternalOccmDemandSignalRequest
-  ): Promise<responses.UpdateInternalOccmDemandSignalResponse> {
-    if (this.logger)
-      this.logger.debug(
-        "Calling operation InternalDemandSignalClient#updateInternalOccmDemandSignal."
-      );
-    const operationName = "updateInternalOccmDemandSignal";
-    const apiReferenceLink = "";
-    const pathParams = {
-      "{occmDemandSignalId}": updateInternalOccmDemandSignalRequest.occmDemandSignalId
-    };
-
-    const queryParams = {};
-
-    let headerParams = {
-      "Content-Type": common.Constants.APPLICATION_JSON,
-      "if-match": updateInternalOccmDemandSignalRequest.ifMatch,
-      "opc-request-id": updateInternalOccmDemandSignalRequest.opcRequestId
-    };
-
-    const specRetryConfiguration = common.OciSdkDefaultRetryConfiguration;
-    const retrier = GenericRetrier.createPreferredRetrier(
-      this._clientConfiguration ? this._clientConfiguration.retryConfiguration : undefined,
-      updateInternalOccmDemandSignalRequest.retryConfiguration,
-      specRetryConfiguration
-    );
-    if (this.logger) retrier.logger = this.logger;
-    const request = await composeRequest({
-      baseEndpoint: this._endpoint,
-      defaultHeaders: this._defaultHeaders,
-      path: "/internal/occmDemandSignals/{occmDemandSignalId}",
+      path: "/occmDemandSignalNotificationConfs/{occmDemandSignalNotificationConfId}",
       method: "PUT",
       bodyContent: common.ObjectSerializer.serialize(
-        updateInternalOccmDemandSignalRequest.updateInternalOccmDemandSignalDetails,
-        "UpdateInternalOccmDemandSignalDetails",
-        model.UpdateInternalOccmDemandSignalDetails.getJsonObj
+        updateOccmDemandSignalNotificationConfRequest.updateOccmDemandSignalNotificationConfDetails,
+        "UpdateOccmDemandSignalNotificationConfDetails",
+        model.UpdateOccmDemandSignalNotificationConfDetails.getJsonObj
       ),
       pathParams: pathParams,
       headerParams: headerParams,
@@ -5272,102 +5021,11 @@ export class InternalDemandSignalClient {
         apiReferenceLink
       );
       const sdkResponse = composeResponse({
-        responseObject: <responses.UpdateInternalOccmDemandSignalResponse>{},
+        responseObject: <responses.UpdateOccmDemandSignalNotificationConfResponse>{},
         body: await response.json(),
-        bodyKey: "internalOccmDemandSignal",
-        bodyModel: model.InternalOccmDemandSignal,
-        type: "model.InternalOccmDemandSignal",
-        responseHeaders: [
-          {
-            value: response.headers.get("etag"),
-            key: "etag",
-            dataType: "string"
-          },
-          {
-            value: response.headers.get("opc-request-id"),
-            key: "opcRequestId",
-            dataType: "string"
-          },
-          {
-            value: response.headers.get("retry-after"),
-            key: "retryAfter",
-            dataType: "number"
-          }
-        ]
-      });
-
-      return sdkResponse;
-    } catch (err) {
-      throw err;
-    }
-  }
-
-  /**
-   * This is an internal PUT API which is used to update the demand signal delivery resource.
-   *
-   * This operation uses {@link common.OciSdkDefaultRetryConfiguration} by default if no retry configuration is defined by the user.
-   * @param UpdateInternalOccmDemandSignalDeliveryRequest
-   * @return UpdateInternalOccmDemandSignalDeliveryResponse
-   * @throws OciError when an error occurs
-   * @example Click {@link https://docs.oracle.com/en-us/iaas/tools/typescript-sdk-examples/latest/capacitymanagement/UpdateInternalOccmDemandSignalDelivery.ts.html |here} to see how to use UpdateInternalOccmDemandSignalDelivery API.
-   */
-  public async updateInternalOccmDemandSignalDelivery(
-    updateInternalOccmDemandSignalDeliveryRequest: requests.UpdateInternalOccmDemandSignalDeliveryRequest
-  ): Promise<responses.UpdateInternalOccmDemandSignalDeliveryResponse> {
-    if (this.logger)
-      this.logger.debug(
-        "Calling operation InternalDemandSignalClient#updateInternalOccmDemandSignalDelivery."
-      );
-    const operationName = "updateInternalOccmDemandSignalDelivery";
-    const apiReferenceLink = "";
-    const pathParams = {
-      "{occmDemandSignalDeliveryId}":
-        updateInternalOccmDemandSignalDeliveryRequest.occmDemandSignalDeliveryId
-    };
-
-    const queryParams = {};
-
-    let headerParams = {
-      "Content-Type": common.Constants.APPLICATION_JSON,
-      "opc-request-id": updateInternalOccmDemandSignalDeliveryRequest.opcRequestId,
-      "if-match": updateInternalOccmDemandSignalDeliveryRequest.ifMatch
-    };
-
-    const specRetryConfiguration = common.OciSdkDefaultRetryConfiguration;
-    const retrier = GenericRetrier.createPreferredRetrier(
-      this._clientConfiguration ? this._clientConfiguration.retryConfiguration : undefined,
-      updateInternalOccmDemandSignalDeliveryRequest.retryConfiguration,
-      specRetryConfiguration
-    );
-    if (this.logger) retrier.logger = this.logger;
-    const request = await composeRequest({
-      baseEndpoint: this._endpoint,
-      defaultHeaders: this._defaultHeaders,
-      path: "/internal/occmDemandSignalDeliveries/{occmDemandSignalDeliveryId}",
-      method: "PUT",
-      bodyContent: common.ObjectSerializer.serialize(
-        updateInternalOccmDemandSignalDeliveryRequest.updateInternalOccmDemandSignalDeliveryDetails,
-        "UpdateInternalOccmDemandSignalDeliveryDetails",
-        model.UpdateInternalOccmDemandSignalDeliveryDetails.getJsonObj
-      ),
-      pathParams: pathParams,
-      headerParams: headerParams,
-      queryParams: queryParams
-    });
-    try {
-      const response = await retrier.makeServiceCall(
-        this._httpClient,
-        request,
-        this.targetService,
-        operationName,
-        apiReferenceLink
-      );
-      const sdkResponse = composeResponse({
-        responseObject: <responses.UpdateInternalOccmDemandSignalDeliveryResponse>{},
-        body: await response.json(),
-        bodyKey: "internalOccmDemandSignalDelivery",
-        bodyModel: model.InternalOccmDemandSignalDelivery,
-        type: "model.InternalOccmDemandSignalDelivery",
+        bodyKey: "occmDemandSignalNotificationConf",
+        bodyModel: model.OccmDemandSignalNotificationConf,
+        type: "model.OccmDemandSignalNotificationConf",
         responseHeaders: [
           {
             value: response.headers.get("etag"),

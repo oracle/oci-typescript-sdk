@@ -54,6 +54,26 @@ export interface CreateOciObjectStorageAccessKeyIcebergStorageDetails
 }
 
 export namespace CreateOciObjectStorageAccessKeyIcebergStorageDetails {
+  export function redactForLog(obj: CreateOciObjectStorageAccessKeyIcebergStorageDetails): object {
+    if (!obj || obj.storageType !== "OCI_OBJECT_STORAGE_ACCESS_KEY") {
+      return model.CreateIcebergStorageDetails.redactForLog(obj);
+    }
+    if (!obj) {
+      return {};
+    }
+    const redactedObj: { [key: string]: any } = { ...obj };
+
+    if (Object.prototype.hasOwnProperty.call(obj, "secretAccessKey")) {
+      redactedObj["secretAccessKey"] = "<redacted>";
+    }
+
+    if (Object.prototype.hasOwnProperty.call(obj, "properties")) {
+      redactedObj["properties"] = "<redacted>";
+    }
+
+    return redactedObj;
+  }
+
   export function getJsonObj(
     obj: CreateOciObjectStorageAccessKeyIcebergStorageDetails,
     isParentJsonObj?: boolean

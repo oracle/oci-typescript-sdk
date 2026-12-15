@@ -59,6 +59,22 @@ export interface UpdateZfsWarehouseStorageDetails extends model.UpdateWarehouseS
 }
 
 export namespace UpdateZfsWarehouseStorageDetails {
+  export function redactForLog(obj: UpdateZfsWarehouseStorageDetails): object {
+    if (!obj || obj.storageType !== "ZFS") {
+      return model.UpdateWarehouseStorageDetails.redactForLog(obj);
+    }
+    if (!obj) {
+      return {};
+    }
+    const redactedObj: { [key: string]: any } = { ...obj };
+
+    if (Object.prototype.hasOwnProperty.call(obj, "secretAccessKey")) {
+      redactedObj["secretAccessKey"] = "<redacted>";
+    }
+
+    return redactedObj;
+  }
+
   export function getJsonObj(
     obj: UpdateZfsWarehouseStorageDetails,
     isParentJsonObj?: boolean

@@ -15,7 +15,7 @@ import * as model from "../model";
 import common = require("oci-common");
 
 /**
- * The object storage location where usage or cost CSVs will be uploaded.
+ * The Object Storage destination where generated report files are uploaded.
  */
 export interface ObjectStorageLocation extends model.ResultLocation {
   /**
@@ -27,7 +27,7 @@ export interface ObjectStorageLocation extends model.ResultLocation {
    */
   "namespace": string;
   /**
-   * The bucket name where usage or cost CSVs will be uploaded.
+   * The name of the bucket where generated report files are uploaded.
    */
   "bucketName": string;
 

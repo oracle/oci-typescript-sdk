@@ -24,9 +24,18 @@ export interface UpdateScheduleDetails {
    */
   "description"?: string;
   /**
+   * The scheduled report type.
+   */
+  "reportType"?: string;
+  /**
+   * The date and time after which no new scheduled runs are created.
+   */
+  "timeScheduleEnded"?: Date;
+  /**
    * Specifies the supported output file format.
    */
   "outputFileFormat"?: UpdateScheduleDetails.OutputFileFormat;
+  "outputOptions"?: model.OutputOptions;
   "resultLocation"?: model.ObjectStorageLocation;
   /**
    * Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only.
@@ -44,13 +53,17 @@ export interface UpdateScheduleDetails {
 export namespace UpdateScheduleDetails {
   export enum OutputFileFormat {
     Csv = "CSV",
-    Pdf = "PDF"
+    Pdf = "PDF",
+    Parquet = "PARQUET"
   }
 
   export function getJsonObj(obj: UpdateScheduleDetails): object {
     const jsonObj = {
       ...obj,
       ...{
+        "outputOptions": obj.outputOptions
+          ? model.OutputOptions.getJsonObj(obj.outputOptions)
+          : undefined,
         "resultLocation": obj.resultLocation
           ? model.ResultLocation.getJsonObj(obj.resultLocation)
           : undefined
@@ -63,6 +76,9 @@ export namespace UpdateScheduleDetails {
     const jsonObj = {
       ...obj,
       ...{
+        "outputOptions": obj.outputOptions
+          ? model.OutputOptions.getDeserializedJsonObj(obj.outputOptions)
+          : undefined,
         "resultLocation": obj.resultLocation
           ? model.ResultLocation.getDeserializedJsonObj(obj.resultLocation)
           : undefined

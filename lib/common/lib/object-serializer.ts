@@ -65,8 +65,13 @@ export namespace ObjectSerializer {
         });
       } else if (isMap(type)) {
         const obj: { [k: string]: any } = {};
-        Object.keys(data).forEach((key: string | number) => {
-          obj[key] = bodyModel.getDeserializedJsonObj(data[key]);
+        Object.keys(data).forEach(key => {
+          Object.defineProperty(obj, key, {
+            value: bodyModel.getDeserializedJsonObj(data[key]),
+            enumerable: true,
+            writable: true,
+            configurable: true
+          });
         });
         return obj as T;
       } else {
