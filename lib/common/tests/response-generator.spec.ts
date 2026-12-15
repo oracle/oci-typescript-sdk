@@ -28,6 +28,56 @@ describe("Test Request Generator ", () => {
     expect(sdkResponse.opcRequestId).equals(OPC_REQUEST_ID);
     expect(sdkResponse.opcWorkRequestId).equals(OPC_WORK_REQUEST_ID);
   });
+
+  it("decodes each entry of a model-valued map response", async function() {
+    const response = new Response(
+      '{"one":{"wire_name":"first"},"two":{"wire_name":"second"},"__proto__":{"wire_name":"third"}}'
+    );
+    const sdkResponse = composeResponse({
+      responseObject: {} as { entries: { [key: string]: { wireName: string } } },
+      responseHeaders: [],
+      body: await response.json(),
+      bodyKey: "entries",
+      bodyModel: {
+        getDeserializedJsonObj: (value: { wire_name: string }) => ({ wireName: value.wire_name })
+      },
+      type: "{ [key: string]: model.Entry }"
+    });
+    expect(sdkResponse.entries).to.deep.equal({
+      one: { wireName: "first" },
+      two: { wireName: "second" },
+      ["__proto__"]: { wireName: "third" }
+    });
+    expect(Object.getPrototypeOf(sdkResponse.entries)).to.equal(Object.prototype);
+    expect(Object.getOwnPropertyDescriptor(sdkResponse.entries, "__proto__")).to.deep.equal({
+      value: { wireName: "third" },
+      enumerable: true,
+      writable: true,
+      configurable: true
+    });
+  });
+
+  it("preserves native JSON values in a map response with no value decoder", async function() {
+    const values = {
+      flag: false,
+      count: 0,
+      text: "",
+      list: [1, null],
+      nested: { flag: true },
+      missing: null
+    };
+    for (const entries of [{}, values]) {
+      const response = new Response(JSON.stringify(entries));
+      const sdkResponse = composeResponse({
+        responseObject: {} as { entries: typeof entries },
+        responseHeaders: [],
+        body: await response.json(),
+        bodyKey: "entries",
+        type: "{ [key: string]: model.PropertyValue; }"
+      });
+      expect(sdkResponse.entries).to.deep.equal(entries);
+    }
+  });
 });
 
 class TestResponse {

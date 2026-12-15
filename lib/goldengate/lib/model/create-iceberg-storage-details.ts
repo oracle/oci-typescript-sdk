@@ -24,6 +24,46 @@ export interface CreateIcebergStorageDetails {
 }
 
 export namespace CreateIcebergStorageDetails {
+  export function redactForLog(obj: CreateIcebergStorageDetails): object {
+    if (obj && Object.prototype.hasOwnProperty.call(obj, "storageType")) {
+      switch (obj.storageType) {
+        case "ZFS":
+          return model.CreateZfsIcebergStorageDetails.redactForLog(
+            obj as model.CreateZfsIcebergStorageDetails
+          );
+        case "AZURE_DATA_LAKE_STORAGE":
+          return model.CreateAzureDataLakeStorageIcebergStorageDetails.redactForLog(
+            obj as model.CreateAzureDataLakeStorageIcebergStorageDetails
+          );
+        case "AZURE_STORAGE":
+          return model.CreateAzureStorageIcebergStorageDetails.redactForLog(
+            obj as model.CreateAzureStorageIcebergStorageDetails
+          );
+        case "GOOGLE_CLOUD_STORAGE":
+          return model.CreateGoogleCloudStorageIcebergStorageDetails.redactForLog(
+            obj as model.CreateGoogleCloudStorageIcebergStorageDetails
+          );
+        case "OCI_OBJECT_STORAGE_ACCESS_KEY":
+          return model.CreateOciObjectStorageAccessKeyIcebergStorageDetails.redactForLog(
+            obj as model.CreateOciObjectStorageAccessKeyIcebergStorageDetails
+          );
+        case "AMAZON_S3":
+          return model.CreateAmazonS3IcebergStorageDetails.redactForLog(
+            obj as model.CreateAmazonS3IcebergStorageDetails
+          );
+        case "OCI_OBJECT_STORAGE_S3_API":
+          return model.CreateOciObjectStorageS3ApiIcebergStorageDetails.redactForLog(
+            obj as model.CreateOciObjectStorageS3ApiIcebergStorageDetails
+          );
+      }
+    }
+    if (!obj) {
+      return {};
+    }
+    const redactedObj: { [key: string]: any } = { ...obj };
+    return redactedObj;
+  }
+
   export function getJsonObj(obj: CreateIcebergStorageDetails): object {
     const jsonObj = { ...obj, ...{} };
 

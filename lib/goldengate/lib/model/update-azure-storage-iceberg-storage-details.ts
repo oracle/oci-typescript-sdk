@@ -52,6 +52,26 @@ export interface UpdateAzureStorageIcebergStorageDetails extends model.UpdateIce
 }
 
 export namespace UpdateAzureStorageIcebergStorageDetails {
+  export function redactForLog(obj: UpdateAzureStorageIcebergStorageDetails): object {
+    if (!obj || obj.storageType !== "AZURE_STORAGE") {
+      return model.UpdateIcebergStorageDetails.redactForLog(obj);
+    }
+    if (!obj) {
+      return {};
+    }
+    const redactedObj: { [key: string]: any } = { ...obj };
+
+    if (Object.prototype.hasOwnProperty.call(obj, "accountKey")) {
+      redactedObj["accountKey"] = "<redacted>";
+    }
+
+    if (Object.prototype.hasOwnProperty.call(obj, "properties")) {
+      redactedObj["properties"] = "<redacted>";
+    }
+
+    return redactedObj;
+  }
+
   export function getJsonObj(
     obj: UpdateAzureStorageIcebergStorageDetails,
     isParentJsonObj?: boolean

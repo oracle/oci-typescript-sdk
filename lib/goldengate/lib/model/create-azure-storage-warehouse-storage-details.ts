@@ -41,6 +41,22 @@ export interface CreateAzureStorageWarehouseStorageDetails
 }
 
 export namespace CreateAzureStorageWarehouseStorageDetails {
+  export function redactForLog(obj: CreateAzureStorageWarehouseStorageDetails): object {
+    if (!obj || obj.storageType !== "AZURE_STORAGE") {
+      return model.CreateWarehouseStorageDetails.redactForLog(obj);
+    }
+    if (!obj) {
+      return {};
+    }
+    const redactedObj: { [key: string]: any } = { ...obj };
+
+    if (Object.prototype.hasOwnProperty.call(obj, "accountKey")) {
+      redactedObj["accountKey"] = "<redacted>";
+    }
+
+    return redactedObj;
+  }
+
   export function getJsonObj(
     obj: CreateAzureStorageWarehouseStorageDetails,
     isParentJsonObj?: boolean

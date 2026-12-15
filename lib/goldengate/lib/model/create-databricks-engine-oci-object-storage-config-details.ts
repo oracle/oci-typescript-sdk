@@ -23,6 +23,30 @@ export interface CreateDatabricksEngineOciObjectStorageConfigDetails {
 }
 
 export namespace CreateDatabricksEngineOciObjectStorageConfigDetails {
+  export function redactForLog(obj: CreateDatabricksEngineOciObjectStorageConfigDetails): object {
+    if (obj && Object.prototype.hasOwnProperty.call(obj, "authenticationType")) {
+      switch (obj.authenticationType) {
+        case "CUSTOMER_SECRET_KEY":
+          return model.CreateDatabricksEngineSecretKeyOciObjectStorageConfigDetails.redactForLog(
+            obj as model.CreateDatabricksEngineSecretKeyOciObjectStorageConfigDetails
+          );
+        case "USER_PRINCIPAL":
+          return model.CreateDatabricksEngineUserPrincipalOciObjectStorageConfigDetails.redactForLog(
+            obj as model.CreateDatabricksEngineUserPrincipalOciObjectStorageConfigDetails
+          );
+        case "PRE_AUTHENTICATED_REQUEST":
+          return model.CreateDatabricksEngineParOciObjectStorageConfigDetails.redactForLog(
+            obj as model.CreateDatabricksEngineParOciObjectStorageConfigDetails
+          );
+      }
+    }
+    if (!obj) {
+      return {};
+    }
+    const redactedObj: { [key: string]: any } = { ...obj };
+    return redactedObj;
+  }
+
   export function getJsonObj(obj: CreateDatabricksEngineOciObjectStorageConfigDetails): object {
     const jsonObj = { ...obj, ...{} };
 

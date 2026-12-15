@@ -15,8 +15,9 @@ import * as model from "../model";
 import common = require("oci-common");
 
 /**
- * The location where usage or cost CSVs will be uploaded defined by {@code locationType},
- * which corresponds with type-specific characteristics.
+ * The destination where generated report files are uploaded.
+ * The destination type is specified by locationType.
+ * The report file format is specified by outputFileFormat.
  *
  */
 export interface ResultLocation {

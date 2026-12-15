@@ -41,6 +41,21 @@ export interface UpdateSparkParOciObjectStorageConfigDetails
 }
 
 export namespace UpdateSparkParOciObjectStorageConfigDetails {
+  export function redactForLog(obj: UpdateSparkParOciObjectStorageConfigDetails): object {
+    if (!obj || obj.authenticationType !== "PRE_AUTHENTICATED_REQUEST") {
+      return model.UpdateSparkOciObjectStorageConfigDetails.redactForLog(obj);
+    }
+    if (!obj) {
+      return {};
+    }
+    const redactedObj: { [key: string]: any } = { ...obj };
+    if (Object.prototype.hasOwnProperty.call(obj, "parUrl")) {
+      redactedObj["parUrl"] = "<redacted>";
+    }
+
+    return redactedObj;
+  }
+
   export function getJsonObj(
     obj: UpdateSparkParOciObjectStorageConfigDetails,
     isParentJsonObj?: boolean

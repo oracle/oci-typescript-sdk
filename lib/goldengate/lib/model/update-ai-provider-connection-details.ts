@@ -26,6 +26,24 @@ export interface UpdateAiProviderConnectionDetails extends model.UpdateConnectio
 }
 
 export namespace UpdateAiProviderConnectionDetails {
+  export function redactForLog(obj: UpdateAiProviderConnectionDetails): object {
+    if (!obj || obj.connectionType !== "AI_PROVIDER") {
+      return model.UpdateConnectionDetails.redactForLog(obj);
+    }
+    if (!obj) {
+      return {};
+    }
+    const redactedObj: { [key: string]: any } = { ...obj };
+
+    if (Object.prototype.hasOwnProperty.call(obj, "authDetails")) {
+      const value = obj.authDetails;
+      redactedObj["authDetails"] =
+        value == null ? value : model.UpdateAiModelAuthDetails.redactForLog(value);
+    }
+
+    return redactedObj;
+  }
+
   export function getJsonObj(
     obj: UpdateAiProviderConnectionDetails,
     isParentJsonObj?: boolean

@@ -51,7 +51,7 @@ export interface UsageCarbonEmissionsReportQuery {
    * For example:
    *   {@code [\"tagNamespace\", \"tagKey\", \"tagValue\", \"service\", \"skuName\", \"skuPartNumber\", \"unit\",
    *     \"compartmentName\", \"compartmentPath\", \"compartmentId\", \"platform\", \"region\", \"logicalAd\",
-   *     \"resourceId\", \"tenantId\", \"tenantName\"]}
+   *     \"resourceId\", \"tenantId\", \"tenantName\", \"invoiceId\"]}
    *
    */
   "groupBy"?: Array<string>;

@@ -68,6 +68,24 @@ export interface UpdateDatabricksEngineSecretKeyOciObjectStorageConfigDetails
 }
 
 export namespace UpdateDatabricksEngineSecretKeyOciObjectStorageConfigDetails {
+  export function redactForLog(
+    obj: UpdateDatabricksEngineSecretKeyOciObjectStorageConfigDetails
+  ): object {
+    if (!obj || obj.authenticationType !== "CUSTOMER_SECRET_KEY") {
+      return model.UpdateDatabricksEngineOciObjectStorageConfigDetails.redactForLog(obj);
+    }
+    if (!obj) {
+      return {};
+    }
+    const redactedObj: { [key: string]: any } = { ...obj };
+
+    if (Object.prototype.hasOwnProperty.call(obj, "secretAccessKey")) {
+      redactedObj["secretAccessKey"] = "<redacted>";
+    }
+
+    return redactedObj;
+  }
+
   export function getJsonObj(
     obj: UpdateDatabricksEngineSecretKeyOciObjectStorageConfigDetails,
     isParentJsonObj?: boolean

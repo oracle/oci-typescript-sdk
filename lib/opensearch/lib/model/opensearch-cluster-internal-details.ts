@@ -31,6 +31,7 @@ export interface OpensearchClusterInternalDetails {
    * List of OpenSearch remote LoadbalancerIps
    */
   "remoteLoadBalancerIps": Array<string>;
+  "loggingConfig"?: model.LoggingConfig;
   /**
    * Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only.
    * Example: {@code {\"bar-key\": \"value\"}}
@@ -53,12 +54,26 @@ export interface OpensearchClusterInternalDetails {
 
 export namespace OpensearchClusterInternalDetails {
   export function getJsonObj(obj: OpensearchClusterInternalDetails): object {
-    const jsonObj = { ...obj, ...{} };
+    const jsonObj = {
+      ...obj,
+      ...{
+        "loggingConfig": obj.loggingConfig
+          ? model.LoggingConfig.getJsonObj(obj.loggingConfig)
+          : undefined
+      }
+    };
 
     return jsonObj;
   }
   export function getDeserializedJsonObj(obj: OpensearchClusterInternalDetails): object {
-    const jsonObj = { ...obj, ...{} };
+    const jsonObj = {
+      ...obj,
+      ...{
+        "loggingConfig": obj.loggingConfig
+          ? model.LoggingConfig.getDeserializedJsonObj(obj.loggingConfig)
+          : undefined
+      }
+    };
 
     return jsonObj;
   }

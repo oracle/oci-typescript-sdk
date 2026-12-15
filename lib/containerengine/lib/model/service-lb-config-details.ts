@@ -40,16 +40,42 @@ export interface ServiceLbConfigDetails {
    *
    */
   "backendNsgIds"?: Array<string>;
+  /**
+   * Ordered default subnet selections for Kubernetes Service load balancers.
+   * Allows at most one {@code PUBLIC} item and one {@code PRIVATE} item. Each
+   * item contains one regional subnet or an ordered pair of AD-local subnets;
+   * the first subnet is used by Network Load Balancers.
+   *
+   */
+  "loadBalancerSubnetSets"?: Array<model.LoadBalancerSubnetSetDetails>;
 }
 
 export namespace ServiceLbConfigDetails {
   export function getJsonObj(obj: ServiceLbConfigDetails): object {
-    const jsonObj = { ...obj, ...{} };
+    const jsonObj = {
+      ...obj,
+      ...{
+        "loadBalancerSubnetSets": obj.loadBalancerSubnetSets
+          ? obj.loadBalancerSubnetSets.map(item => {
+              return model.LoadBalancerSubnetSetDetails.getJsonObj(item);
+            })
+          : undefined
+      }
+    };
 
     return jsonObj;
   }
   export function getDeserializedJsonObj(obj: ServiceLbConfigDetails): object {
-    const jsonObj = { ...obj, ...{} };
+    const jsonObj = {
+      ...obj,
+      ...{
+        "loadBalancerSubnetSets": obj.loadBalancerSubnetSets
+          ? obj.loadBalancerSubnetSets.map(item => {
+              return model.LoadBalancerSubnetSetDetails.getDeserializedJsonObj(item);
+            })
+          : undefined
+      }
+    };
 
     return jsonObj;
   }

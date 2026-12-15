@@ -35,9 +35,22 @@ export interface ScheduleSummary {
    */
   "timeNextRun"?: Date;
   /**
+   * The scheduled report type.
+   */
+  "reportType"?: string;
+  /**
+   * The date and time after which no new scheduled runs are created.
+   */
+  "timeScheduleEnded"?: Date;
+  /**
+   * The scheduled report output file format.
+   */
+  "outputFileFormat"?: string;
+  "outputOptions"?: model.OutputOptions;
+  /**
    * Specifies the frequency according to when the schedule will be run,
    * in the x-obmcs-recurring-time format described in [RFC 5545 section 3.3.10](https://datatracker.ietf.org/doc/html/rfc5545#section-3.3.10).
-   * Supported values are : ONE_TIME, DAILY, WEEKLY and MONTHLY.
+   * Supported values are: ONETIME, DAILY, WEEKLY, MONTHLY for COST_ANALYSIS report type. ONETIME and EVERY_INVOICE for INVOICE_RECONCILIATION report type.
    *
    */
   "scheduleRecurrences": string;
@@ -69,12 +82,26 @@ export interface ScheduleSummary {
 
 export namespace ScheduleSummary {
   export function getJsonObj(obj: ScheduleSummary): object {
-    const jsonObj = { ...obj, ...{} };
+    const jsonObj = {
+      ...obj,
+      ...{
+        "outputOptions": obj.outputOptions
+          ? model.OutputOptions.getJsonObj(obj.outputOptions)
+          : undefined
+      }
+    };
 
     return jsonObj;
   }
   export function getDeserializedJsonObj(obj: ScheduleSummary): object {
-    const jsonObj = { ...obj, ...{} };
+    const jsonObj = {
+      ...obj,
+      ...{
+        "outputOptions": obj.outputOptions
+          ? model.OutputOptions.getDeserializedJsonObj(obj.outputOptions)
+          : undefined
+      }
+    };
 
     return jsonObj;
   }

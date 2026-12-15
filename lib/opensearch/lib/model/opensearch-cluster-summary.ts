@@ -96,6 +96,7 @@ Example: {@code {\"Oracle-ZPR\": {\"MaxEgressCount\": {\"value\": \"42\", \"mode
   "outboundClusterConfig"?: model.OutboundClusterConfig;
   "loadBalancerConfig"?: model.LoadBalancerConfig;
   "remoteReindexTrustConfig"?: model.RemoteReindexTrustConfig;
+  "loggingConfig"?: model.LoggingConfig;
 }
 
 export namespace OpensearchClusterSummary {
@@ -114,6 +115,9 @@ export namespace OpensearchClusterSummary {
           : undefined,
         "remoteReindexTrustConfig": obj.remoteReindexTrustConfig
           ? model.RemoteReindexTrustConfig.getJsonObj(obj.remoteReindexTrustConfig)
+          : undefined,
+        "loggingConfig": obj.loggingConfig
+          ? model.LoggingConfig.getJsonObj(obj.loggingConfig)
           : undefined
       }
     };
@@ -135,6 +139,9 @@ export namespace OpensearchClusterSummary {
           : undefined,
         "remoteReindexTrustConfig": obj.remoteReindexTrustConfig
           ? model.RemoteReindexTrustConfig.getDeserializedJsonObj(obj.remoteReindexTrustConfig)
+          : undefined,
+        "loggingConfig": obj.loggingConfig
+          ? model.LoggingConfig.getDeserializedJsonObj(obj.loggingConfig)
           : undefined
       }
     };

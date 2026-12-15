@@ -24,6 +24,24 @@ export class DemandSignalWaiter {
   ) {}
 
   /**
+   * Waits forOccmCapacityMoveRequest till it reaches any of the provided states
+   *
+   * @param request the request to send
+   * @param targetStates the desired states to wait for. The waiter will return once the resource reaches any of the provided states
+   * @return response returns GetOccmCapacityMoveRequestResponse
+   */
+  public async forOccmCapacityMoveRequest(
+    request: serviceRequests.GetOccmCapacityMoveRequestRequest,
+    ...targetStates: models.OccmCapacityMoveRequest.LifecycleState[]
+  ): Promise<serviceResponses.GetOccmCapacityMoveRequestResponse> {
+    return genericWaiter(
+      this.config,
+      () => this.client.getOccmCapacityMoveRequest(request),
+      response => targetStates.includes(response.occmCapacityMoveRequest.lifecycleState!)
+    );
+  }
+
+  /**
    * Waits forOccmDemandSignal till it reaches any of the provided states
    *
    * @param request the request to send
@@ -58,6 +76,25 @@ export class DemandSignalWaiter {
       () => this.client.getOccmDemandSignalItem(request),
       response => targetStates.includes(response.occmDemandSignalItem.lifecycleState!),
       targetStates.includes(models.OccmDemandSignalItem.LifecycleState.Deleted)
+    );
+  }
+
+  /**
+   * Waits forOccmDemandSignalNotificationConf till it reaches any of the provided states
+   *
+   * @param request the request to send
+   * @param targetStates the desired states to wait for. The waiter will return once the resource reaches any of the provided states
+   * @return response returns GetOccmDemandSignalNotificationConfResponse | null (null in case of 404 response)
+   */
+  public async forOccmDemandSignalNotificationConf(
+    request: serviceRequests.GetOccmDemandSignalNotificationConfRequest,
+    ...targetStates: models.OccmDemandSignalNotificationConf.LifecycleState[]
+  ): Promise<serviceResponses.GetOccmDemandSignalNotificationConfResponse | null> {
+    return genericTerminalConditionWaiter(
+      this.config,
+      () => this.client.getOccmDemandSignalNotificationConf(request),
+      response => targetStates.includes(response.occmDemandSignalNotificationConf.lifecycleState!),
+      targetStates.includes(models.OccmDemandSignalNotificationConf.LifecycleState.Deleted)
     );
   }
 }

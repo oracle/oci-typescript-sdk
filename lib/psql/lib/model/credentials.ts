@@ -30,6 +30,21 @@ export interface Credentials {
 }
 
 export namespace Credentials {
+  export function redactForLog(obj: Credentials): object {
+    if (!obj) {
+      return {};
+    }
+    const redactedObj: { [key: string]: any } = { ...obj };
+
+    if (Object.prototype.hasOwnProperty.call(obj, "passwordDetails")) {
+      const value = obj.passwordDetails;
+      redactedObj["passwordDetails"] =
+        value == null ? value : model.PasswordDetails.redactForLog(value);
+    }
+
+    return redactedObj;
+  }
+
   export function getJsonObj(obj: Credentials): object {
     const jsonObj = {
       ...obj,

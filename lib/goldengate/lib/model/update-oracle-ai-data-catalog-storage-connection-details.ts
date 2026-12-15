@@ -36,6 +36,24 @@ export interface UpdateOracleAiDataCatalogStorageConnectionDetails
 }
 
 export namespace UpdateOracleAiDataCatalogStorageConnectionDetails {
+  export function redactForLog(obj: UpdateOracleAiDataCatalogStorageConnectionDetails): object {
+    if (!obj || obj.connectionType !== "ORACLE_AI_DATA_CATALOG_STORAGE") {
+      return model.UpdateConnectionDetails.redactForLog(obj);
+    }
+    if (!obj) {
+      return {};
+    }
+    const redactedObj: { [key: string]: any } = { ...obj };
+
+    if (Object.prototype.hasOwnProperty.call(obj, "warehouseStorage")) {
+      const value = obj.warehouseStorage;
+      redactedObj["warehouseStorage"] =
+        value == null ? value : model.UpdateWarehouseStorageDetails.redactForLog(value);
+    }
+
+    return redactedObj;
+  }
+
   export function getJsonObj(
     obj: UpdateOracleAiDataCatalogStorageConnectionDetails,
     isParentJsonObj?: boolean

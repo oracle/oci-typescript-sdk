@@ -55,7 +55,10 @@ export interface BulkCreateOccmDemandSignalItem {
    */
   "timeNeededBefore": Date;
   /**
-   * A map of various properties associated with the OCI resource.
+   * A map of properties associated with the OCI resource. Every item must include non-empty
+   * \"pool\" and \"contractSigned\" values. Compute and GPU catalog resources whose names start
+   * with \"VM.\" must also include \"ocpu\" and \"memory\" as finite numeric strings greater
+   * than zero. These requirements apply to initial demand signals and subsequent versions.
    *
    */
   "resourceProperties": { [key: string]: string };

@@ -92,6 +92,19 @@ export interface CreateProtectedDatabaseDetails {
 }
 
 export namespace CreateProtectedDatabaseDetails {
+  export function redactForLog(obj: CreateProtectedDatabaseDetails): object {
+    if (!obj) {
+      return {};
+    }
+    const redactedObj: { [key: string]: any } = { ...obj };
+
+    if (Object.prototype.hasOwnProperty.call(obj, "password")) {
+      redactedObj["password"] = "<redacted>";
+    }
+
+    return redactedObj;
+  }
+
   export function getJsonObj(obj: CreateProtectedDatabaseDetails): object {
     const jsonObj = {
       ...obj,

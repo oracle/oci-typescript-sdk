@@ -43,6 +43,10 @@ export interface ListJavaMigrationAnalysisResultsRequest extends common.BaseRequ
    */
   "timeEnd"?: Date;
   /**
+   * The [OCID](https://docs.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the work request.
+   */
+  "workRequestId"?: string;
+  /**
    * The maximum number of items to return.
    */
   "limit"?: number;

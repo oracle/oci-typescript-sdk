@@ -268,7 +268,8 @@ export class GenerativeAiInferenceClient {
     let headerParams = {
       "Content-Type": common.Constants.APPLICATION_JSON,
       "opc-retry-token": applyGuardrailsRequest.opcRetryToken,
-      "opc-request-id": applyGuardrailsRequest.opcRequestId
+      "opc-request-id": applyGuardrailsRequest.opcRequestId,
+      "opc-genai-preferred-routing-regions": applyGuardrailsRequest.opcGenaiPreferredRoutingRegions
     };
 
     let endpoint = common.EndpointBuilder.updateEndpointTemplateForOptions(
@@ -357,7 +358,8 @@ export class GenerativeAiInferenceClient {
       "Content-Type": common.Constants.APPLICATION_JSON,
       "opc-retry-token": chatRequest.opcRetryToken,
       "opc-request-id": chatRequest.opcRequestId,
-      "opc-guardrail-metadata": chatRequest.opcGuardrailMetadata
+      "opc-guardrail-metadata": chatRequest.opcGuardrailMetadata,
+      "opc-genai-preferred-routing-regions": chatRequest.opcGenaiPreferredRoutingRegions
     };
 
     let endpoint = common.EndpointBuilder.updateEndpointTemplateForOptions(
@@ -464,7 +466,8 @@ An embedding is numeric representation of a piece of text. This text can be a ph
     let headerParams = {
       "Content-Type": common.Constants.APPLICATION_JSON,
       "opc-retry-token": embedTextRequest.opcRetryToken,
-      "opc-request-id": embedTextRequest.opcRequestId
+      "opc-request-id": embedTextRequest.opcRequestId,
+      "opc-genai-preferred-routing-regions": embedTextRequest.opcGenaiPreferredRoutingRegions
     };
 
     let endpoint = common.EndpointBuilder.updateEndpointTemplateForOptions(
@@ -763,7 +766,8 @@ Rerank assigns an index and a relevance score to each document, indicating which
     let headerParams = {
       "Content-Type": common.Constants.APPLICATION_JSON,
       "opc-retry-token": rerankTextRequest.opcRetryToken,
-      "opc-request-id": rerankTextRequest.opcRequestId
+      "opc-request-id": rerankTextRequest.opcRequestId,
+      "opc-genai-preferred-routing-regions": rerankTextRequest.opcGenaiPreferredRoutingRegions
     };
 
     let endpoint = common.EndpointBuilder.updateEndpointTemplateForOptions(

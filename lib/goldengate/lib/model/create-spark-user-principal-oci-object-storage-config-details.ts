@@ -101,6 +101,26 @@ export interface CreateSparkUserPrincipalOciObjectStorageConfigDetails
 }
 
 export namespace CreateSparkUserPrincipalOciObjectStorageConfigDetails {
+  export function redactForLog(obj: CreateSparkUserPrincipalOciObjectStorageConfigDetails): object {
+    if (!obj || obj.authenticationType !== "USER_PRINCIPAL") {
+      return model.CreateSparkOciObjectStorageConfigDetails.redactForLog(obj);
+    }
+    if (!obj) {
+      return {};
+    }
+    const redactedObj: { [key: string]: any } = { ...obj };
+
+    if (Object.prototype.hasOwnProperty.call(obj, "privateKeyFile")) {
+      redactedObj["privateKeyFile"] = "<redacted>";
+    }
+
+    if (Object.prototype.hasOwnProperty.call(obj, "privateKeyPassphrase")) {
+      redactedObj["privateKeyPassphrase"] = "<redacted>";
+    }
+
+    return redactedObj;
+  }
+
   export function getJsonObj(
     obj: CreateSparkUserPrincipalOciObjectStorageConfigDetails,
     isParentJsonObj?: boolean

@@ -28,6 +28,24 @@ export interface CreateCloneDatabaseFromDatabase extends model.CreateDatabaseBas
 }
 
 export namespace CreateCloneDatabaseFromDatabase {
+  export function redactForLog(obj: CreateCloneDatabaseFromDatabase): object {
+    if (!obj || obj.source !== "DB_CLONE") {
+      return model.CreateDatabaseBase.redactForLog(obj);
+    }
+    if (!obj) {
+      return {};
+    }
+    const redactedObj: { [key: string]: any } = { ...obj };
+
+    if (Object.prototype.hasOwnProperty.call(obj, "database")) {
+      const value = obj.database;
+      redactedObj["database"] =
+        value == null ? value : model.CloneDatabaseDetails.redactForLog(value);
+    }
+
+    return redactedObj;
+  }
+
   export function getJsonObj(
     obj: CreateCloneDatabaseFromDatabase,
     isParentJsonObj?: boolean

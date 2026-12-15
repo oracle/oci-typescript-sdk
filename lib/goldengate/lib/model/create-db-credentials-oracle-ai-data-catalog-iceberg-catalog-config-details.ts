@@ -61,6 +61,24 @@ export interface CreateDbCredentialsOracleAiDataCatalogIcebergCatalogConfigDetai
 }
 
 export namespace CreateDbCredentialsOracleAiDataCatalogIcebergCatalogConfigDetails {
+  export function redactForLog(
+    obj: CreateDbCredentialsOracleAiDataCatalogIcebergCatalogConfigDetails
+  ): object {
+    if (!obj || obj.catalogConfigType !== "DB_CREDENTIALS") {
+      return model.CreateOracleAiDataCatalogIcebergCatalogConfigDetails.redactForLog(obj);
+    }
+    if (!obj) {
+      return {};
+    }
+    const redactedObj: { [key: string]: any } = { ...obj };
+
+    if (Object.prototype.hasOwnProperty.call(obj, "password")) {
+      redactedObj["password"] = "<redacted>";
+    }
+
+    return redactedObj;
+  }
+
   export function getJsonObj(
     obj: CreateDbCredentialsOracleAiDataCatalogIcebergCatalogConfigDetails,
     isParentJsonObj?: boolean

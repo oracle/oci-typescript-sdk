@@ -23,6 +23,22 @@ export interface SecurityUserPasswordDetails {
 }
 
 export namespace SecurityUserPasswordDetails {
+  export function redactForLog(obj: SecurityUserPasswordDetails): object {
+    if (obj && Object.prototype.hasOwnProperty.call(obj, "sourceType")) {
+      switch (obj.sourceType) {
+        case "PLAIN_PASSWORD":
+          return model.PlainPasswordSecurityUserPasswordDetails.redactForLog(
+            obj as model.PlainPasswordSecurityUserPasswordDetails
+          );
+      }
+    }
+    if (!obj) {
+      return {};
+    }
+    const redactedObj: { [key: string]: any } = { ...obj };
+    return redactedObj;
+  }
+
   export function getJsonObj(obj: SecurityUserPasswordDetails): object {
     const jsonObj = { ...obj, ...{} };
 

@@ -66,6 +66,26 @@ export interface UpdateZfsIcebergStorageDetails extends model.UpdateIcebergStora
 }
 
 export namespace UpdateZfsIcebergStorageDetails {
+  export function redactForLog(obj: UpdateZfsIcebergStorageDetails): object {
+    if (!obj || obj.storageType !== "ZFS") {
+      return model.UpdateIcebergStorageDetails.redactForLog(obj);
+    }
+    if (!obj) {
+      return {};
+    }
+    const redactedObj: { [key: string]: any } = { ...obj };
+
+    if (Object.prototype.hasOwnProperty.call(obj, "secretAccessKey")) {
+      redactedObj["secretAccessKey"] = "<redacted>";
+    }
+
+    if (Object.prototype.hasOwnProperty.call(obj, "properties")) {
+      redactedObj["properties"] = "<redacted>";
+    }
+
+    return redactedObj;
+  }
+
   export function getJsonObj(
     obj: UpdateZfsIcebergStorageDetails,
     isParentJsonObj?: boolean

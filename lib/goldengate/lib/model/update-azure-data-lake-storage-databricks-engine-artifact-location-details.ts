@@ -57,6 +57,24 @@ export interface UpdateAzureDataLakeStorageDatabricksEngineArtifactLocationDetai
 }
 
 export namespace UpdateAzureDataLakeStorageDatabricksEngineArtifactLocationDetails {
+  export function redactForLog(
+    obj: UpdateAzureDataLakeStorageDatabricksEngineArtifactLocationDetails
+  ): object {
+    if (!obj || obj.locationType !== "AZURE_DATE_LAKE_STORAGE") {
+      return model.UpdateDatabricksEngineArtifactLocationDetails.redactForLog(obj);
+    }
+    if (!obj) {
+      return {};
+    }
+    const redactedObj: { [key: string]: any } = { ...obj };
+
+    if (Object.prototype.hasOwnProperty.call(obj, "accountKey")) {
+      redactedObj["accountKey"] = "<redacted>";
+    }
+
+    return redactedObj;
+  }
+
   export function getJsonObj(
     obj: UpdateAzureDataLakeStorageDatabricksEngineArtifactLocationDetails,
     isParentJsonObj?: boolean

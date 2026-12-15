@@ -1,6 +1,6 @@
 /**
  * OCI Cache API
- * Use the OCI Cache API to create and manage clusters. A cluster is a memory-based storage solution. For more information, see [OCI Cache](https://docs.oracle.com/iaas/Content/ocicache/home.htm).
+ * Use the OCI Cache API to create and manage clusters. A cluster is a memory-based storage solution. For more information, see [OCI Cache](https://docs.oracle.com/iaas/Content/ocicache/home.htm). The OCI Cache API provides both IPv4-only and dual-stack (IPv4 and IPv6) endpoints. By default, OCI-published SDKs and the CLIs use IPv4-only endpoints. Use a dual-stack endpoint to connect over IPv4 or IPv6 while remaining compatible with IPv4-only endpoints. Dual-stack endpoints use the following format: {@code https://{service}.{region}.ds.oci.{secondLevelDomain}}.
  * OpenAPI spec version: 20220315
  *
  *
@@ -55,6 +55,10 @@ export interface RedisCluster {
    */
   "primaryEndpointIpAddress": string;
   /**
+   * The private IPv6 address of the API endpoint for the cluster's primary node.
+   */
+  "primaryEndpointIpv6Address"?: string;
+  /**
    * The fully qualified domain name (FQDN) of the API endpoint for the cluster's replica nodes.
    */
   "replicasFqdn": string;
@@ -63,6 +67,10 @@ export interface RedisCluster {
    */
   "replicasEndpointIpAddress": string;
   /**
+   * The private IPv6 address of the API endpoint for the cluster's replica nodes.
+   */
+  "replicasEndpointIpv6Address"?: string;
+  /**
    * The fully qualified domain name (FQDN) of the API endpoint for sharded cluster discovery.
    */
   "discoveryFqdn"?: string;
@@ -70,6 +78,10 @@ export interface RedisCluster {
    * The private IP address of the API endpoint for sharded cluster discovery.
    */
   "discoveryEndpointIpAddress"?: string;
+  /**
+   * The private IPv6 address of the API endpoint for sharded cluster discovery.
+   */
+  "discoveryEndpointIpv6Address"?: string;
   /**
    * The OCI Cache engine version that the cluster is running.
    */

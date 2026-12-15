@@ -102,16 +102,31 @@ export interface UpdateClusterSpecsDetails {
    * Updated Private endpoint of cluster.
    */
   "clusterPrivateEndpoint"?: string;
+  "customerLoggingDetails"?: model.CustomerLoggingDetails;
 }
 
 export namespace UpdateClusterSpecsDetails {
   export function getJsonObj(obj: UpdateClusterSpecsDetails): object {
-    const jsonObj = { ...obj, ...{} };
+    const jsonObj = {
+      ...obj,
+      ...{
+        "customerLoggingDetails": obj.customerLoggingDetails
+          ? model.CustomerLoggingDetails.getJsonObj(obj.customerLoggingDetails)
+          : undefined
+      }
+    };
 
     return jsonObj;
   }
   export function getDeserializedJsonObj(obj: UpdateClusterSpecsDetails): object {
-    const jsonObj = { ...obj, ...{} };
+    const jsonObj = {
+      ...obj,
+      ...{
+        "customerLoggingDetails": obj.customerLoggingDetails
+          ? model.CustomerLoggingDetails.getDeserializedJsonObj(obj.customerLoggingDetails)
+          : undefined
+      }
+    };
 
     return jsonObj;
   }

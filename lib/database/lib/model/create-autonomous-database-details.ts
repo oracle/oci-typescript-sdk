@@ -26,6 +26,24 @@ export interface CreateAutonomousDatabaseDetails extends model.CreateAutonomousD
 }
 
 export namespace CreateAutonomousDatabaseDetails {
+  export function redactForLog(obj: CreateAutonomousDatabaseDetails): object {
+    if (!obj || obj.source !== "NONE") {
+      return model.CreateAutonomousDatabaseBase.redactForLog(obj);
+    }
+    if (!obj) {
+      return {};
+    }
+    const redactedObj: { [key: string]: any } = { ...obj };
+
+    if (Object.prototype.hasOwnProperty.call(obj, "vectorUserConfig")) {
+      const value = obj.vectorUserConfig;
+      redactedObj["vectorUserConfig"] =
+        value == null ? value : model.VectorUserConfig.redactForLog(value);
+    }
+
+    return redactedObj;
+  }
+
   export function getJsonObj(
     obj: CreateAutonomousDatabaseDetails,
     isParentJsonObj?: boolean

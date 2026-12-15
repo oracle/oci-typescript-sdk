@@ -214,6 +214,7 @@ export interface CreateOpensearchClusterDetails {
   "loadBalancerConfig"?: model.LoadBalancerConfig;
   "certificateConfig"?: model.CertificateConfig;
   "remoteReindexTrustConfig"?: model.RemoteReindexTrustConfig;
+  "loggingConfig"?: model.LoggingConfig;
   /**
    * Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only.
    * Example: {@code {\"bar-key\": \"value\"}}
@@ -243,6 +244,21 @@ Example: {@code {\"Oracle-ZPR\": {\"MaxEgressCount\": {\"value\": \"42\", \"mode
 }
 
 export namespace CreateOpensearchClusterDetails {
+  export function redactForLog(obj: CreateOpensearchClusterDetails): object {
+    if (!obj) {
+      return {};
+    }
+    const redactedObj: { [key: string]: any } = { ...obj };
+
+    if (Object.prototype.hasOwnProperty.call(obj, "securityMasterUserAuthDetails")) {
+      const value = obj.securityMasterUserAuthDetails;
+      redactedObj["securityMasterUserAuthDetails"] =
+        value == null ? value : model.SecurityUserAuthenticationDetails.redactForLog(value);
+    }
+
+    return redactedObj;
+  }
+
   export function getJsonObj(obj: CreateOpensearchClusterDetails): object {
     const jsonObj = {
       ...obj,
@@ -271,6 +287,9 @@ export namespace CreateOpensearchClusterDetails {
           : undefined,
         "remoteReindexTrustConfig": obj.remoteReindexTrustConfig
           ? model.RemoteReindexTrustConfig.getJsonObj(obj.remoteReindexTrustConfig)
+          : undefined,
+        "loggingConfig": obj.loggingConfig
+          ? model.LoggingConfig.getJsonObj(obj.loggingConfig)
           : undefined
       }
     };
@@ -307,6 +326,9 @@ export namespace CreateOpensearchClusterDetails {
           : undefined,
         "remoteReindexTrustConfig": obj.remoteReindexTrustConfig
           ? model.RemoteReindexTrustConfig.getDeserializedJsonObj(obj.remoteReindexTrustConfig)
+          : undefined,
+        "loggingConfig": obj.loggingConfig
+          ? model.LoggingConfig.getDeserializedJsonObj(obj.loggingConfig)
           : undefined
       }
     };

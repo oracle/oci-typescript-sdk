@@ -27,6 +27,24 @@ export interface CreateDatabaseFromSnapshot extends model.CreateDatabaseBase {
 }
 
 export namespace CreateDatabaseFromSnapshot {
+  export function redactForLog(obj: CreateDatabaseFromSnapshot): object {
+    if (!obj || obj.source !== "DB_SNAPSHOT") {
+      return model.CreateDatabaseBase.redactForLog(obj);
+    }
+    if (!obj) {
+      return {};
+    }
+    const redactedObj: { [key: string]: any } = { ...obj };
+
+    if (Object.prototype.hasOwnProperty.call(obj, "database")) {
+      const value = obj.database;
+      redactedObj["database"] =
+        value == null ? value : model.CreateDatabaseFromSnapshotDetails.redactForLog(value);
+    }
+
+    return redactedObj;
+  }
+
   export function getJsonObj(obj: CreateDatabaseFromSnapshot, isParentJsonObj?: boolean): object {
     const jsonObj = {
       ...(isParentJsonObj

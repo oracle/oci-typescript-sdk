@@ -29,6 +29,25 @@ export interface UpdateOracleAiDataCatalogIcebergCatalogDetails
 }
 
 export namespace UpdateOracleAiDataCatalogIcebergCatalogDetails {
+  export function redactForLog(obj: UpdateOracleAiDataCatalogIcebergCatalogDetails): object {
+    if (!obj || obj.catalogType !== "OADC") {
+      return model.UpdateIcebergCatalogDetails.redactForLog(obj);
+    }
+    if (!obj) {
+      return {};
+    }
+    const redactedObj: { [key: string]: any } = { ...obj };
+    if (Object.prototype.hasOwnProperty.call(obj, "catalogConfig")) {
+      const value = obj.catalogConfig;
+      redactedObj["catalogConfig"] =
+        value == null
+          ? value
+          : model.UpdateOracleAiDataCatalogIcebergCatalogConfigDetails.redactForLog(value);
+    }
+
+    return redactedObj;
+  }
+
   export function getJsonObj(
     obj: UpdateOracleAiDataCatalogIcebergCatalogDetails,
     isParentJsonObj?: boolean
