@@ -28,6 +28,8 @@ export interface DeleteMessagesRequest extends common.BaseRequest {
   "deleteMessagesDetails": model.DeleteMessagesDetails;
   /**
    * Optional parameter to specify a consumer group.
+   * FIFO queues do not support consumer groups. Supplying this parameter for a FIFO queue is invalid.
+   *
    */
   "consumerGroupId"?: string;
   /**

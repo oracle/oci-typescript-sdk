@@ -31,9 +31,17 @@ export interface DeployArtifactsDetails {
    */
   "subnetId"?: string;
   /**
+   * Object Storage bucket instance id for archiving artifacts required for AIDP.
+   */
+  "archiveBucketInstanceId"?: string;
+  /**
    * ADB artifact details if adb is included in the services.
    */
   "adb"?: Array<model.AdbArtifactsDetail>;
+  /**
+   * PostgreSQL artifact details if postgresql is included in the services.
+   */
+  "postgresql"?: Array<model.PostgresqlArtifactsDetail>;
   /**
    * GGCS artifact details if ggcs is included in the services.
    */
@@ -50,6 +58,22 @@ export interface DeployArtifactsDetails {
    * Oke artifact details if oke is included in the services.
    */
   "oke"?: Array<model.OkeArtifactsDetail>;
+  /**
+   * Managed Kafka artifact details if managed kafka is included in the services.
+   */
+  "managedkafka"?: Array<model.ManagedKafkaArtifactsDetail>;
+  /**
+   * DataIntegration artifact details if DataIntegration is included in the services.
+   */
+  "dataintegration"?: Array<model.DataIntegrationArtifactsDetail>;
+  /**
+   * Enterprise AI artifact details if enterpriseai is included in the services.
+   */
+  "enterpriseai"?: Array<model.EnterpriseAiArtifactsDetail>;
+  /**
+   * AIDP artifact details if aidataplatform is included in the services.
+   */
+  "aidataplatform"?: Array<model.AidpArtifactsDetail>;
 }
 
 export namespace DeployArtifactsDetails {
@@ -69,7 +93,13 @@ export namespace DeployArtifactsDetails {
     Dataflow = "DATAFLOW",
     Aidataplatform = "AIDATAPLATFORM",
     Omk = "OMK",
-    Oke = "OKE"
+    Oke = "OKE",
+    Managedkafka = "MANAGEDKAFKA",
+    Cache = "CACHE",
+    Dataintegration = "DATAINTEGRATION",
+    Enterpriseai = "ENTERPRISEAI",
+    Opensearch = "OPENSEARCH",
+    Postgresql = "POSTGRESQL"
   }
 
   export function getJsonObj(obj: DeployArtifactsDetails): object {
@@ -79,6 +109,11 @@ export namespace DeployArtifactsDetails {
         "adb": obj.adb
           ? obj.adb.map(item => {
               return model.AdbArtifactsDetail.getJsonObj(item);
+            })
+          : undefined,
+        "postgresql": obj.postgresql
+          ? obj.postgresql.map(item => {
+              return model.PostgresqlArtifactsDetail.getJsonObj(item);
             })
           : undefined,
         "ggcs": obj.ggcs
@@ -100,6 +135,26 @@ export namespace DeployArtifactsDetails {
           ? obj.oke.map(item => {
               return model.OkeArtifactsDetail.getJsonObj(item);
             })
+          : undefined,
+        "managedkafka": obj.managedkafka
+          ? obj.managedkafka.map(item => {
+              return model.ManagedKafkaArtifactsDetail.getJsonObj(item);
+            })
+          : undefined,
+        "dataintegration": obj.dataintegration
+          ? obj.dataintegration.map(item => {
+              return model.DataIntegrationArtifactsDetail.getJsonObj(item);
+            })
+          : undefined,
+        "enterpriseai": obj.enterpriseai
+          ? obj.enterpriseai.map(item => {
+              return model.EnterpriseAiArtifactsDetail.getJsonObj(item);
+            })
+          : undefined,
+        "aidataplatform": obj.aidataplatform
+          ? obj.aidataplatform.map(item => {
+              return model.AidpArtifactsDetail.getJsonObj(item);
+            })
           : undefined
       }
     };
@@ -113,6 +168,11 @@ export namespace DeployArtifactsDetails {
         "adb": obj.adb
           ? obj.adb.map(item => {
               return model.AdbArtifactsDetail.getDeserializedJsonObj(item);
+            })
+          : undefined,
+        "postgresql": obj.postgresql
+          ? obj.postgresql.map(item => {
+              return model.PostgresqlArtifactsDetail.getDeserializedJsonObj(item);
             })
           : undefined,
         "ggcs": obj.ggcs
@@ -133,6 +193,26 @@ export namespace DeployArtifactsDetails {
         "oke": obj.oke
           ? obj.oke.map(item => {
               return model.OkeArtifactsDetail.getDeserializedJsonObj(item);
+            })
+          : undefined,
+        "managedkafka": obj.managedkafka
+          ? obj.managedkafka.map(item => {
+              return model.ManagedKafkaArtifactsDetail.getDeserializedJsonObj(item);
+            })
+          : undefined,
+        "dataintegration": obj.dataintegration
+          ? obj.dataintegration.map(item => {
+              return model.DataIntegrationArtifactsDetail.getDeserializedJsonObj(item);
+            })
+          : undefined,
+        "enterpriseai": obj.enterpriseai
+          ? obj.enterpriseai.map(item => {
+              return model.EnterpriseAiArtifactsDetail.getDeserializedJsonObj(item);
+            })
+          : undefined,
+        "aidataplatform": obj.aidataplatform
+          ? obj.aidataplatform.map(item => {
+              return model.AidpArtifactsDetail.getDeserializedJsonObj(item);
             })
           : undefined
       }

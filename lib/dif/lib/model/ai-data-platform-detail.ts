@@ -26,16 +26,31 @@ export interface AiDataPlatformDetail {
    * A default workspace will be created with this name.
    */
   "defaultWorkspaceName": string;
+  "alhConfiguration"?: model.AidpAlhConfigurationDetails;
 }
 
 export namespace AiDataPlatformDetail {
   export function getJsonObj(obj: AiDataPlatformDetail): object {
-    const jsonObj = { ...obj, ...{} };
+    const jsonObj = {
+      ...obj,
+      ...{
+        "alhConfiguration": obj.alhConfiguration
+          ? model.AidpAlhConfigurationDetails.getJsonObj(obj.alhConfiguration)
+          : undefined
+      }
+    };
 
     return jsonObj;
   }
   export function getDeserializedJsonObj(obj: AiDataPlatformDetail): object {
-    const jsonObj = { ...obj, ...{} };
+    const jsonObj = {
+      ...obj,
+      ...{
+        "alhConfiguration": obj.alhConfiguration
+          ? model.AidpAlhConfigurationDetails.getDeserializedJsonObj(obj.alhConfiguration)
+          : undefined
+      }
+    };
 
     return jsonObj;
   }

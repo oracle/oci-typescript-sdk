@@ -2918,6 +2918,7 @@ export class EmailClient {
 
     const queryParams = {
       "compartmentId": listSendersRequest.compartmentId,
+      "emailDomainId": listSendersRequest.emailDomainId,
       "lifecycleState": listSendersRequest.lifecycleState,
       "domain": listSendersRequest.domain,
       "emailAddress": listSendersRequest.emailAddress,

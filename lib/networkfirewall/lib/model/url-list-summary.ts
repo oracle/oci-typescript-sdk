@@ -19,15 +19,21 @@ import common = require("oci-common");
  */
 export interface UrlListSummary {
   /**
-   * Name of URL List
+   * Identifies a customer-managed URL list (CUSTOM) or a read-only predefined URL category (PREDEFINED).
+   */
+  "type"?: model.UrlListType;
+  /**
+   * Name of the custom URL list (2 to 28 characters) or, only when urlListType is PREDEFINED, the predefined category (2 to 128 characters).
    */
   "name": string;
   /**
-   * Total count of URLs in the URL List Note: Numbers greater than Number.MAX_SAFE_INTEGER will result in rounding issues.
+   * Total count of URLs in the custom URL list. Always returned for CUSTOM, including when urlListType is omitted.
+   * Omitted only for PREDEFINED catalog entries, whose URL pattern counts are not exposed.
+   *  Note: Numbers greater than Number.MAX_SAFE_INTEGER will result in rounding issues.
    */
-  "totalUrls": number;
+  "totalUrls"?: number;
   /**
-   * OCID of the Network Firewall Policy this mapped secret belongs to.
+   * OCID of the Network Firewall Policy used to list this entry.
    */
   "parentResourceId": string;
   /**

@@ -19,7 +19,7 @@ import common = require("oci-common");
  */
 export interface GgcsArtifactsDetail {
   /**
-   * Instance id of the exisitng GGCS instance.
+   * Instance id of the existing GGCS instance.
    */
   "instanceId": string;
   /**

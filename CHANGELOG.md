@@ -4,6 +4,20 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](http://keepachangelog.com/).
 
+## 2.150.1 - 2026-12-22
+### Added 
+- Support for calling Oracle Cloud Infrastructure services in the `af-nairobi-1` region 
+- Support for creating, listing, and updating email senders by email domain ID in the Email Delivery service 
+- Support for configuring custom ingress, including port mappings and SSH users, for notebook sessions in the Data Science service 
+- Support for creating and updating first-in, first-out (FIFO) queues and configuring message deduplication in the Queue service 
+- Support for Valkey 9.2 in OCI Cache clusters and configuration sets 
+- Support for Enterprise Performance Management (`EPM`) and AppMan-managed Enterprise Performance Management (`EPM_APPMAN`) service attachments in the Fusion Applications service 
+- Support for viewing RDMA fabric type, IPv6 enablement, and plane count for HPC islands in the Compute service 
+- Support for OCI Cache, OCI Database with PostgreSQL, OCI Search with OpenSearch, OCI Streaming with Apache Kafka, OCI Data Integration, and Enterprise AI in the Data Intelligence Foundation service 
+- Support for updating Oracle Kubernetes Engine and Oracle Managed Kubernetes resources and deploying AI Data Platform artifacts in the Data Intelligence Foundation service 
+- Support for retrying stack operations in the Data Intelligence Foundation service 
+- Support for managing URL filtering profiles, configuring inspection profiles on security rules, and filtering URL lists by type in the Network Firewall service
+
 ## 2.150.0 - 2026-12-15
 ### Added 
 - Support for IPv6 connectivity through dual-stack endpoints in the OCI Cache service 

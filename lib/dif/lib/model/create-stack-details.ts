@@ -72,6 +72,30 @@ export interface CreateStackDetails {
    */
   "oke"?: Array<model.OkeDetail>;
   /**
+   * Managed Kafka cluster details if managedkafka is included in the services.
+   */
+  "managedkafka"?: Array<model.ManagedKafkaDetail>;
+  /**
+   * DataIntegration Details if DataIntegration is included in services.
+   */
+  "dataintegration"?: Array<model.DataIntegrationDetail>;
+  /**
+   * Enterprise AI details if enterpriseai is included in services.
+   */
+  "enterpriseai"?: Array<model.EnterpriseAiDetail>;
+  /**
+   * OpenSearch details if opensearch is included in services.
+   */
+  "opensearch"?: Array<model.OpenSearchDetail>;
+  /**
+   * PostgreSql DB System details if postgresql is included in the services.
+   */
+  "postgresql"?: Array<model.PostgreSqlDbSystemDetail>;
+  /**
+   * OCI Cache details if CACHE is included in services.
+   */
+  "cache"?: Array<model.CacheServiceDetail>;
+  /**
     * Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace.
 * For more information, see [Resource Tags](https://docs.oracle.com/iaas/Content/General/Concepts/resourcetags.htm).
 * <p>
@@ -106,7 +130,13 @@ export namespace CreateStackDetails {
     Dataflow = "DATAFLOW",
     Aidataplatform = "AIDATAPLATFORM",
     Omk = "OMK",
-    Oke = "OKE"
+    Oke = "OKE",
+    Managedkafka = "MANAGEDKAFKA",
+    Cache = "CACHE",
+    Dataintegration = "DATAINTEGRATION",
+    Enterpriseai = "ENTERPRISEAI",
+    Opensearch = "OPENSEARCH",
+    Postgresql = "POSTGRESQL"
   }
 
   export function getJsonObj(obj: CreateStackDetails): object {
@@ -151,6 +181,36 @@ export namespace CreateStackDetails {
         "oke": obj.oke
           ? obj.oke.map(item => {
               return model.OkeDetail.getJsonObj(item);
+            })
+          : undefined,
+        "managedkafka": obj.managedkafka
+          ? obj.managedkafka.map(item => {
+              return model.ManagedKafkaDetail.getJsonObj(item);
+            })
+          : undefined,
+        "dataintegration": obj.dataintegration
+          ? obj.dataintegration.map(item => {
+              return model.DataIntegrationDetail.getJsonObj(item);
+            })
+          : undefined,
+        "enterpriseai": obj.enterpriseai
+          ? obj.enterpriseai.map(item => {
+              return model.EnterpriseAiDetail.getJsonObj(item);
+            })
+          : undefined,
+        "opensearch": obj.opensearch
+          ? obj.opensearch.map(item => {
+              return model.OpenSearchDetail.getJsonObj(item);
+            })
+          : undefined,
+        "postgresql": obj.postgresql
+          ? obj.postgresql.map(item => {
+              return model.PostgreSqlDbSystemDetail.getJsonObj(item);
+            })
+          : undefined,
+        "cache": obj.cache
+          ? obj.cache.map(item => {
+              return model.CacheServiceDetail.getJsonObj(item);
             })
           : undefined
       }
@@ -200,6 +260,36 @@ export namespace CreateStackDetails {
         "oke": obj.oke
           ? obj.oke.map(item => {
               return model.OkeDetail.getDeserializedJsonObj(item);
+            })
+          : undefined,
+        "managedkafka": obj.managedkafka
+          ? obj.managedkafka.map(item => {
+              return model.ManagedKafkaDetail.getDeserializedJsonObj(item);
+            })
+          : undefined,
+        "dataintegration": obj.dataintegration
+          ? obj.dataintegration.map(item => {
+              return model.DataIntegrationDetail.getDeserializedJsonObj(item);
+            })
+          : undefined,
+        "enterpriseai": obj.enterpriseai
+          ? obj.enterpriseai.map(item => {
+              return model.EnterpriseAiDetail.getDeserializedJsonObj(item);
+            })
+          : undefined,
+        "opensearch": obj.opensearch
+          ? obj.opensearch.map(item => {
+              return model.OpenSearchDetail.getDeserializedJsonObj(item);
+            })
+          : undefined,
+        "postgresql": obj.postgresql
+          ? obj.postgresql.map(item => {
+              return model.PostgreSqlDbSystemDetail.getDeserializedJsonObj(item);
+            })
+          : undefined,
+        "cache": obj.cache
+          ? obj.cache.map(item => {
+              return model.CacheServiceDetail.getDeserializedJsonObj(item);
             })
           : undefined
       }

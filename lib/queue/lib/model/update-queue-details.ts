@@ -16,12 +16,19 @@ import common = require("oci-common");
 
 /**
  * The information to be updated.
+ * FIFO configuration is immutable after creation. Supplied fields must match the existing values; identical partial or complete values are accepted without changing the policy.
+ *
  */
 export interface UpdateQueueDetails {
   /**
    * The [OCID](https://docs.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the queue.
    */
   "displayName"?: string;
+  /**
+   * The queue type. Queue type is immutable after creation.
+   */
+  "queueType"?: model.QueueType;
+  "fifoConfig"?: model.FifoQueueConfig;
   /**
    * The default visibility timeout of the messages consumed from the queue, in seconds. Note: Numbers greater than Number.MAX_SAFE_INTEGER will result in rounding issues.
    */
@@ -46,7 +53,9 @@ export interface UpdateQueueDetails {
    */
   "customEncryptionKeyId"?: string;
   /**
-   * The list of capabilities enabled on the queue
+   * The list of capabilities enabled on the queue.
+   * FIFO queues do not support the CONSUMER_GROUPS capability.
+   *
    */
   "capabilities"?: Array<model.CapabilityDetails>;
   /**
@@ -68,6 +77,8 @@ export namespace UpdateQueueDetails {
     const jsonObj = {
       ...obj,
       ...{
+        "fifoConfig": obj.fifoConfig ? model.FifoQueueConfig.getJsonObj(obj.fifoConfig) : undefined,
+
         "capabilities": obj.capabilities
           ? obj.capabilities.map(item => {
               return model.CapabilityDetails.getJsonObj(item);
@@ -82,6 +93,10 @@ export namespace UpdateQueueDetails {
     const jsonObj = {
       ...obj,
       ...{
+        "fifoConfig": obj.fifoConfig
+          ? model.FifoQueueConfig.getDeserializedJsonObj(obj.fifoConfig)
+          : undefined,
+
         "capabilities": obj.capabilities
           ? obj.capabilities.map(item => {
               return model.CapabilityDetails.getDeserializedJsonObj(item);

@@ -64,6 +64,10 @@ export interface Stack {
    */
   "objectstorage"?: Array<model.ObjectStorageDetail>;
   /**
+   * DataIntegration Details if DataIntegration is included in services.
+   */
+  "dataintegration"?: Array<model.DataIntegrationDetail>;
+  /**
    * GenAI Details if genai is included in services.
    */
   "genai"?: Array<model.GenAiDetail>;
@@ -79,6 +83,26 @@ export interface Stack {
    * OKE Details if oke is included in services.
    */
   "oke"?: Array<model.OkeDetail>;
+  /**
+   * Managed Kafka cluster details if managedkafka is included in the services.
+   */
+  "managedkafka"?: Array<model.ManagedKafkaDetail>;
+  /**
+   * Enterprise AI application details if enterpriseai is included in services.
+   */
+  "enterpriseai"?: Array<model.EnterpriseAiDetail>;
+  /**
+   * OpenSearch cluster details if opensearch is included in services.
+   */
+  "opensearch"?: Array<model.OpenSearchDetail>;
+  /**
+   * PostgreSql DB System details if postgresql is included in the services.
+   */
+  "postgresql"?: Array<model.PostgreSqlDbSystemDetail>;
+  /**
+   * OCI Cache details if CACHE is included in services.
+   */
+  "cache"?: Array<model.CacheServiceDetail>;
   /**
    * Details of the service onboarded for the data intelligence stack.
    */
@@ -155,6 +179,12 @@ export namespace Stack {
     Aidataplatform = "AIDATAPLATFORM",
     Omk = "OMK",
     Oke = "OKE",
+    Managedkafka = "MANAGEDKAFKA",
+    Cache = "CACHE",
+    Dataintegration = "DATAINTEGRATION",
+    Enterpriseai = "ENTERPRISEAI",
+    Opensearch = "OPENSEARCH",
+    Postgresql = "POSTGRESQL",
     /**
      * This value is used if a service returns a value for this enum that is not recognized by this
      * version of the SDK.
@@ -201,6 +231,11 @@ export namespace Stack {
               return model.ObjectStorageDetail.getJsonObj(item);
             })
           : undefined,
+        "dataintegration": obj.dataintegration
+          ? obj.dataintegration.map(item => {
+              return model.DataIntegrationDetail.getJsonObj(item);
+            })
+          : undefined,
         "genai": obj.genai
           ? obj.genai.map(item => {
               return model.GenAiDetail.getJsonObj(item);
@@ -219,6 +254,31 @@ export namespace Stack {
         "oke": obj.oke
           ? obj.oke.map(item => {
               return model.OkeDetail.getJsonObj(item);
+            })
+          : undefined,
+        "managedkafka": obj.managedkafka
+          ? obj.managedkafka.map(item => {
+              return model.ManagedKafkaDetail.getJsonObj(item);
+            })
+          : undefined,
+        "enterpriseai": obj.enterpriseai
+          ? obj.enterpriseai.map(item => {
+              return model.EnterpriseAiDetail.getJsonObj(item);
+            })
+          : undefined,
+        "opensearch": obj.opensearch
+          ? obj.opensearch.map(item => {
+              return model.OpenSearchDetail.getJsonObj(item);
+            })
+          : undefined,
+        "postgresql": obj.postgresql
+          ? obj.postgresql.map(item => {
+              return model.PostgreSqlDbSystemDetail.getJsonObj(item);
+            })
+          : undefined,
+        "cache": obj.cache
+          ? obj.cache.map(item => {
+              return model.CacheServiceDetail.getJsonObj(item);
             })
           : undefined,
         "serviceDetails": obj.serviceDetails
@@ -255,6 +315,11 @@ export namespace Stack {
               return model.ObjectStorageDetail.getDeserializedJsonObj(item);
             })
           : undefined,
+        "dataintegration": obj.dataintegration
+          ? obj.dataintegration.map(item => {
+              return model.DataIntegrationDetail.getDeserializedJsonObj(item);
+            })
+          : undefined,
         "genai": obj.genai
           ? obj.genai.map(item => {
               return model.GenAiDetail.getDeserializedJsonObj(item);
@@ -273,6 +338,31 @@ export namespace Stack {
         "oke": obj.oke
           ? obj.oke.map(item => {
               return model.OkeDetail.getDeserializedJsonObj(item);
+            })
+          : undefined,
+        "managedkafka": obj.managedkafka
+          ? obj.managedkafka.map(item => {
+              return model.ManagedKafkaDetail.getDeserializedJsonObj(item);
+            })
+          : undefined,
+        "enterpriseai": obj.enterpriseai
+          ? obj.enterpriseai.map(item => {
+              return model.EnterpriseAiDetail.getDeserializedJsonObj(item);
+            })
+          : undefined,
+        "opensearch": obj.opensearch
+          ? obj.opensearch.map(item => {
+              return model.OpenSearchDetail.getDeserializedJsonObj(item);
+            })
+          : undefined,
+        "postgresql": obj.postgresql
+          ? obj.postgresql.map(item => {
+              return model.PostgreSqlDbSystemDetail.getDeserializedJsonObj(item);
+            })
+          : undefined,
+        "cache": obj.cache
+          ? obj.cache.map(item => {
+              return model.CacheServiceDetail.getDeserializedJsonObj(item);
             })
           : undefined,
         "serviceDetails": obj.serviceDetails
