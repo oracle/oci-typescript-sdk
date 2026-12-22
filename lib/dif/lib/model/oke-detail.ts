@@ -15,31 +15,46 @@ import * as model from "../model";
 import common = require("oci-common");
 
 /**
- * Details to reference an existing Oracle Kubernetes Engine cluster.
+ * Details to reference an existing Oracle Kubernetes Engine cluster or provide details to create a new OKE cluster.
  */
 export interface OkeDetail {
   /**
-   * Unique identifier for an oke instance.
+   * Unique identifier for an oke instance. Must not exceed 11 characters.
    */
   "instanceId": string;
   /**
-   * OCID of existing OKE cluster.
+   * OCID of existing OKE cluster. Required when newOkeDetails is not provided.
    */
-  "clusterId": string;
+  "clusterId"?: string;
   /**
    * Kubernetes namespace-name of OKE cluster.
    */
   "namespaceName": string;
+  "newOkeDetails"?: model.NewOkeDetails;
 }
 
 export namespace OkeDetail {
   export function getJsonObj(obj: OkeDetail): object {
-    const jsonObj = { ...obj, ...{} };
+    const jsonObj = {
+      ...obj,
+      ...{
+        "newOkeDetails": obj.newOkeDetails
+          ? model.NewOkeDetails.getJsonObj(obj.newOkeDetails)
+          : undefined
+      }
+    };
 
     return jsonObj;
   }
   export function getDeserializedJsonObj(obj: OkeDetail): object {
-    const jsonObj = { ...obj, ...{} };
+    const jsonObj = {
+      ...obj,
+      ...{
+        "newOkeDetails": obj.newOkeDetails
+          ? model.NewOkeDetails.getDeserializedJsonObj(obj.newOkeDetails)
+          : undefined
+      }
+    };
 
     return jsonObj;
   }

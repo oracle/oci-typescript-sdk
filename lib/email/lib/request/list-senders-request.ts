@@ -27,6 +27,10 @@ export interface ListSendersRequest extends common.BaseRequest {
    */
   "opcRequestId"?: string;
   /**
+   * A filter to only return resources that match the given email domain resource exactly.
+   */
+  "emailDomainId"?: string;
+  /**
    * The current state of a sender.
    */
   "lifecycleState"?: string;

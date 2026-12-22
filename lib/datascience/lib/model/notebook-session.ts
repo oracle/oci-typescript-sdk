@@ -51,6 +51,7 @@ export interface NotebookSession {
   "notebookSessionConfigurationDetails"?: model.NotebookSessionConfigurationDetails;
   "notebookSessionConfigDetails"?: model.NotebookSessionConfigDetails;
   "notebookSessionRuntimeConfigDetails"?: model.NotebookSessionRuntimeConfigDetails;
+  "notebookSessionIngressConfigDetails"?: model.NotebookSessionIngressConfigDetails;
   /**
    * Collection of NotebookSessionStorageMountConfigurationDetails.
    */
@@ -101,6 +102,11 @@ export namespace NotebookSession {
               obj.notebookSessionRuntimeConfigDetails
             )
           : undefined,
+        "notebookSessionIngressConfigDetails": obj.notebookSessionIngressConfigDetails
+          ? model.NotebookSessionIngressConfigDetails.getJsonObj(
+              obj.notebookSessionIngressConfigDetails
+            )
+          : undefined,
         "notebookSessionStorageMountConfigurationDetailsList": obj.notebookSessionStorageMountConfigurationDetailsList
           ? obj.notebookSessionStorageMountConfigurationDetailsList.map(item => {
               return model.StorageMountConfigurationDetails.getJsonObj(item);
@@ -128,6 +134,11 @@ export namespace NotebookSession {
         "notebookSessionRuntimeConfigDetails": obj.notebookSessionRuntimeConfigDetails
           ? model.NotebookSessionRuntimeConfigDetails.getDeserializedJsonObj(
               obj.notebookSessionRuntimeConfigDetails
+            )
+          : undefined,
+        "notebookSessionIngressConfigDetails": obj.notebookSessionIngressConfigDetails
+          ? model.NotebookSessionIngressConfigDetails.getDeserializedJsonObj(
+              obj.notebookSessionIngressConfigDetails
             )
           : undefined,
         "notebookSessionStorageMountConfigurationDetailsList": obj.notebookSessionStorageMountConfigurationDetailsList

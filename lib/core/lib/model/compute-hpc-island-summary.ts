@@ -30,6 +30,7 @@ import common = require("oci-common");
  *
  */
 export interface ComputeHpcIslandSummary {
+  "fabricDetails"?: model.ComputeHpcIslandFabricDetails;
   /**
    * The [OCID](https://docs.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the compute capacity topology.
    */
@@ -64,12 +65,26 @@ Example: {@code 2016-08-25T21:10:29.600Z}
 
 export namespace ComputeHpcIslandSummary {
   export function getJsonObj(obj: ComputeHpcIslandSummary): object {
-    const jsonObj = { ...obj, ...{} };
+    const jsonObj = {
+      ...obj,
+      ...{
+        "fabricDetails": obj.fabricDetails
+          ? model.ComputeHpcIslandFabricDetails.getJsonObj(obj.fabricDetails)
+          : undefined
+      }
+    };
 
     return jsonObj;
   }
   export function getDeserializedJsonObj(obj: ComputeHpcIslandSummary): object {
-    const jsonObj = { ...obj, ...{} };
+    const jsonObj = {
+      ...obj,
+      ...{
+        "fabricDetails": obj.fabricDetails
+          ? model.ComputeHpcIslandFabricDetails.getDeserializedJsonObj(obj.fabricDetails)
+          : undefined
+      }
+    };
 
     return jsonObj;
   }

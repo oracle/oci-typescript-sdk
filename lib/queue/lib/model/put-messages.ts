@@ -16,6 +16,8 @@ import common = require("oci-common");
 
 /**
  * A list of the messages published to a queue.
+ * For FIFO queues, a successful batch request can contain mixed per-message outcomes where some messages are newly inserted and others are deduplicated.
+ *
  */
 export interface PutMessages {
   /**

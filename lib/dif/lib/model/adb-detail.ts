@@ -58,16 +58,31 @@ export interface AdbDetail {
    * If true then subnetId should not be provided.
    */
   "isPublic"?: boolean;
+  "externalDataLake"?: model.AdbReference;
 }
 
 export namespace AdbDetail {
   export function getJsonObj(obj: AdbDetail): object {
-    const jsonObj = { ...obj, ...{} };
+    const jsonObj = {
+      ...obj,
+      ...{
+        "externalDataLake": obj.externalDataLake
+          ? model.AdbReference.getJsonObj(obj.externalDataLake)
+          : undefined
+      }
+    };
 
     return jsonObj;
   }
   export function getDeserializedJsonObj(obj: AdbDetail): object {
-    const jsonObj = { ...obj, ...{} };
+    const jsonObj = {
+      ...obj,
+      ...{
+        "externalDataLake": obj.externalDataLake
+          ? model.AdbReference.getDeserializedJsonObj(obj.externalDataLake)
+          : undefined
+      }
+    };
 
     return jsonObj;
   }

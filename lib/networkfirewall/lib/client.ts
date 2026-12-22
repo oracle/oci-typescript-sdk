@@ -1165,6 +1165,83 @@ export class NetworkFirewallClient {
   }
 
   /**
+   * Creates URL filtering profiles in bulk for the Network Firewall Policy. Each profile in the uploaded content is subject to the same validation as `CreateUrlFilteringProfileDetails`.
+   *
+   * This operation uses {@link common.OciSdkDefaultRetryConfiguration} by default if no retry configuration is defined by the user.
+   * @param BulkUploadUrlFilteringProfilesRequest
+   * @return BulkUploadUrlFilteringProfilesResponse
+   * @throws OciError when an error occurs
+   * @example Click {@link https://docs.oracle.com/en-us/iaas/tools/typescript-sdk-examples/latest/networkfirewall/BulkUploadUrlFilteringProfiles.ts.html |here} to see how to use BulkUploadUrlFilteringProfiles API.
+   */
+  public async bulkUploadUrlFilteringProfiles(
+    bulkUploadUrlFilteringProfilesRequest: requests.BulkUploadUrlFilteringProfilesRequest
+  ): Promise<responses.BulkUploadUrlFilteringProfilesResponse> {
+    if (this.logger)
+      this.logger.debug("Calling operation NetworkFirewallClient#bulkUploadUrlFilteringProfiles.");
+    const operationName = "bulkUploadUrlFilteringProfiles";
+    const apiReferenceLink = "";
+    const pathParams = {
+      "{networkFirewallPolicyId}": bulkUploadUrlFilteringProfilesRequest.networkFirewallPolicyId
+    };
+
+    const queryParams = {};
+
+    let headerParams = {
+      "opc-retry-token": bulkUploadUrlFilteringProfilesRequest.opcRetryToken,
+      "opc-request-id": bulkUploadUrlFilteringProfilesRequest.opcRequestId,
+      "if-match": bulkUploadUrlFilteringProfilesRequest.ifMatch
+    };
+
+    const specRetryConfiguration = common.OciSdkDefaultRetryConfiguration;
+    const retrier = GenericRetrier.createPreferredRetrier(
+      this._clientConfiguration ? this._clientConfiguration.retryConfiguration : undefined,
+      bulkUploadUrlFilteringProfilesRequest.retryConfiguration,
+      specRetryConfiguration
+    );
+    if (this.logger) retrier.logger = this.logger;
+    const request = await composeRequest({
+      baseEndpoint: this._endpoint,
+      defaultHeaders: this._defaultHeaders,
+      path:
+        "/networkFirewallPolicies/{networkFirewallPolicyId}/profiles/urlFiltering/actions/bulkUpload",
+      method: "POST",
+      bodyContent: bulkUploadUrlFilteringProfilesRequest.bulkUploadUrlFilteringProfilesDetails,
+      pathParams: pathParams,
+      headerParams: headerParams,
+      backupBinaryBody: retrier.backUpBinaryBody,
+      queryParams: queryParams
+    });
+    try {
+      const response = await retrier.makeServiceCall(
+        this._httpClient,
+        request,
+        this.targetService,
+        operationName,
+        apiReferenceLink
+      );
+      const sdkResponse = composeResponse({
+        responseObject: <responses.BulkUploadUrlFilteringProfilesResponse>{},
+        responseHeaders: [
+          {
+            value: response.headers.get("opc-work-request-id"),
+            key: "opcWorkRequestId",
+            dataType: "string"
+          },
+          {
+            value: response.headers.get("opc-request-id"),
+            key: "opcRequestId",
+            dataType: "string"
+          }
+        ]
+      });
+
+      return sdkResponse;
+    } catch (err) {
+      throw err;
+    }
+  }
+
+  /**
    * Creates a new Url Lists at bulk for the Network Firewall Policy.
    *
    * This operation uses {@link common.OciSdkDefaultRetryConfiguration} by default if no retry configuration is defined by the user.
@@ -1467,7 +1544,7 @@ export class NetworkFirewallClient {
   }
 
   /**
-   * Clones a NetworkFirewallPolicy resource from an existing Network Firewall Policy. When provided, If-Match is checked against ETag values of the resource.
+   * Clones a NetworkFirewallPolicy resource from an existing Network Firewall Policy. When provided, If-Match is checked against ETag values of the resource. Clone requires user to be authorised for both - reading existing policy and creation of new policy in the target compartment.
    * This operation uses {@link common.OciSdkDefaultRetryConfiguration} by default if no retry configuration is defined by the user.
    * @param CloneNetworkFirewallPolicyRequest
    * @return CloneNetworkFirewallPolicyResponse
@@ -2638,6 +2715,88 @@ export class NetworkFirewallClient {
   }
 
   /**
+   * Creates a URL filtering profile for the Network Firewall Policy.
+   * This operation uses {@link common.OciSdkDefaultRetryConfiguration} by default if no retry configuration is defined by the user.
+   * @param CreateUrlFilteringProfileRequest
+   * @return CreateUrlFilteringProfileResponse
+   * @throws OciError when an error occurs
+   * @example Click {@link https://docs.oracle.com/en-us/iaas/tools/typescript-sdk-examples/latest/networkfirewall/CreateUrlFilteringProfile.ts.html |here} to see how to use CreateUrlFilteringProfile API.
+   */
+  public async createUrlFilteringProfile(
+    createUrlFilteringProfileRequest: requests.CreateUrlFilteringProfileRequest
+  ): Promise<responses.CreateUrlFilteringProfileResponse> {
+    if (this.logger)
+      this.logger.debug("Calling operation NetworkFirewallClient#createUrlFilteringProfile.");
+    const operationName = "createUrlFilteringProfile";
+    const apiReferenceLink = "";
+    const pathParams = {
+      "{networkFirewallPolicyId}": createUrlFilteringProfileRequest.networkFirewallPolicyId
+    };
+
+    const queryParams = {};
+
+    let headerParams = {
+      "Content-Type": common.Constants.APPLICATION_JSON,
+      "opc-retry-token": createUrlFilteringProfileRequest.opcRetryToken,
+      "opc-request-id": createUrlFilteringProfileRequest.opcRequestId
+    };
+
+    const specRetryConfiguration = common.OciSdkDefaultRetryConfiguration;
+    const retrier = GenericRetrier.createPreferredRetrier(
+      this._clientConfiguration ? this._clientConfiguration.retryConfiguration : undefined,
+      createUrlFilteringProfileRequest.retryConfiguration,
+      specRetryConfiguration
+    );
+    if (this.logger) retrier.logger = this.logger;
+    const request = await composeRequest({
+      baseEndpoint: this._endpoint,
+      defaultHeaders: this._defaultHeaders,
+      path: "/networkFirewallPolicies/{networkFirewallPolicyId}/profiles/urlFiltering",
+      method: "POST",
+      bodyContent: common.ObjectSerializer.serialize(
+        createUrlFilteringProfileRequest.createUrlFilteringProfileDetails,
+        "CreateUrlFilteringProfileDetails",
+        model.CreateUrlFilteringProfileDetails.getJsonObj
+      ),
+      pathParams: pathParams,
+      headerParams: headerParams,
+      queryParams: queryParams
+    });
+    try {
+      const response = await retrier.makeServiceCall(
+        this._httpClient,
+        request,
+        this.targetService,
+        operationName,
+        apiReferenceLink
+      );
+      const sdkResponse = composeResponse({
+        responseObject: <responses.CreateUrlFilteringProfileResponse>{},
+        body: await response.json(),
+        bodyKey: "urlFilteringProfile",
+        bodyModel: model.UrlFilteringProfile,
+        type: "model.UrlFilteringProfile",
+        responseHeaders: [
+          {
+            value: response.headers.get("etag"),
+            key: "etag",
+            dataType: "string"
+          },
+          {
+            value: response.headers.get("opc-request-id"),
+            key: "opcRequestId",
+            dataType: "string"
+          }
+        ]
+      });
+
+      return sdkResponse;
+    } catch (err) {
+      throw err;
+    }
+  }
+
+  /**
    * Creates a new Url List for the Network Firewall Policy.
    *
    * This operation uses {@link common.OciSdkDefaultRetryConfiguration} by default if no retry configuration is defined by the user.
@@ -3611,6 +3770,77 @@ export class NetworkFirewallClient {
       );
       const sdkResponse = composeResponse({
         responseObject: <responses.DeleteTunnelInspectionRuleResponse>{},
+        responseHeaders: [
+          {
+            value: response.headers.get("opc-request-id"),
+            key: "opcRequestId",
+            dataType: "string"
+          }
+        ]
+      });
+
+      return sdkResponse;
+    } catch (err) {
+      throw err;
+    }
+  }
+
+  /**
+   * Deletes a URL filtering profile by name in the context of a Network Firewall Policy. The service rejects the request with a 409 response when a Security Rule references the profile; remove all Security Rule references before deleting it.
+   *
+   * This operation uses {@link common.OciSdkDefaultRetryConfiguration} by default if no retry configuration is defined by the user.
+   * @param DeleteUrlFilteringProfileRequest
+   * @return DeleteUrlFilteringProfileResponse
+   * @throws OciError when an error occurs
+   * @example Click {@link https://docs.oracle.com/en-us/iaas/tools/typescript-sdk-examples/latest/networkfirewall/DeleteUrlFilteringProfile.ts.html |here} to see how to use DeleteUrlFilteringProfile API.
+   */
+  public async deleteUrlFilteringProfile(
+    deleteUrlFilteringProfileRequest: requests.DeleteUrlFilteringProfileRequest
+  ): Promise<responses.DeleteUrlFilteringProfileResponse> {
+    if (this.logger)
+      this.logger.debug("Calling operation NetworkFirewallClient#deleteUrlFilteringProfile.");
+    const operationName = "deleteUrlFilteringProfile";
+    const apiReferenceLink = "";
+    const pathParams = {
+      "{networkFirewallPolicyId}": deleteUrlFilteringProfileRequest.networkFirewallPolicyId,
+      "{urlFilteringProfileName}": deleteUrlFilteringProfileRequest.urlFilteringProfileName
+    };
+
+    const queryParams = {};
+
+    let headerParams = {
+      "Content-Type": common.Constants.APPLICATION_JSON,
+      "if-match": deleteUrlFilteringProfileRequest.ifMatch,
+      "opc-request-id": deleteUrlFilteringProfileRequest.opcRequestId
+    };
+
+    const specRetryConfiguration = common.OciSdkDefaultRetryConfiguration;
+    const retrier = GenericRetrier.createPreferredRetrier(
+      this._clientConfiguration ? this._clientConfiguration.retryConfiguration : undefined,
+      deleteUrlFilteringProfileRequest.retryConfiguration,
+      specRetryConfiguration
+    );
+    if (this.logger) retrier.logger = this.logger;
+    const request = await composeRequest({
+      baseEndpoint: this._endpoint,
+      defaultHeaders: this._defaultHeaders,
+      path:
+        "/networkFirewallPolicies/{networkFirewallPolicyId}/profiles/urlFiltering/{urlFilteringProfileName}",
+      method: "DELETE",
+      pathParams: pathParams,
+      headerParams: headerParams,
+      queryParams: queryParams
+    });
+    try {
+      const response = await retrier.makeServiceCall(
+        this._httpClient,
+        request,
+        this.targetService,
+        operationName,
+        apiReferenceLink
+      );
+      const sdkResponse = composeResponse({
+        responseObject: <responses.DeleteUrlFilteringProfileResponse>{},
         responseHeaders: [
           {
             value: response.headers.get("opc-request-id"),
@@ -4759,6 +4989,84 @@ export class NetworkFirewallClient {
         bodyKey: "tunnelInspectionRule",
         bodyModel: model.TunnelInspectionRule,
         type: "model.TunnelInspectionRule",
+        responseHeaders: [
+          {
+            value: response.headers.get("etag"),
+            key: "etag",
+            dataType: "string"
+          },
+          {
+            value: response.headers.get("opc-request-id"),
+            key: "opcRequestId",
+            dataType: "string"
+          }
+        ]
+      });
+
+      return sdkResponse;
+    } catch (err) {
+      throw err;
+    }
+  }
+
+  /**
+   * Gets a URL filtering profile by name in the context of a Network Firewall Policy.
+   * This operation uses {@link common.OciSdkDefaultRetryConfiguration} by default if no retry configuration is defined by the user.
+   * @param GetUrlFilteringProfileRequest
+   * @return GetUrlFilteringProfileResponse
+   * @throws OciError when an error occurs
+   * @example Click {@link https://docs.oracle.com/en-us/iaas/tools/typescript-sdk-examples/latest/networkfirewall/GetUrlFilteringProfile.ts.html |here} to see how to use GetUrlFilteringProfile API.
+   */
+  public async getUrlFilteringProfile(
+    getUrlFilteringProfileRequest: requests.GetUrlFilteringProfileRequest
+  ): Promise<responses.GetUrlFilteringProfileResponse> {
+    if (this.logger)
+      this.logger.debug("Calling operation NetworkFirewallClient#getUrlFilteringProfile.");
+    const operationName = "getUrlFilteringProfile";
+    const apiReferenceLink = "";
+    const pathParams = {
+      "{networkFirewallPolicyId}": getUrlFilteringProfileRequest.networkFirewallPolicyId,
+      "{urlFilteringProfileName}": getUrlFilteringProfileRequest.urlFilteringProfileName
+    };
+
+    const queryParams = {};
+
+    let headerParams = {
+      "Content-Type": common.Constants.APPLICATION_JSON,
+      "opc-request-id": getUrlFilteringProfileRequest.opcRequestId
+    };
+
+    const specRetryConfiguration = common.OciSdkDefaultRetryConfiguration;
+    const retrier = GenericRetrier.createPreferredRetrier(
+      this._clientConfiguration ? this._clientConfiguration.retryConfiguration : undefined,
+      getUrlFilteringProfileRequest.retryConfiguration,
+      specRetryConfiguration
+    );
+    if (this.logger) retrier.logger = this.logger;
+    const request = await composeRequest({
+      baseEndpoint: this._endpoint,
+      defaultHeaders: this._defaultHeaders,
+      path:
+        "/networkFirewallPolicies/{networkFirewallPolicyId}/profiles/urlFiltering/{urlFilteringProfileName}",
+      method: "GET",
+      pathParams: pathParams,
+      headerParams: headerParams,
+      queryParams: queryParams
+    });
+    try {
+      const response = await retrier.makeServiceCall(
+        this._httpClient,
+        request,
+        this.targetService,
+        operationName,
+        apiReferenceLink
+      );
+      const sdkResponse = composeResponse({
+        responseObject: <responses.GetUrlFilteringProfileResponse>{},
+        body: await response.json(),
+        bodyKey: "urlFilteringProfile",
+        bodyModel: model.UrlFilteringProfile,
+        type: "model.UrlFilteringProfile",
         responseHeaders: [
           {
             value: response.headers.get("etag"),
@@ -6214,7 +6522,107 @@ export class NetworkFirewallClient {
   }
 
   /**
+   * Returns a list of URL filtering profile summaries for the Network Firewall Policy.
+   * This operation uses {@link common.OciSdkDefaultRetryConfiguration} by default if no retry configuration is defined by the user.
+   * @param ListUrlFilteringProfilesRequest
+   * @return ListUrlFilteringProfilesResponse
+   * @throws OciError when an error occurs
+   * @example Click {@link https://docs.oracle.com/en-us/iaas/tools/typescript-sdk-examples/latest/networkfirewall/ListUrlFilteringProfiles.ts.html |here} to see how to use ListUrlFilteringProfiles API.
+   */
+  public async listUrlFilteringProfiles(
+    listUrlFilteringProfilesRequest: requests.ListUrlFilteringProfilesRequest
+  ): Promise<responses.ListUrlFilteringProfilesResponse> {
+    if (this.logger)
+      this.logger.debug("Calling operation NetworkFirewallClient#listUrlFilteringProfiles.");
+    const operationName = "listUrlFilteringProfiles";
+    const apiReferenceLink = "";
+    const pathParams = {
+      "{networkFirewallPolicyId}": listUrlFilteringProfilesRequest.networkFirewallPolicyId
+    };
+
+    const queryParams = {
+      "limit": listUrlFilteringProfilesRequest.limit,
+      "page": listUrlFilteringProfilesRequest.page,
+      "sortOrder": listUrlFilteringProfilesRequest.sortOrder,
+      "sortBy": listUrlFilteringProfilesRequest.sortBy,
+      "displayName": listUrlFilteringProfilesRequest.displayName
+    };
+
+    let headerParams = {
+      "Content-Type": common.Constants.APPLICATION_JSON,
+      "opc-request-id": listUrlFilteringProfilesRequest.opcRequestId
+    };
+
+    const specRetryConfiguration = common.OciSdkDefaultRetryConfiguration;
+    const retrier = GenericRetrier.createPreferredRetrier(
+      this._clientConfiguration ? this._clientConfiguration.retryConfiguration : undefined,
+      listUrlFilteringProfilesRequest.retryConfiguration,
+      specRetryConfiguration
+    );
+    if (this.logger) retrier.logger = this.logger;
+    const request = await composeRequest({
+      baseEndpoint: this._endpoint,
+      defaultHeaders: this._defaultHeaders,
+      path: "/networkFirewallPolicies/{networkFirewallPolicyId}/profiles/urlFiltering",
+      method: "GET",
+      pathParams: pathParams,
+      headerParams: headerParams,
+      queryParams: queryParams
+    });
+    try {
+      const response = await retrier.makeServiceCall(
+        this._httpClient,
+        request,
+        this.targetService,
+        operationName,
+        apiReferenceLink
+      );
+      const sdkResponse = composeResponse({
+        responseObject: <responses.ListUrlFilteringProfilesResponse>{},
+        body: await response.json(),
+        bodyKey: "urlFilteringProfileSummaryCollection",
+        bodyModel: model.UrlFilteringProfileSummaryCollection,
+        type: "model.UrlFilteringProfileSummaryCollection",
+        responseHeaders: [
+          {
+            value: response.headers.get("opc-request-id"),
+            key: "opcRequestId",
+            dataType: "string"
+          },
+          {
+            value: response.headers.get("opc-next-page"),
+            key: "opcNextPage",
+            dataType: "string"
+          },
+          {
+            value: response.headers.get("opc-prev-page"),
+            key: "opcPrevPage",
+            dataType: "string"
+          },
+          {
+            value: response.headers.get("opc-page-count"),
+            key: "opcPageCount",
+            dataType: "string"
+          },
+          {
+            value: response.headers.get("opc-total-items"),
+            key: "opcTotalItems",
+            dataType: "number"
+          }
+        ]
+      });
+
+      return sdkResponse;
+    } catch (err) {
+      throw err;
+    }
+  }
+
+  /**
    * Returns a list of URL lists for the Network Firewall Policy.
+   * By default, returns custom URL lists.
+   * Set urlListType to PREDEFINED to return active, read-only predefined URL categories.
+   * PREDEFINED URL lists do not count toward URL list quotas.
    *
    * This operation uses {@link common.OciSdkDefaultRetryConfiguration} by default if no retry configuration is defined by the user.
    * @param ListUrlListsRequest
@@ -6237,7 +6645,8 @@ export class NetworkFirewallClient {
       "page": listUrlListsRequest.page,
       "sortOrder": listUrlListsRequest.sortOrder,
       "sortBy": listUrlListsRequest.sortBy,
-      "displayName": listUrlListsRequest.displayName
+      "displayName": listUrlListsRequest.displayName,
+      "urlListType": listUrlListsRequest.urlListType
     };
 
     let headerParams = {
@@ -7747,6 +8156,90 @@ export class NetworkFirewallClient {
         bodyKey: "tunnelInspectionRule",
         bodyModel: model.TunnelInspectionRule,
         type: "model.TunnelInspectionRule",
+        responseHeaders: [
+          {
+            value: response.headers.get("etag"),
+            key: "etag",
+            dataType: "string"
+          },
+          {
+            value: response.headers.get("opc-request-id"),
+            key: "opcRequestId",
+            dataType: "string"
+          }
+        ]
+      });
+
+      return sdkResponse;
+    } catch (err) {
+      throw err;
+    }
+  }
+
+  /**
+   * Updates a URL filtering profile by name in the context of a Network Firewall Policy.
+   * This operation uses {@link common.OciSdkDefaultRetryConfiguration} by default if no retry configuration is defined by the user.
+   * @param UpdateUrlFilteringProfileRequest
+   * @return UpdateUrlFilteringProfileResponse
+   * @throws OciError when an error occurs
+   * @example Click {@link https://docs.oracle.com/en-us/iaas/tools/typescript-sdk-examples/latest/networkfirewall/UpdateUrlFilteringProfile.ts.html |here} to see how to use UpdateUrlFilteringProfile API.
+   */
+  public async updateUrlFilteringProfile(
+    updateUrlFilteringProfileRequest: requests.UpdateUrlFilteringProfileRequest
+  ): Promise<responses.UpdateUrlFilteringProfileResponse> {
+    if (this.logger)
+      this.logger.debug("Calling operation NetworkFirewallClient#updateUrlFilteringProfile.");
+    const operationName = "updateUrlFilteringProfile";
+    const apiReferenceLink = "";
+    const pathParams = {
+      "{networkFirewallPolicyId}": updateUrlFilteringProfileRequest.networkFirewallPolicyId,
+      "{urlFilteringProfileName}": updateUrlFilteringProfileRequest.urlFilteringProfileName
+    };
+
+    const queryParams = {};
+
+    let headerParams = {
+      "Content-Type": common.Constants.APPLICATION_JSON,
+      "if-match": updateUrlFilteringProfileRequest.ifMatch,
+      "opc-request-id": updateUrlFilteringProfileRequest.opcRequestId
+    };
+
+    const specRetryConfiguration = common.OciSdkDefaultRetryConfiguration;
+    const retrier = GenericRetrier.createPreferredRetrier(
+      this._clientConfiguration ? this._clientConfiguration.retryConfiguration : undefined,
+      updateUrlFilteringProfileRequest.retryConfiguration,
+      specRetryConfiguration
+    );
+    if (this.logger) retrier.logger = this.logger;
+    const request = await composeRequest({
+      baseEndpoint: this._endpoint,
+      defaultHeaders: this._defaultHeaders,
+      path:
+        "/networkFirewallPolicies/{networkFirewallPolicyId}/profiles/urlFiltering/{urlFilteringProfileName}",
+      method: "PUT",
+      bodyContent: common.ObjectSerializer.serialize(
+        updateUrlFilteringProfileRequest.updateUrlFilteringProfileDetails,
+        "UpdateUrlFilteringProfileDetails",
+        model.UpdateUrlFilteringProfileDetails.getJsonObj
+      ),
+      pathParams: pathParams,
+      headerParams: headerParams,
+      queryParams: queryParams
+    });
+    try {
+      const response = await retrier.makeServiceCall(
+        this._httpClient,
+        request,
+        this.targetService,
+        operationName,
+        apiReferenceLink
+      );
+      const sdkResponse = composeResponse({
+        responseObject: <responses.UpdateUrlFilteringProfileResponse>{},
+        body: await response.json(),
+        bodyKey: "urlFilteringProfile",
+        bodyModel: model.UrlFilteringProfile,
+        type: "model.UrlFilteringProfile",
         responseHeaders: [
           {
             value: response.headers.get("etag"),

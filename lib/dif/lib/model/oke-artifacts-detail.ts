@@ -31,6 +31,14 @@ export interface OkeArtifactsDetail {
    */
   "manifestObjectStoragePath"?: string;
   /**
+   * Helm chart action for this OKE artifact deployment. This field is required when helmChartDetails is provided, and helmChartDetails is required when this field is provided. Omit both fields for a non-Helm OKE artifact deployment.
+   */
+  "action"?: model.OkeArtifactAction;
+  /**
+   * Helm charts to create or delete as independent Helm releases. This field is required when action is provided, and action is required when this field is provided. Omit both fields for a non-Helm OKE artifact deployment. Each releaseName must be unique within this list. The releaseName is used as the Helm release name. Helm charts may be deployed in parallel.
+   */
+  "helmChartDetails"?: Array<model.HelmChartDetails>;
+  /**
    * Component overrides for stack specific parameters applied during artifact template rendering.
    */
   "componentValueOverrides"?: Array<model.ComponentValueOverride>;
@@ -47,6 +55,11 @@ export namespace OkeArtifactsDetail {
             })
           : undefined,
 
+        "helmChartDetails": obj.helmChartDetails
+          ? obj.helmChartDetails.map(item => {
+              return model.HelmChartDetails.getJsonObj(item);
+            })
+          : undefined,
         "componentValueOverrides": obj.componentValueOverrides
           ? obj.componentValueOverrides.map(item => {
               return model.ComponentValueOverride.getJsonObj(item);
@@ -67,6 +80,11 @@ export namespace OkeArtifactsDetail {
             })
           : undefined,
 
+        "helmChartDetails": obj.helmChartDetails
+          ? obj.helmChartDetails.map(item => {
+              return model.HelmChartDetails.getDeserializedJsonObj(item);
+            })
+          : undefined,
         "componentValueOverrides": obj.componentValueOverrides
           ? obj.componentValueOverrides.map(item => {
               return model.ComponentValueOverride.getDeserializedJsonObj(item);

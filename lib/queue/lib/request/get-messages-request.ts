@@ -36,11 +36,14 @@ Using a {@code visibilityInSeconds} value of 0 effectively acts as a peek functi
 * <p>
 If the parameter is set to 0, the request is using the short-polling mode and immediately returns whether messages have been retrieved or not.
 * In same rare-cases a long-polling request could be interrupted (returned with empty response) before the end of the timeout.
+* For FIFO queues, a channel selected explicitly using channelFilter that has any in-flight messages causes an immediate 409 ChannelBusy response, regardless of timeoutInSeconds.
 * 
  */
   "timeoutInSeconds"?: number;
   /**
    * The limit parameter controls how many messages is returned at-most.
+   * For FIFO queues, a receive can return one ordered batch of up to limit messages from a single channel, even when limit exceeds maxInflightPerChannel.
+   * No additional messages can be received from that channel while any message from the batch remains in flight.
    *
    */
   "limit"?: number;
@@ -50,10 +53,14 @@ If the parameter is set to 0, the request is using the short-polling mode and im
   "opcRequestId"?: string;
   /**
    * Optional parameter to filter the channels.
+   * For FIFO GetMessages, this value selects exactly one channel by its channel ID. If omitted, the service selects a random channel with deliverable messages and no in-flight messages.
+   *
    */
   "channelFilter"?: string;
   /**
    * Optional parameter to specify a consumer group.
+   * FIFO queues do not support consumer groups. Supplying this parameter for a FIFO queue is invalid.
+   *
    */
   "consumerGroupId"?: string;
 }

@@ -27,6 +27,11 @@ export interface CreateQueueDetails {
    */
   "compartmentId": string;
   /**
+   * The queue type. The default is {@code STANDARD}.
+   */
+  "queueType"?: model.QueueType;
+  "fifoConfig"?: model.FifoQueueConfig;
+  /**
    * The retention period of messages in the queue, in seconds. Note: Numbers greater than Number.MAX_SAFE_INTEGER will result in rounding issues.
    */
   "retentionInSeconds"?: number;
@@ -51,7 +56,9 @@ export interface CreateQueueDetails {
    */
   "customEncryptionKeyId"?: string;
   /**
-   * The capability to add on the queue
+   * The capability to add on the queue.
+   * FIFO queues do not support the CONSUMER_GROUPS capability.
+   *
    */
   "capabilities"?: Array<model.CapabilityDetails>;
   /**
@@ -73,6 +80,8 @@ export namespace CreateQueueDetails {
     const jsonObj = {
       ...obj,
       ...{
+        "fifoConfig": obj.fifoConfig ? model.FifoQueueConfig.getJsonObj(obj.fifoConfig) : undefined,
+
         "capabilities": obj.capabilities
           ? obj.capabilities.map(item => {
               return model.CapabilityDetails.getJsonObj(item);
@@ -87,6 +96,10 @@ export namespace CreateQueueDetails {
     const jsonObj = {
       ...obj,
       ...{
+        "fifoConfig": obj.fifoConfig
+          ? model.FifoQueueConfig.getDeserializedJsonObj(obj.fifoConfig)
+          : undefined,
+
         "capabilities": obj.capabilities
           ? obj.capabilities.map(item => {
               return model.CapabilityDetails.getDeserializedJsonObj(item);

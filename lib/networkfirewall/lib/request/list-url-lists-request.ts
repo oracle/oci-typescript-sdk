@@ -35,7 +35,9 @@ export interface ListUrlListsRequest extends common.BaseRequest {
    */
   "sortOrder"?: model.SortOrder;
   /**
-   * The field to sort by. Only one sort order may be provided. Default order for timeCreated is descending. Default order for displayName is ascending.
+   * The field to sort by. For CUSTOM, omitting sortBy uses timeCreated, with descending order by default.
+   * For PREDEFINED, only displayName is supported and is used when sortBy is omitted, with ascending order by default.
+   * Sorting by displayName uses ascending order by default for either list type.
    *
    */
   "sortBy"?: ListUrlListsRequest.SortBy;
@@ -47,6 +49,13 @@ export interface ListUrlListsRequest extends common.BaseRequest {
    * A filter to return only resources that match the entire display name given.
    */
   "displayName"?: string;
+  /**
+   * The type of entries to return. CUSTOM returns customer-managed URL lists in the policy.
+   * PREDEFINED returns the currently active, read-only predefined URL category catalog in the context of the policy.
+   * Omitting this parameter retains the existing custom URL list behavior.
+   *
+   */
+  "urlListType"?: model.UrlListType;
 }
 
 export namespace ListUrlListsRequest {

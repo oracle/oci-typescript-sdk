@@ -43,6 +43,18 @@ export interface AdditionalDetails {
    */
   "privateEndpointId"?: string;
   /**
+   * OCID of Enterprise AI private endpoint.
+   */
+  "enterpriseAiPrivateEndpointId"?: string;
+  /**
+   * Identifier of Enterprise AI vector store. Structured vector stores use OCIDs and unstructured vector stores use vs_* identifiers.
+   */
+  "vectorStoreId"?: string;
+  /**
+   * OCID of Enterprise AI project.
+   */
+  "projectId"?: string;
+  /**
    * OCID of cluster assigned to OMK cluster-namespace.
    */
   "clusterId"?: string;
@@ -50,6 +62,27 @@ export interface AdditionalDetails {
    * Kubernetes namespace-name of omk cluster-namespace.
    */
   "namespaceName"?: string;
+  /**
+   * OKE node pools created for the cluster.
+   */
+  "nodePools"?: Array<model.OkeNodePoolAdditionalDetails>;
+  /**
+   * Helm releases deployed to the OKE cluster.
+   */
+  "helmReleases"?: Array<model.HelmReleaseDetails>;
+  /**
+   * OCID of Cluster Config for the Kafka Cluster
+   */
+  "kafkaClusterConfigId"?: string;
+  /**
+   * Owner of the lifecycle management.
+   */
+  "managedBy"?: string;
+  "configSet"?: model.CacheConfigSetAdditionalDetails;
+  /**
+   * OCI Cache Users attached to the Cache Cluster.
+   */
+  "usersAttached"?: Array<model.CacheUserAttachmentDetails>;
 }
 
 export namespace AdditionalDetails {
@@ -66,6 +99,26 @@ export namespace AdditionalDetails {
         "endpointDetails": obj.endpointDetails
           ? obj.endpointDetails.map(item => {
               return model.EndpointAdditional.getJsonObj(item);
+            })
+          : undefined,
+
+        "nodePools": obj.nodePools
+          ? obj.nodePools.map(item => {
+              return model.OkeNodePoolAdditionalDetails.getJsonObj(item);
+            })
+          : undefined,
+        "helmReleases": obj.helmReleases
+          ? obj.helmReleases.map(item => {
+              return model.HelmReleaseDetails.getJsonObj(item);
+            })
+          : undefined,
+
+        "configSet": obj.configSet
+          ? model.CacheConfigSetAdditionalDetails.getJsonObj(obj.configSet)
+          : undefined,
+        "usersAttached": obj.usersAttached
+          ? obj.usersAttached.map(item => {
+              return model.CacheUserAttachmentDetails.getJsonObj(item);
             })
           : undefined
       }
@@ -86,6 +139,26 @@ export namespace AdditionalDetails {
         "endpointDetails": obj.endpointDetails
           ? obj.endpointDetails.map(item => {
               return model.EndpointAdditional.getDeserializedJsonObj(item);
+            })
+          : undefined,
+
+        "nodePools": obj.nodePools
+          ? obj.nodePools.map(item => {
+              return model.OkeNodePoolAdditionalDetails.getDeserializedJsonObj(item);
+            })
+          : undefined,
+        "helmReleases": obj.helmReleases
+          ? obj.helmReleases.map(item => {
+              return model.HelmReleaseDetails.getDeserializedJsonObj(item);
+            })
+          : undefined,
+
+        "configSet": obj.configSet
+          ? model.CacheConfigSetAdditionalDetails.getDeserializedJsonObj(obj.configSet)
+          : undefined,
+        "usersAttached": obj.usersAttached
+          ? obj.usersAttached.map(item => {
+              return model.CacheUserAttachmentDetails.getDeserializedJsonObj(item);
             })
           : undefined
       }
