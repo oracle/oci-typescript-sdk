@@ -44,6 +44,7 @@ export interface SecurityRule {
    *
    */
   "inspection"?: model.TrafficInspectionType;
+  "inspectionProfiles"?: model.SecurityRuleInspectionProfiles;
   "position"?: model.RulePosition;
   /**
    * OCID of the Network Firewall Policy this security rule belongs to.
@@ -64,6 +65,9 @@ export namespace SecurityRule {
           ? model.SecurityRuleMatchCriteria.getJsonObj(obj.condition)
           : undefined,
 
+        "inspectionProfiles": obj.inspectionProfiles
+          ? model.SecurityRuleInspectionProfiles.getJsonObj(obj.inspectionProfiles)
+          : undefined,
         "position": obj.position ? model.RulePosition.getJsonObj(obj.position) : undefined
       }
     };
@@ -78,6 +82,9 @@ export namespace SecurityRule {
           ? model.SecurityRuleMatchCriteria.getDeserializedJsonObj(obj.condition)
           : undefined,
 
+        "inspectionProfiles": obj.inspectionProfiles
+          ? model.SecurityRuleInspectionProfiles.getDeserializedJsonObj(obj.inspectionProfiles)
+          : undefined,
         "position": obj.position
           ? model.RulePosition.getDeserializedJsonObj(obj.position)
           : undefined

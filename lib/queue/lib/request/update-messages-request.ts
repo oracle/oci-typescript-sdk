@@ -28,6 +28,8 @@ export interface UpdateMessagesRequest extends common.BaseRequest {
   "updateMessagesDetails": model.UpdateMessagesDetails;
   /**
    * Optional parameter to specify a consumer group.
+   * FIFO queues do not support consumer groups. Supplying this parameter for a FIFO queue is invalid.
+   *
    */
   "consumerGroupId"?: string;
   /**

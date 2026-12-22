@@ -35,5 +35,7 @@ import * as ListWorkRequestLogsResponse from "./list-work-request-logs-response"
 export import ListWorkRequestLogsResponse = ListWorkRequestLogsResponse.ListWorkRequestLogsResponse;
 import * as ListWorkRequestsResponse from "./list-work-requests-response";
 export import ListWorkRequestsResponse = ListWorkRequestsResponse.ListWorkRequestsResponse;
+import * as RetryStackResponse from "./retry-stack-response";
+export import RetryStackResponse = RetryStackResponse.RetryStackResponse;
 import * as UpdateStackResponse from "./update-stack-response";
 export import UpdateStackResponse = UpdateStackResponse.UpdateStackResponse;

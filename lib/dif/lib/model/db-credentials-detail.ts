@@ -15,11 +15,11 @@ import * as model from "../model";
 import common = require("oci-common");
 
 /**
- * DB credentials for ADB connection.
+ * Database credentials for ADB and PostgreSQL artifact deployment connections.
  */
 export interface DbCredentialsDetail {
   /**
-   * Username for ADB to be created or updated.
+   * Database username associated with the Vault secret.
    */
   "userName": string;
   /**

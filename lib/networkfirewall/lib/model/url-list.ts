@@ -22,6 +22,10 @@ import common = require("oci-common");
  */
 export interface UrlList {
   /**
+   * Type of URL list. Individual URL list operations return CUSTOM; PREDEFINED entries are available only through ListUrlLists.
+   */
+  "type"?: model.UrlListType;
+  /**
    * Unique name identifier for the URL list.
    */
   "name": string;

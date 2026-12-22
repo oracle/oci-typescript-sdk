@@ -372,6 +372,8 @@ import * as ComputeHpcIsland from "./compute-hpc-island";
 export import ComputeHpcIsland = ComputeHpcIsland.ComputeHpcIsland;
 import * as ComputeHpcIslandCollection from "./compute-hpc-island-collection";
 export import ComputeHpcIslandCollection = ComputeHpcIslandCollection.ComputeHpcIslandCollection;
+import * as ComputeHpcIslandFabricDetails from "./compute-hpc-island-fabric-details";
+export import ComputeHpcIslandFabricDetails = ComputeHpcIslandFabricDetails.ComputeHpcIslandFabricDetails;
 import * as ComputeHpcIslandSummary from "./compute-hpc-island-summary";
 export import ComputeHpcIslandSummary = ComputeHpcIslandSummary.ComputeHpcIslandSummary;
 import * as ComputeImageCapabilitySchema from "./compute-image-capability-schema";

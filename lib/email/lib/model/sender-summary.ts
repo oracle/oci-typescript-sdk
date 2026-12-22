@@ -40,6 +40,10 @@ export interface SenderSummary {
    */
   "emailIpPoolId"?: string;
   /**
+   * The email domain [OCID](https://docs.oracle.com/iaas/Content/General/Concepts/identifiers.htm).
+   */
+  "emailDomainId"?: string;
+  /**
    * The current status of the approved sender.
    */
   "lifecycleState"?: string;

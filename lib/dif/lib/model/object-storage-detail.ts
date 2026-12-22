@@ -34,16 +34,31 @@ export interface ObjectStorageDetail {
    * It sets the auto-tiering status on the bucket.Allowed values are \"DISABLED\" / \"INFREQUENTACCESS\"
    */
   "autoTiering"?: model.AutoTiering;
+  "externalDataLake"?: model.BucketReference;
 }
 
 export namespace ObjectStorageDetail {
   export function getJsonObj(obj: ObjectStorageDetail): object {
-    const jsonObj = { ...obj, ...{} };
+    const jsonObj = {
+      ...obj,
+      ...{
+        "externalDataLake": obj.externalDataLake
+          ? model.BucketReference.getJsonObj(obj.externalDataLake)
+          : undefined
+      }
+    };
 
     return jsonObj;
   }
   export function getDeserializedJsonObj(obj: ObjectStorageDetail): object {
-    const jsonObj = { ...obj, ...{} };
+    const jsonObj = {
+      ...obj,
+      ...{
+        "externalDataLake": obj.externalDataLake
+          ? model.BucketReference.getDeserializedJsonObj(obj.externalDataLake)
+          : undefined
+      }
+    };
 
     return jsonObj;
   }

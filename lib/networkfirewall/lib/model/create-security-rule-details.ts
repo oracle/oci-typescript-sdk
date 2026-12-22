@@ -44,6 +44,7 @@ export interface CreateSecurityRuleDetails {
    *
    */
   "inspection"?: model.TrafficInspectionType;
+  "inspectionProfiles"?: model.SecurityRuleInspectionProfiles;
   "position"?: model.RulePosition;
   /**
    * The description of the security rule. This field can be used to add additional info.
@@ -60,6 +61,9 @@ export namespace CreateSecurityRuleDetails {
           ? model.SecurityRuleMatchCriteria.getJsonObj(obj.condition)
           : undefined,
 
+        "inspectionProfiles": obj.inspectionProfiles
+          ? model.SecurityRuleInspectionProfiles.getJsonObj(obj.inspectionProfiles)
+          : undefined,
         "position": obj.position ? model.RulePosition.getJsonObj(obj.position) : undefined
       }
     };
@@ -74,6 +78,9 @@ export namespace CreateSecurityRuleDetails {
           ? model.SecurityRuleMatchCriteria.getDeserializedJsonObj(obj.condition)
           : undefined,
 
+        "inspectionProfiles": obj.inspectionProfiles
+          ? model.SecurityRuleInspectionProfiles.getDeserializedJsonObj(obj.inspectionProfiles)
+          : undefined,
         "position": obj.position
           ? model.RulePosition.getDeserializedJsonObj(obj.position)
           : undefined

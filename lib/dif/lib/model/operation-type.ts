@@ -24,6 +24,10 @@ export enum OperationType {
   MoveStack = "MOVE_STACK",
   DeployArtifacts = "DEPLOY_ARTIFACTS",
   AddServiceInStack = "ADD_SERVICE_IN_STACK",
+  CreateAddRetryStack = "CREATE_ADD_RETRY_STACK",
+  CpHealthWorkflow = "CP_HEALTH_WORKFLOW",
+  AdHealthWorkflow = "AD_HEALTH_WORKFLOW",
+  DeleteHealthWorkflow = "DELETE_HEALTH_WORKFLOW",
 
   /**
    * This value is used if a service returns a value for this enum that is not recognized by this

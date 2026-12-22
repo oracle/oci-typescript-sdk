@@ -15,7 +15,7 @@ import * as model from "../model";
 import common = require("oci-common");
 
 /**
- * Details to reference an existing Oracle Managed Kubernetes environment.
+ * Details to reference an existing Oracle Managed Kubernetes environment or provide details to create a new OMK cluster namespace.
  */
 export interface OmkDetail {
   /**
@@ -23,27 +23,42 @@ export interface OmkDetail {
    */
   "instanceId": string;
   /**
-   * OCID of existing OMK cluster-namespace.
+   * OCID of existing OMK cluster-namespace. Required when newOmkDetails is not provided.
    */
-  "clusterNamespaceId": string;
+  "clusterNamespaceId"?: string;
   /**
-   * OCID of cluster assigned to OMK cluster-namespace.
+   * OCID of cluster assigned to OMK cluster-namespace. Required when newOmkDetails is not provided.
    */
-  "clusterId": string;
+  "clusterId"?: string;
   /**
-   * Kubernetes namespace-name of OMK cluster-namespace.
+   * Kubernetes namespace-name of OMK cluster-namespace. Required when newOmkDetails is not provided.
    */
-  "namespaceName": string;
+  "namespaceName"?: string;
+  "newOmkDetails"?: model.NewOmkDetails;
 }
 
 export namespace OmkDetail {
   export function getJsonObj(obj: OmkDetail): object {
-    const jsonObj = { ...obj, ...{} };
+    const jsonObj = {
+      ...obj,
+      ...{
+        "newOmkDetails": obj.newOmkDetails
+          ? model.NewOmkDetails.getJsonObj(obj.newOmkDetails)
+          : undefined
+      }
+    };
 
     return jsonObj;
   }
   export function getDeserializedJsonObj(obj: OmkDetail): object {
-    const jsonObj = { ...obj, ...{} };
+    const jsonObj = {
+      ...obj,
+      ...{
+        "newOmkDetails": obj.newOmkDetails
+          ? model.NewOmkDetails.getDeserializedJsonObj(obj.newOmkDetails)
+          : undefined
+      }
+    };
 
     return jsonObj;
   }

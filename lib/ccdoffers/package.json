@@ -1,6 +1,6 @@
 {
   "name": "oci-ccdoffers",
-  "version": "2.150.0",
+  "version": "2.150.1",
   "description": "OCI NodeJS client for Ccd Offers Service",
   "repository": {
     "type": "git",

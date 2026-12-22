@@ -16,10 +16,14 @@ import common = require("oci-common");
 
 /**
  * The details of a PutMessages request.
+ * For FIFO queues, batch publishing is supported and all message entries in a single request must specify the same metadata.channelId.
+ *
  */
 export interface PutMessagesDetails {
   /**
    * The array of messages to put into a queue.
+   * For FIFO queues, every entry must include metadata.channelId, and all entries must use the same channel ID.
+   *
    */
   "messages": Array<model.PutMessagesDetailsEntry>;
 }

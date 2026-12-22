@@ -43,6 +43,10 @@ export interface GgcsDetail {
    */
   "oggVersion"?: string;
   /**
+   * The type of GGCS Deployment.
+   */
+  "deploymentType"?: model.DeploymentType;
+  /**
    * Connection details to be associated with the Goldengate deployment.
    */
   "connections"?: Array<model.GgcsConnectionDetails>;

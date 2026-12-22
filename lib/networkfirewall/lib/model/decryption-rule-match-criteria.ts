@@ -26,6 +26,20 @@ export interface DecryptionRuleMatchCriteria {
    * An array of address list names to be evaluated against the traffic destination address.
    */
   "destinationAddress"?: Array<string>;
+  /**
+   * An array of Service List names in the same Network Firewall Policy to be evaluated against the traffic protocol and protocol-specific parameters.
+   */
+  "services"?: Array<string>;
+  /**
+   * An array of custom URL List names in the same Network Firewall Policy to be evaluated against the request URL. Predefined URL Lists are not supported and must be rejected during validation.
+   *
+   */
+  "url"?: Array<string>;
+  /**
+   * An array of predefined URL category names to be evaluated against the request URL.
+   *
+   */
+  "predefinedUrlCategory"?: Array<string>;
 }
 
 export namespace DecryptionRuleMatchCriteria {

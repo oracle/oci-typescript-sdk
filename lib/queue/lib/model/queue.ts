@@ -73,6 +73,11 @@ Example: {@code 2018-04-20T00:00:07.405Z}
    */
   "deadLetterQueueDeliveryCount": number;
   /**
+   * The queue type. Queue type is immutable after creation.
+   */
+  "queueType"?: model.QueueType;
+  "fifoConfig"?: model.FifoQueueConfig;
+  /**
    * The [OCID](https://docs.oracle.com/iaas/Content/General/Concepts/identifiers.htm) of the custom encryption key to be used to encrypt messages content.
    */
   "customEncryptionKeyId"?: string;
@@ -99,7 +104,9 @@ Example: {@code 2018-04-20T00:00:07.405Z}
    */
   "channelConsumptionLimit"?: number;
   /**
-   * The list of capabilities enabled on the queue
+   * The list of capabilities enabled on the queue.
+   * FIFO queues do not support the CONSUMER_GROUPS capability.
+   *
    */
   "capabilities"?: Array<model.CapabilityDetails>;
 }
@@ -124,6 +131,8 @@ export namespace Queue {
     const jsonObj = {
       ...obj,
       ...{
+        "fifoConfig": obj.fifoConfig ? model.FifoQueueConfig.getJsonObj(obj.fifoConfig) : undefined,
+
         "capabilities": obj.capabilities
           ? obj.capabilities.map(item => {
               return model.CapabilityDetails.getJsonObj(item);
@@ -138,6 +147,10 @@ export namespace Queue {
     const jsonObj = {
       ...obj,
       ...{
+        "fifoConfig": obj.fifoConfig
+          ? model.FifoQueueConfig.getDeserializedJsonObj(obj.fifoConfig)
+          : undefined,
+
         "capabilities": obj.capabilities
           ? obj.capabilities.map(item => {
               return model.CapabilityDetails.getDeserializedJsonObj(item);

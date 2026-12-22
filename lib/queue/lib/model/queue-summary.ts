@@ -57,6 +57,11 @@ Example: {@code 2018-04-20T00:00:07.405Z}
    */
   "messagesEndpoint": string;
   /**
+   * The queue type.
+   */
+  "queueType"?: model.QueueType;
+  "fifoConfig"?: model.FifoQueueConfig;
+  /**
    * Simple key-value pair that is applied without any predefined name, type or scope. Exists for cross-compatibility only.
    * Example: {@code {\"bar-key\": \"value\"}}
    *
@@ -75,7 +80,9 @@ Example: {@code 2018-04-20T00:00:07.405Z}
    */
   "systemTags"?: { [key: string]: { [key: string]: any } };
   /**
-   * The list of capabilities enabled on the queue
+   * The list of capabilities enabled on the queue.
+   * FIFO queues do not support the CONSUMER_GROUPS capability.
+   *
    */
   "capabilities"?: Array<QueueSummary.Capabilities>;
 }
@@ -92,12 +99,24 @@ export namespace QueueSummary {
   }
 
   export function getJsonObj(obj: QueueSummary): object {
-    const jsonObj = { ...obj, ...{} };
+    const jsonObj = {
+      ...obj,
+      ...{
+        "fifoConfig": obj.fifoConfig ? model.FifoQueueConfig.getJsonObj(obj.fifoConfig) : undefined
+      }
+    };
 
     return jsonObj;
   }
   export function getDeserializedJsonObj(obj: QueueSummary): object {
-    const jsonObj = { ...obj, ...{} };
+    const jsonObj = {
+      ...obj,
+      ...{
+        "fifoConfig": obj.fifoConfig
+          ? model.FifoQueueConfig.getDeserializedJsonObj(obj.fifoConfig)
+          : undefined
+      }
+    };
 
     return jsonObj;
   }

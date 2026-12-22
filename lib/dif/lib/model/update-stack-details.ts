@@ -51,6 +51,34 @@ export interface UpdateStackDetails {
    */
   "genai"?: Array<model.GenAiUpdateDetail>;
   /**
+   * Managed Kafka cluster details if managedkafka is included in the services to be updated.
+   */
+  "managedkafka"?: Array<model.ManagedKafkaUpdateDetail>;
+  /**
+   * OpenSearch Details if opensearch is included in services to be updated.
+   */
+  "opensearch"?: Array<model.OpenSearchUpdateDetail>;
+  /**
+   * Enterprise AI details if enterpriseai is included in services to be updated.
+   */
+  "enterpriseai"?: Array<model.EnterpriseAiUpdateDetail>;
+  /**
+   * PostgreSql DB System details if postgresql is included in the services to be updated.
+   */
+  "postgresql"?: Array<model.PostgreSqlDbSystemUpdateDetail>;
+  /**
+   * OMK details if omk is included in services to be updated.
+   */
+  "omk"?: Array<model.OmkUpdateDetail>;
+  /**
+   * OKE details if oke is included in services to be updated.
+   */
+  "oke"?: Array<model.OkeUpdateDetail>;
+  /**
+   * OCI Cache details if CACHE is included in services to be updated.
+   */
+  "cache"?: Array<model.CacheServiceUpdateDetail>;
+  /**
     * Free-form tags for this resource. Each tag is a simple key-value pair with no predefined name, type, or namespace.
 * For more information, see [Resource Tags](https://docs.oracle.com/iaas/Content/General/Concepts/resourcetags.htm).
 * <p>
@@ -85,7 +113,13 @@ export namespace UpdateStackDetails {
     Dataflow = "DATAFLOW",
     Aidataplatform = "AIDATAPLATFORM",
     Omk = "OMK",
-    Oke = "OKE"
+    Oke = "OKE",
+    Managedkafka = "MANAGEDKAFKA",
+    Cache = "CACHE",
+    Dataintegration = "DATAINTEGRATION",
+    Enterpriseai = "ENTERPRISEAI",
+    Opensearch = "OPENSEARCH",
+    Postgresql = "POSTGRESQL"
   }
 
   export function getJsonObj(obj: UpdateStackDetails): object {
@@ -115,6 +149,41 @@ export namespace UpdateStackDetails {
         "genai": obj.genai
           ? obj.genai.map(item => {
               return model.GenAiUpdateDetail.getJsonObj(item);
+            })
+          : undefined,
+        "managedkafka": obj.managedkafka
+          ? obj.managedkafka.map(item => {
+              return model.ManagedKafkaUpdateDetail.getJsonObj(item);
+            })
+          : undefined,
+        "opensearch": obj.opensearch
+          ? obj.opensearch.map(item => {
+              return model.OpenSearchUpdateDetail.getJsonObj(item);
+            })
+          : undefined,
+        "enterpriseai": obj.enterpriseai
+          ? obj.enterpriseai.map(item => {
+              return model.EnterpriseAiUpdateDetail.getJsonObj(item);
+            })
+          : undefined,
+        "postgresql": obj.postgresql
+          ? obj.postgresql.map(item => {
+              return model.PostgreSqlDbSystemUpdateDetail.getJsonObj(item);
+            })
+          : undefined,
+        "omk": obj.omk
+          ? obj.omk.map(item => {
+              return model.OmkUpdateDetail.getJsonObj(item);
+            })
+          : undefined,
+        "oke": obj.oke
+          ? obj.oke.map(item => {
+              return model.OkeUpdateDetail.getJsonObj(item);
+            })
+          : undefined,
+        "cache": obj.cache
+          ? obj.cache.map(item => {
+              return model.CacheServiceUpdateDetail.getJsonObj(item);
             })
           : undefined
       }
@@ -149,6 +218,41 @@ export namespace UpdateStackDetails {
         "genai": obj.genai
           ? obj.genai.map(item => {
               return model.GenAiUpdateDetail.getDeserializedJsonObj(item);
+            })
+          : undefined,
+        "managedkafka": obj.managedkafka
+          ? obj.managedkafka.map(item => {
+              return model.ManagedKafkaUpdateDetail.getDeserializedJsonObj(item);
+            })
+          : undefined,
+        "opensearch": obj.opensearch
+          ? obj.opensearch.map(item => {
+              return model.OpenSearchUpdateDetail.getDeserializedJsonObj(item);
+            })
+          : undefined,
+        "enterpriseai": obj.enterpriseai
+          ? obj.enterpriseai.map(item => {
+              return model.EnterpriseAiUpdateDetail.getDeserializedJsonObj(item);
+            })
+          : undefined,
+        "postgresql": obj.postgresql
+          ? obj.postgresql.map(item => {
+              return model.PostgreSqlDbSystemUpdateDetail.getDeserializedJsonObj(item);
+            })
+          : undefined,
+        "omk": obj.omk
+          ? obj.omk.map(item => {
+              return model.OmkUpdateDetail.getDeserializedJsonObj(item);
+            })
+          : undefined,
+        "oke": obj.oke
+          ? obj.oke.map(item => {
+              return model.OkeUpdateDetail.getDeserializedJsonObj(item);
+            })
+          : undefined,
+        "cache": obj.cache
+          ? obj.cache.map(item => {
+              return model.CacheServiceUpdateDetail.getDeserializedJsonObj(item);
             })
           : undefined
       }

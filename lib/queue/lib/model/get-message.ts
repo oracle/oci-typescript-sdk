@@ -57,6 +57,12 @@ Example: {@code 2018-04-20T00:00:07.405Z}
 * 
     */
   "createdAt": Date;
+  /**
+   * For FIFO queues, the sequence number assigned to this message within its channel.
+   * The sequence number is stable for the lifetime of the message. Sequence numbers can be compared only within the same queue and channel; they do not define an order across channels.
+   *  Note: Numbers greater than Number.MAX_SAFE_INTEGER will result in rounding issues.
+   */
+  "sequenceNumber"?: number;
   "metadata"?: model.MessageMetadata;
 }
 
